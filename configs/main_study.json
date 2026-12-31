@@ -1,0 +1,72 @@
+{
+  "study_id": "decoder-belief-geometry-main-study",
+  "rounds_default": 8,
+  "t_star_default": 4,
+  "sample_sizes": {
+    "val_shots": 20000,
+    "cal_shots": 20000,
+    "test_shots": 30000,
+    "pool_shots": 60000,
+    "panel_futures": 64,
+    "equivalence_target_pairs": 1000,
+    "disagreement_pairs_per_dir": 750,
+    "random_subspace_draws": 25
+  },
+  "training": {
+    "num_steps": 2500,
+    "batch_size": 512,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "eval_every": 250,
+    "d_model": 128,
+    "k_loops_default": 3
+  },
+  "block_a_surface_flagship": {
+    "family": "surface_code:rotated_memory_z",
+    "distance": 3,
+    "rounds": 8,
+    "t_star": 4,
+    "architectures": ["gru", "looped_tf", "causal_tf"],
+    "cells": [
+      {"noise_p": 0.003, "seeds": [22101, 22102, 22103], "flagship": false},
+      {"noise_p": 0.005, "seeds": [22201, 22202, 22203], "flagship": false},
+      {"noise_p": 0.010, "seeds": [21001, 21002, 21003, 21004, 21005], "flagship": true}
+    ],
+    "eval_loop_counts_on_flagship": [1, 2, 3, 4, 6]
+  },
+  "block_b_repetition_controls": {
+    "family": "repetition_code:memory",
+    "rounds": 8,
+    "t_star": 4,
+    "architectures": ["gru", "looped_tf"],
+    "distances": [3, 5],
+    "noise_ps": [0.010, 0.020, 0.050],
+    "seeds": [24001, 24002, 24003]
+  },
+  "block_c_length_generalization": {
+    "family": "surface_code:rotated_memory_z",
+    "distance": 3,
+    "noise_p": 0.010,
+    "train_rounds_pool": [4, 6, 8],
+    "eval_rounds": [4, 6, 8, 12, 16],
+    "architectures": ["gru", "looped_tf", "causal_tf"],
+    "seeds": [26001, 26002, 26003]
+  },
+  "block_d_width_sweep": {
+    "family": "surface_code:rotated_memory_z",
+    "distance": 3,
+    "rounds": 8,
+    "t_star": 4,
+    "noise_p": 0.010,
+    "arch": "gru",
+    "widths": [32, 64, 128, 256],
+    "seeds": [28001, 28002, 28003]
+  },
+  "dataset_seeds": {
+    "val_base": 31000,
+    "cal_base": 32000,
+    "test_base": 33000,
+    "pool_base": 34000,
+    "panel_base": 35000
+  }
+}

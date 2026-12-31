@@ -1,0 +1,53 @@
+{
+  "study_id": "decoder-belief-geometry-kill-test",
+  "circuit": {
+    "family": "surface_code:rotated_memory_z",
+    "distance": 3,
+    "rounds": 6,
+    "noise_p": 0.01,
+    "t_star": 3
+  },
+  "seeds": {
+    "train": 11001,
+    "val": 11002,
+    "cal": 11003,
+    "test": 11004,
+    "pool": 11005,
+    "disagree": 11006,
+    "subspace": 11007,
+    "panel": 11009,
+    "untrained_init": 11011
+  },
+  "training": {
+    "arch": "gru",
+    "d_model": 128,
+    "num_steps": 2500,
+    "batch_size": 512,
+    "lr": 0.003,
+    "weight_decay": 0.0001,
+    "eval_every": 250
+  },
+  "sample_sizes": {
+    "val_shots": 20000,
+    "cal_shots": 20000,
+    "test_shots": 20000,
+    "pool_shots": 40000,
+    "panel_futures": 64,
+    "equivalence_target_pairs": 800,
+    "disagreement_pairs_per_dir": 600,
+    "random_subspace_draws": 25
+  },
+  "thresholds": {
+    "k0_splice_max_abs_err": 1e-5,
+    "k0_full_state_match_min": 0.80,
+    "k1_ler_ratio_ci95_upper_max": 1.05,
+    "k2_ridge_r2_active_min": 0.75,
+    "k2_lift_over_init_min": 0.25,
+    "k2_lift_over_rawhist_mlp_min": 0.08,
+    "k3a_shift_ratio_min": 2.5,
+    "k3a_shift_ratio_ci95_low_min": 2.0,
+    "k3a_contrast_agreement_min": 0.75,
+    "k3b_eval_rank": 16,
+    "k3b_lift_over_shuffled_min": 0.10
+  }
+}

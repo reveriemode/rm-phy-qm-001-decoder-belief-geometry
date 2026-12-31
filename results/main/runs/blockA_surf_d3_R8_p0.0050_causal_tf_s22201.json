@@ -1,0 +1,111 @@
+{
+  "run_id": "blockA_surf_d3_R8_p0.0050_causal_tf_s22201",
+  "block": "block_a_surface",
+  "circuit": "surf_d3_R8_p0.0050",
+  "family": "surface_code:rotated_memory_z",
+  "distance": 3,
+  "rounds": 8,
+  "noise_p": 0.005,
+  "t_star": 4,
+  "arch": "causal_tf",
+  "d_model": 128,
+  "n_params": 498945,
+  "seed": 22201,
+  "wall_seconds": 32.14529437501915,
+  "training": {
+    "device": "mps",
+    "best_step": 2500,
+    "best_val_ler": 0.07065,
+    "train_seconds": 28.318920916179195
+  },
+  "decoding": {
+    "ler_exact_bayes": 0.034133333333333335,
+    "ler_graphlike_bayes": 0.043666666666666666,
+    "ler_mwpm_corr": 0.04516666666666667,
+    "ler_mwpm_std": 0.0437,
+    "ler_neural": 0.07203333333333334,
+    "output_kl_to_exact": 0.08161207874294582,
+    "output_brier_to_exact": 0.026317679576343456
+  },
+  "rq4_hyperedges": {
+    "n_exact_vs_graphlike_disagree": 744,
+    "exact_acc_on_disagree": 0.6922043010752689,
+    "neural_sides_with_exact": 0.47446236559139787,
+    "mwpm_corr_sides_with_exact": 0.581989247311828,
+    "hyperedge_residual_r2_trained": 0.43597343194825156,
+    "hyperedge_residual_r2_init": 0.27404913796664343
+  },
+  "rq1_probing": {
+    "all": {
+      "n_shots": 30000,
+      "rawhist_ridge_r2": 0.3003349608183966,
+      "rawhist_mlp_r2": 0.8944010482746148,
+      "myopic2_mlp_r2": 0.34984187744867856,
+      "ridge_trained_r2": 0.7593770731817924,
+      "mlp_trained_r2": 0.8122697377620943,
+      "linearity_ratio": 0.9348828817308547,
+      "ridge_init_r2": 0.4343500280615852,
+      "selectivity_hash_r2": 0.1776567875512386,
+      "hellinger_pca16_r2": 0.39575793942849113,
+      "carry_marginals_r2": 0.49533995523124236,
+      "kl_pseudo_r2": 0.6692869769523537,
+      "mean_kl": 0.09692835745904589
+    },
+    "active": {
+      "n_shots": 22092,
+      "rawhist_ridge_r2": 0.2029901134665812,
+      "rawhist_mlp_r2": 0.8798968495933872,
+      "myopic2_mlp_r2": 0.27810004193946125,
+      "ridge_trained_r2": 0.7232881075910672,
+      "mlp_trained_r2": 0.7847969004353041,
+      "linearity_ratio": 0.9216245721534836,
+      "ridge_init_r2": 0.34889901651196864,
+      "selectivity_hash_r2": -0.000724165297615556,
+      "hellinger_pca16_r2": 0.38877819357182924,
+      "carry_marginals_r2": 0.48410373394188255,
+      "kl_pseudo_r2": 0.6217410373023261,
+      "mean_kl": 0.13064245359499954
+    },
+    "ambiguous": {
+      "n_shots": 15216,
+      "rawhist_ridge_r2": 0.09970620968158683,
+      "rawhist_mlp_r2": 0.8483588006680365,
+      "myopic2_mlp_r2": 0.2135861755102446,
+      "ridge_trained_r2": 0.6513670062549265,
+      "mlp_trained_r2": 0.7331035010713155,
+      "linearity_ratio": 0.8885062004247095,
+      "ridge_init_r2": 0.2475860675836319,
+      "selectivity_hash_r2": -0.027487265778552997,
+      "hellinger_pca16_r2": 0.38926576577639493,
+      "carry_marginals_r2": 0.48464981757091885,
+      "kl_pseudo_r2": 0.5595381570628111,
+      "mean_kl": 0.16651807945961855
+    },
+    "pure_memory": {
+      "n_shots": 7024,
+      "rawhist_ridge_r2": 0.1625899442247233,
+      "rawhist_mlp_r2": 0.9401420121695282,
+      "myopic2_mlp_r2": -0.14030855214169968,
+      "ridge_trained_r2": 0.8897448700052717,
+      "mlp_trained_r2": 0.9114597174714033,
+      "linearity_ratio": 0.9761757463880317,
+      "ridge_init_r2": 0.34311711308224874,
+      "selectivity_hash_r2": 0.04617035059931643,
+      "hellinger_pca16_r2": -2.1721205810400663,
+      "carry_marginals_r2": -115615.7371112576,
+      "kl_pseudo_r2": 0.7947940440808365,
+      "mean_kl": 0.06782672370672044
+    }
+  },
+  "hellinger_pca32_var_explained": 0.9923526048660278,
+  "stabilizer_relabeling": {
+    "default_tmin_r2": 0.8103341866368732,
+    "relabel_min_r2": 0.7063783011624781,
+    "relabel_max_r2": 0.8103341866368732,
+    "relabel_mean_r2": 0.7576031928427134
+  },
+  "rq3_causal": {},
+  "slice_trajectory": {},
+  "cross_round_transfer": {},
+  "loop_scaling": {}
+}

@@ -1,0 +1,1508 @@
+{
+  "patch": "d3_at_q6_7/X/r10",
+  "t_star": 5,
+  "wall_seconds": 930.9401155280002,
+  "hw_baselines_pair4": {
+    "n_test_hw": 10000,
+    "ler_exact_dem": 0.1012,
+    "ler_libra_rl": 0.1029,
+    "ler_harmony_rl": 0.102,
+    "ler_cm_rl": 0.1059,
+    "ler_cm_si1000": 0.117,
+    "ler_pairwise_bayes": 0.1166,
+    "ler_stim_decomp_bayes": 0.1275,
+    "ler_mwpm_std": 0.1272
+  },
+  "analytical_and_raw_refs_hw": {
+    "exact_hellinger_to_f5_linear_r2": 0.9661480178419087,
+    "exact_f5_to_hellinger16_linear_r2": 0.5409721245298597,
+    "exact_f5_to_logit_eta_linear_r2": 0.4027184872945543,
+    "rawhist_to_f5_ridge_r2": 0.1854552564232178,
+    "rawhist_to_f5_mlp_r2": 0.7242051562057532,
+    "rawhist_to_logit_eta_mlp_r2": 0.9522878452938477
+  },
+  "conditions": {
+    "gru_1bit": [
+      {
+        "seed": 51001,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 32.74947046699981,
+          "pretrain_best_step": 2500,
+          "pretrain_best_val_bce": 0.2323906421661377
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.104,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.7057761732851986,
+          "hyperedge_partial_r2": 0.24377256978582337,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9476650369763712,
+            "f5_ridge_r2": 0.9233505054381763,
+            "f5_mlp_r2": 0.967354703752319,
+            "f5_perp_ridge_r2": 0.5034588903239778,
+            "logit_eta_ridge_r2": 0.815988123008573,
+            "hellinger16_ridge_r2": 0.5570433974355711
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.8647005558013916,
+            "neural_shift_cf": 4.37905216217041,
+            "neural_ratio": 5.064241178973187,
+            "exact_ratio": 55.21328574109505
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.02875,
+            "match_full": 0.96125,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.89,
+                "leace_structured": 0.85875,
+                "pca": 0.84875,
+                "euclidean": 0.08625,
+                "rand_p95": 0.0439375
+              },
+              "4": {
+                "leace_hellinger": 0.90625,
+                "leace_structured": 0.87375,
+                "pca": 0.89375,
+                "euclidean": 0.19375,
+                "rand_p95": 0.061375
+              },
+              "9": {
+                "leace_hellinger": 0.935,
+                "leace_structured": 0.91375,
+                "pca": 0.92375,
+                "euclidean": 0.315,
+                "rand_p95": 0.08125000000000002
+              },
+              "16": {
+                "leace_hellinger": 0.94125,
+                "leace_structured": null,
+                "pca": 0.945,
+                "euclidean": 0.31625,
+                "rand_p95": 0.12762500000000002
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.08333333333333333,
+            "match_full": 0.8733333333333333,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.36,
+                "leace_structured": 0.16,
+                "pca": 0.20333333333333334,
+                "euclidean": 0.14666666666666667,
+                "rand_p95": 0.18
+              },
+              "4": {
+                "leace_hellinger": 0.43,
+                "leace_structured": 0.28,
+                "pca": 0.43666666666666665,
+                "euclidean": 0.14333333333333334,
+                "rand_p95": 0.2005
+              },
+              "9": {
+                "leace_hellinger": 0.6066666666666667,
+                "leace_structured": 0.41333333333333333,
+                "pca": 0.6166666666666667,
+                "euclidean": 0.16666666666666666,
+                "rand_p95": 0.2468333333333334
+              },
+              "16": {
+                "leace_hellinger": 0.64,
+                "leace_structured": null,
+                "pca": 0.78,
+                "euclidean": 0.23333333333333334,
+                "rand_p95": 0.29683333333333334
+              }
+            }
+          }
+        },
+        "finetune": {
+          "ft_best_epoch": 3,
+          "ft_best_val_bce": 0.22810474038124084
+        },
+        "finetuned_hw": {
+          "ler_test_hw": 0.1034,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6877256317689531,
+          "hyperedge_partial_r2": 0.24875234641457722,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9424842117855009,
+            "f5_ridge_r2": 0.9205404534521009,
+            "f5_mlp_r2": 0.9657489406302303,
+            "f5_perp_ridge_r2": 0.5010936404812387,
+            "logit_eta_ridge_r2": 0.8169669995535637,
+            "hellinger16_ridge_r2": 0.559589143582867
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.7958924770355225,
+            "neural_shift_cf": 3.8493573665618896,
+            "neural_ratio": 4.836529402689761,
+            "exact_ratio": 60.213081998765134
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.03625,
+            "match_full": 0.935,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.87125,
+                "leace_structured": 0.84125,
+                "pca": 0.84625,
+                "euclidean": 0.095,
+                "rand_p95": 0.044187500000000005
+              },
+              "4": {
+                "leace_hellinger": 0.88875,
+                "leace_structured": 0.855,
+                "pca": 0.87875,
+                "euclidean": 0.15,
+                "rand_p95": 0.060312500000000005
+              },
+              "9": {
+                "leace_hellinger": 0.92625,
+                "leace_structured": 0.905,
+                "pca": 0.91375,
+                "euclidean": 0.255,
+                "rand_p95": 0.11312500000000002
+              },
+              "16": {
+                "leace_hellinger": 0.9275,
+                "leace_structured": null,
+                "pca": 0.9275,
+                "euclidean": 0.255,
+                "rand_p95": 0.1941875
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.09333333333333334,
+            "match_full": 0.8233333333333334,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.4266666666666667,
+                "leace_structured": 0.21333333333333335,
+                "pca": 0.23666666666666666,
+                "euclidean": 0.17,
+                "rand_p95": 0.13366666666666668
+              },
+              "4": {
+                "leace_hellinger": 0.49333333333333335,
+                "leace_structured": 0.3233333333333333,
+                "pca": 0.41333333333333333,
+                "euclidean": 0.19666666666666666,
+                "rand_p95": 0.16733333333333333
+              },
+              "9": {
+                "leace_hellinger": 0.57,
+                "leace_structured": 0.43,
+                "pca": 0.5966666666666667,
+                "euclidean": 0.25,
+                "rand_p95": 0.25066666666666665
+              },
+              "16": {
+                "leace_hellinger": 0.7466666666666667,
+                "leace_structured": null,
+                "pca": 0.7566666666666667,
+                "euclidean": 0.3333333333333333,
+                "rand_p95": 0.304
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 51002,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 33.05034278699986,
+          "pretrain_best_step": 2000,
+          "pretrain_best_val_bce": 0.23207513988018036
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.1058,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6768953068592057,
+          "hyperedge_partial_r2": 0.22690042470908,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9423168991616121,
+            "f5_ridge_r2": 0.919569274998399,
+            "f5_mlp_r2": 0.965130236038527,
+            "f5_perp_ridge_r2": 0.5008721818459229,
+            "logit_eta_ridge_r2": 0.7932088706988587,
+            "hellinger16_ridge_r2": 0.5509967747441583
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.877617597579956,
+            "neural_shift_cf": 3.801792860031128,
+            "neural_ratio": 4.331946932826586,
+            "exact_ratio": 49.51650690085062
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.04125,
+            "match_full": 0.9575,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.905,
+                "leace_structured": 0.865,
+                "pca": 0.745,
+                "euclidean": 0.1175,
+                "rand_p95": 0.053875
+              },
+              "4": {
+                "leace_hellinger": 0.89625,
+                "leace_structured": 0.86875,
+                "pca": 0.87625,
+                "euclidean": 0.245,
+                "rand_p95": 0.07525
+              },
+              "9": {
+                "leace_hellinger": 0.93875,
+                "leace_structured": 0.91,
+                "pca": 0.9175,
+                "euclidean": 0.4325,
+                "rand_p95": 0.11281250000000001
+              },
+              "16": {
+                "leace_hellinger": 0.95,
+                "leace_structured": null,
+                "pca": 0.945,
+                "euclidean": 0.475,
+                "rand_p95": 0.16168750000000004
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.11333333333333333,
+            "match_full": 0.8633333333333333,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.45,
+                "leace_structured": 0.22,
+                "pca": 0.20666666666666667,
+                "euclidean": 0.21666666666666667,
+                "rand_p95": 0.16683333333333333
+              },
+              "4": {
+                "leace_hellinger": 0.46,
+                "leace_structured": 0.32666666666666666,
+                "pca": 0.4066666666666667,
+                "euclidean": 0.22333333333333333,
+                "rand_p95": 0.23016666666666669
+              },
+              "9": {
+                "leace_hellinger": 0.59,
+                "leace_structured": 0.42,
+                "pca": 0.6966666666666667,
+                "euclidean": 0.25333333333333335,
+                "rand_p95": 0.2333333333333334
+              },
+              "16": {
+                "leace_hellinger": 0.7066666666666667,
+                "leace_structured": null,
+                "pca": 0.7533333333333333,
+                "euclidean": 0.3,
+                "rand_p95": 0.3686666666666667
+              }
+            }
+          }
+        },
+        "finetune": {
+          "ft_best_epoch": 3,
+          "ft_best_val_bce": 0.22656460106372833
+        },
+        "finetuned_hw": {
+          "ler_test_hw": 0.1025,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6678700361010831,
+          "hyperedge_partial_r2": 0.22162346124895785,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9382442294791703,
+            "f5_ridge_r2": 0.9173213025270327,
+            "f5_mlp_r2": 0.9622559708391238,
+            "f5_perp_ridge_r2": 0.5010473368291009,
+            "logit_eta_ridge_r2": 0.7994193193358474,
+            "hellinger16_ridge_r2": 0.5519587219550278
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.9428263902664185,
+            "neural_shift_cf": 3.261556625366211,
+            "neural_ratio": 3.4593395550209185,
+            "exact_ratio": 58.34936259042972
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.05,
+            "match_full": 0.9475,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.88375,
+                "leace_structured": 0.845,
+                "pca": 0.75125,
+                "euclidean": 0.1125,
+                "rand_p95": 0.0550625
+              },
+              "4": {
+                "leace_hellinger": 0.895,
+                "leace_structured": 0.8525,
+                "pca": 0.86,
+                "euclidean": 0.16125,
+                "rand_p95": 0.072625
+              },
+              "9": {
+                "leace_hellinger": 0.91875,
+                "leace_structured": 0.90625,
+                "pca": 0.90375,
+                "euclidean": 0.29625,
+                "rand_p95": 0.11425
+              },
+              "16": {
+                "leace_hellinger": 0.92625,
+                "leace_structured": null,
+                "pca": 0.9275,
+                "euclidean": 0.33,
+                "rand_p95": 0.1619375
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.12666666666666668,
+            "match_full": 0.79,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.3,
+                "leace_structured": 0.18,
+                "pca": 0.19666666666666666,
+                "euclidean": 0.17,
+                "rand_p95": 0.17716666666666667
+              },
+              "4": {
+                "leace_hellinger": 0.37666666666666665,
+                "leace_structured": 0.2733333333333333,
+                "pca": 0.47,
+                "euclidean": 0.15,
+                "rand_p95": 0.22183333333333335
+              },
+              "9": {
+                "leace_hellinger": 0.5533333333333333,
+                "leace_structured": 0.4033333333333333,
+                "pca": 0.63,
+                "euclidean": 0.19666666666666666,
+                "rand_p95": 0.22066666666666668
+              },
+              "16": {
+                "leace_hellinger": 0.68,
+                "leace_structured": null,
+                "pca": 0.6833333333333333,
+                "euclidean": 0.24,
+                "rand_p95": 0.25016666666666665
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 51003,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 32.72556093299954,
+          "pretrain_best_step": 2500,
+          "pretrain_best_val_bce": 0.23228000104427338
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.1029,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6931407942238267,
+          "hyperedge_partial_r2": 0.23504764387017615,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9437965826622239,
+            "f5_ridge_r2": 0.9211048042923949,
+            "f5_mlp_r2": 0.9661713221449978,
+            "f5_perp_ridge_r2": 0.5115190298110674,
+            "logit_eta_ridge_r2": 0.7971318013324415,
+            "hellinger16_ridge_r2": 0.5568198481923036
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.8673675060272217,
+            "neural_shift_cf": 4.136181354522705,
+            "neural_ratio": 4.768660718531568,
+            "exact_ratio": 52.31208243184701
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.03125,
+            "match_full": 0.9675,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.9,
+                "leace_structured": 0.865,
+                "pca": 0.87875,
+                "euclidean": 0.105,
+                "rand_p95": 0.05037500000000001
+              },
+              "4": {
+                "leace_hellinger": 0.905,
+                "leace_structured": 0.8825,
+                "pca": 0.90625,
+                "euclidean": 0.1875,
+                "rand_p95": 0.0613125
+              },
+              "9": {
+                "leace_hellinger": 0.94,
+                "leace_structured": 0.93,
+                "pca": 0.93625,
+                "euclidean": 0.36875,
+                "rand_p95": 0.105375
+              },
+              "16": {
+                "leace_hellinger": 0.95375,
+                "leace_structured": null,
+                "pca": 0.9475,
+                "euclidean": 0.4025,
+                "rand_p95": 0.14631250000000004
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.09333333333333334,
+            "match_full": 0.82,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.37,
+                "leace_structured": 0.23666666666666666,
+                "pca": 0.19,
+                "euclidean": 0.15333333333333332,
+                "rand_p95": 0.13466666666666668
+              },
+              "4": {
+                "leace_hellinger": 0.43666666666666665,
+                "leace_structured": 0.31666666666666665,
+                "pca": 0.42333333333333334,
+                "euclidean": 0.16666666666666666,
+                "rand_p95": 0.18133333333333335
+              },
+              "9": {
+                "leace_hellinger": 0.64,
+                "leace_structured": 0.43,
+                "pca": 0.6533333333333333,
+                "euclidean": 0.19666666666666666,
+                "rand_p95": 0.24366666666666667
+              },
+              "16": {
+                "leace_hellinger": 0.7666666666666667,
+                "leace_structured": null,
+                "pca": 0.7333333333333333,
+                "euclidean": 0.2633333333333333,
+                "rand_p95": 0.3036666666666667
+              }
+            }
+          }
+        },
+        "finetune": {
+          "ft_best_epoch": 4,
+          "ft_best_val_bce": 0.22655072808265686
+        },
+        "finetuned_hw": {
+          "ler_test_hw": 0.1024,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6299638989169675,
+          "hyperedge_partial_r2": 0.22740951340909732,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9399257777716291,
+            "f5_ridge_r2": 0.9196038736585609,
+            "f5_mlp_r2": 0.9616470505638072,
+            "f5_perp_ridge_r2": 0.509365437964247,
+            "logit_eta_ridge_r2": 0.7966018062471272,
+            "hellinger16_ridge_r2": 0.5571864695676276
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.9521444439888,
+            "neural_shift_cf": 3.546739101409912,
+            "neural_ratio": 3.725001100202431,
+            "exact_ratio": 56.36581608725752
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.03625,
+            "match_full": 0.95625,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.905,
+                "leace_structured": 0.8725,
+                "pca": 0.88125,
+                "euclidean": 0.11125,
+                "rand_p95": 0.0538125
+              },
+              "4": {
+                "leace_hellinger": 0.90875,
+                "leace_structured": 0.88,
+                "pca": 0.91625,
+                "euclidean": 0.16125,
+                "rand_p95": 0.08143750000000001
+              },
+              "9": {
+                "leace_hellinger": 0.935,
+                "leace_structured": 0.92125,
+                "pca": 0.9375,
+                "euclidean": 0.28,
+                "rand_p95": 0.1026875
+              },
+              "16": {
+                "leace_hellinger": 0.945,
+                "leace_structured": null,
+                "pca": 0.94125,
+                "euclidean": 0.325,
+                "rand_p95": 0.1534375
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.12666666666666668,
+            "match_full": 0.6166666666666667,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.31333333333333335,
+                "leace_structured": 0.13666666666666666,
+                "pca": 0.2833333333333333,
+                "euclidean": 0.13,
+                "rand_p95": 0.14900000000000002
+              },
+              "4": {
+                "leace_hellinger": 0.37333333333333335,
+                "leace_structured": 0.21333333333333335,
+                "pca": 0.42,
+                "euclidean": 0.10333333333333333,
+                "rand_p95": 0.19483333333333336
+              },
+              "9": {
+                "leace_hellinger": 0.49666666666666665,
+                "leace_structured": 0.3333333333333333,
+                "pca": 0.6,
+                "euclidean": 0.10333333333333333,
+                "rand_p95": 0.2575
+              },
+              "16": {
+                "leace_hellinger": 0.59,
+                "leace_structured": null,
+                "pca": 0.6366666666666667,
+                "euclidean": 0.15666666666666668,
+                "rand_p95": 0.2948333333333334
+              }
+            }
+          }
+        }
+      }
+    ],
+    "gru_aux": [
+      {
+        "seed": 51001,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 37.57376184699933,
+          "pretrain_best_step": 2000,
+          "pretrain_best_val_bce": 0.23289020359516144
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.1032,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6750902527075813,
+          "hyperedge_partial_r2": 0.27309841665249407,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9511681659414479,
+            "f5_ridge_r2": 0.9294648198248752,
+            "f5_mlp_r2": 0.9677365674442512,
+            "f5_perp_ridge_r2": 0.5667825284087328,
+            "logit_eta_ridge_r2": 0.8855076646311427,
+            "hellinger16_ridge_r2": 0.6399927002307133
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.86045902967453,
+            "neural_shift_cf": 4.430856227874756,
+            "neural_ratio": 5.149409878993,
+            "exact_ratio": 63.07948148919389
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.04125,
+            "match_full": 0.965,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.905,
+                "leace_structured": 0.88625,
+                "pca": 0.79625,
+                "euclidean": 0.1375,
+                "rand_p95": 0.0489375
+              },
+              "4": {
+                "leace_hellinger": 0.91375,
+                "leace_structured": 0.8925,
+                "pca": 0.8525,
+                "euclidean": 0.31125,
+                "rand_p95": 0.075
+              },
+              "9": {
+                "leace_hellinger": 0.94125,
+                "leace_structured": 0.9225,
+                "pca": 0.90625,
+                "euclidean": 0.3825,
+                "rand_p95": 0.10006250000000001
+              },
+              "16": {
+                "leace_hellinger": 0.95625,
+                "leace_structured": null,
+                "pca": 0.9375,
+                "euclidean": 0.4,
+                "rand_p95": 0.15081250000000002
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.11666666666666667,
+            "match_full": 0.67,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.26666666666666666,
+                "leace_structured": 0.14666666666666667,
+                "pca": 0.20333333333333334,
+                "euclidean": 0.16,
+                "rand_p95": 0.1705
+              },
+              "4": {
+                "leace_hellinger": 0.33,
+                "leace_structured": 0.23666666666666666,
+                "pca": 0.38333333333333336,
+                "euclidean": 0.13,
+                "rand_p95": 0.21716666666666673
+              },
+              "9": {
+                "leace_hellinger": 0.44333333333333336,
+                "leace_structured": 0.3,
+                "pca": 0.5566666666666666,
+                "euclidean": 0.14,
+                "rand_p95": 0.24733333333333335
+              },
+              "16": {
+                "leace_hellinger": 0.49666666666666665,
+                "leace_structured": null,
+                "pca": 0.6666666666666666,
+                "euclidean": 0.16,
+                "rand_p95": 0.2906666666666667
+              }
+            }
+          }
+        },
+        "finetune": {
+          "ft_best_epoch": 3,
+          "ft_best_val_bce": 0.2301056683063507
+        },
+        "finetuned_hw": {
+          "ler_test_hw": 0.1013,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6678700361010831,
+          "hyperedge_partial_r2": 0.2669909433274217,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9447522718025217,
+            "f5_ridge_r2": 0.9240975051970193,
+            "f5_mlp_r2": 0.9646556398651139,
+            "f5_perp_ridge_r2": 0.5610622613335354,
+            "logit_eta_ridge_r2": 0.8860736093680397,
+            "hellinger16_ridge_r2": 0.6385833641257732
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.8322839140892029,
+            "neural_shift_cf": 3.588954210281372,
+            "neural_ratio": 4.312175388141304,
+            "exact_ratio": 65.37429015659248
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.04125,
+            "match_full": 0.9275,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.88125,
+                "leace_structured": 0.84375,
+                "pca": 0.7725,
+                "euclidean": 0.15375,
+                "rand_p95": 0.0538125
+              },
+              "4": {
+                "leace_hellinger": 0.885,
+                "leace_structured": 0.8475,
+                "pca": 0.82125,
+                "euclidean": 0.31625,
+                "rand_p95": 0.0765625
+              },
+              "9": {
+                "leace_hellinger": 0.915,
+                "leace_structured": 0.895,
+                "pca": 0.88875,
+                "euclidean": 0.39875,
+                "rand_p95": 0.09675
+              },
+              "16": {
+                "leace_hellinger": 0.91625,
+                "leace_structured": null,
+                "pca": 0.91125,
+                "euclidean": 0.4225,
+                "rand_p95": 0.1748125
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.08333333333333333,
+            "match_full": 0.7966666666666666,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.43666666666666665,
+                "leace_structured": 0.25,
+                "pca": 0.22333333333333333,
+                "euclidean": 0.22333333333333333,
+                "rand_p95": 0.154
+              },
+              "4": {
+                "leace_hellinger": 0.5333333333333333,
+                "leace_structured": 0.38,
+                "pca": 0.4066666666666667,
+                "euclidean": 0.2633333333333333,
+                "rand_p95": 0.15766666666666668
+              },
+              "9": {
+                "leace_hellinger": 0.6133333333333333,
+                "leace_structured": 0.45666666666666667,
+                "pca": 0.6633333333333333,
+                "euclidean": 0.2733333333333333,
+                "rand_p95": 0.26783333333333337
+              },
+              "16": {
+                "leace_hellinger": 0.7366666666666667,
+                "leace_structured": null,
+                "pca": 0.8133333333333334,
+                "euclidean": 0.35,
+                "rand_p95": 0.3005000000000001
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 51002,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 37.497958095000286,
+          "pretrain_best_step": 2000,
+          "pretrain_best_val_bce": 0.2310398370027542
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.1066,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6949458483754513,
+          "hyperedge_partial_r2": 0.23803077756260055,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9479343034569455,
+            "f5_ridge_r2": 0.9343849730343341,
+            "f5_mlp_r2": 0.9686052501055191,
+            "f5_perp_ridge_r2": 0.5648800867157804,
+            "logit_eta_ridge_r2": 0.8811546001072985,
+            "hellinger16_ridge_r2": 0.6305797962533459
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.8769792318344116,
+            "neural_shift_cf": 3.9505536556243896,
+            "neural_ratio": 4.504728860409685,
+            "exact_ratio": 56.16905727040528
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.0475,
+            "match_full": 0.95625,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.905,
+                "leace_structured": 0.87625,
+                "pca": 0.8075,
+                "euclidean": 0.225,
+                "rand_p95": 0.0575625
+              },
+              "4": {
+                "leace_hellinger": 0.91,
+                "leace_structured": 0.8675,
+                "pca": 0.8675,
+                "euclidean": 0.36,
+                "rand_p95": 0.0715
+              },
+              "9": {
+                "leace_hellinger": 0.93875,
+                "leace_structured": 0.905,
+                "pca": 0.90125,
+                "euclidean": 0.4475,
+                "rand_p95": 0.09381250000000001
+              },
+              "16": {
+                "leace_hellinger": 0.93375,
+                "leace_structured": null,
+                "pca": 0.925,
+                "euclidean": 0.46125,
+                "rand_p95": 0.1414375
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.13666666666666666,
+            "match_full": 0.8566666666666667,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.49333333333333335,
+                "leace_structured": 0.23666666666666666,
+                "pca": 0.22333333333333333,
+                "euclidean": 0.24666666666666667,
+                "rand_p95": 0.18033333333333335
+              },
+              "4": {
+                "leace_hellinger": 0.46,
+                "leace_structured": 0.32,
+                "pca": 0.38333333333333336,
+                "euclidean": 0.2633333333333333,
+                "rand_p95": 0.19766666666666668
+              },
+              "9": {
+                "leace_hellinger": 0.6433333333333333,
+                "leace_structured": 0.42,
+                "pca": 0.6,
+                "euclidean": 0.29333333333333333,
+                "rand_p95": 0.29233333333333333
+              },
+              "16": {
+                "leace_hellinger": 0.71,
+                "leace_structured": null,
+                "pca": 0.7766666666666666,
+                "euclidean": 0.36333333333333334,
+                "rand_p95": 0.33066666666666666
+              }
+            }
+          }
+        },
+        "finetune": {
+          "ft_best_epoch": 3,
+          "ft_best_val_bce": 0.2272387444972992
+        },
+        "finetuned_hw": {
+          "ler_test_hw": 0.1028,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6750902527075813,
+          "hyperedge_partial_r2": 0.2384115157758643,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9402550698104063,
+            "f5_ridge_r2": 0.929674122125511,
+            "f5_mlp_r2": 0.9633242244671538,
+            "f5_perp_ridge_r2": 0.5624890570599903,
+            "logit_eta_ridge_r2": 0.8817642302215065,
+            "hellinger16_ridge_r2": 0.6314650518083296
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.9243389964103699,
+            "neural_shift_cf": 3.2744414806365967,
+            "neural_ratio": 3.54246817818219,
+            "exact_ratio": 59.860459773115394
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.0525,
+            "match_full": 0.94125,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.8775,
+                "leace_structured": 0.84375,
+                "pca": 0.795,
+                "euclidean": 0.18375,
+                "rand_p95": 0.06256250000000001
+              },
+              "4": {
+                "leace_hellinger": 0.8975,
+                "leace_structured": 0.84625,
+                "pca": 0.845,
+                "euclidean": 0.27625,
+                "rand_p95": 0.07662500000000004
+              },
+              "9": {
+                "leace_hellinger": 0.915,
+                "leace_structured": 0.8875,
+                "pca": 0.89,
+                "euclidean": 0.3475,
+                "rand_p95": 0.111375
+              },
+              "16": {
+                "leace_hellinger": 0.91875,
+                "leace_structured": null,
+                "pca": 0.92375,
+                "euclidean": 0.3475,
+                "rand_p95": 0.14506249999999998
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.14,
+            "match_full": 0.84,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.42333333333333334,
+                "leace_structured": 0.14,
+                "pca": 0.22666666666666666,
+                "euclidean": 0.18333333333333332,
+                "rand_p95": 0.19033333333333333
+              },
+              "4": {
+                "leace_hellinger": 0.45666666666666667,
+                "leace_structured": 0.2633333333333333,
+                "pca": 0.45,
+                "euclidean": 0.21,
+                "rand_p95": 0.18883333333333338
+              },
+              "9": {
+                "leace_hellinger": 0.64,
+                "leace_structured": 0.42,
+                "pca": 0.5333333333333333,
+                "euclidean": 0.21666666666666667,
+                "rand_p95": 0.22
+              },
+              "16": {
+                "leace_hellinger": 0.7333333333333333,
+                "leace_structured": null,
+                "pca": 0.7633333333333333,
+                "euclidean": 0.2833333333333333,
+                "rand_p95": 0.3541666666666667
+              }
+            }
+          }
+        }
+      },
+      {
+        "seed": 51003,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 37.36243035900043,
+          "pretrain_best_step": 2500,
+          "pretrain_best_val_bce": 0.2336009293794632
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.1051,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.7111913357400722,
+          "hyperedge_partial_r2": 0.23802793896058147,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9509168374931737,
+            "f5_ridge_r2": 0.9402175335521974,
+            "f5_mlp_r2": 0.9682655498792697,
+            "f5_perp_ridge_r2": 0.5673347012438634,
+            "logit_eta_ridge_r2": 0.8855573327711597,
+            "hellinger16_ridge_r2": 0.6438764464434135
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 0.9053377509117126,
+            "neural_shift_cf": 4.428893089294434,
+            "neural_ratio": 4.891978805516897,
+            "exact_ratio": 53.11895181792597
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.0275,
+            "match_full": 0.9575,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.8775,
+                "leace_structured": 0.84875,
+                "pca": 0.81,
+                "euclidean": 0.20625,
+                "rand_p95": 0.04800000000000001
+              },
+              "4": {
+                "leace_hellinger": 0.87125,
+                "leace_structured": 0.84125,
+                "pca": 0.82875,
+                "euclidean": 0.3125,
+                "rand_p95": 0.0726875
+              },
+              "9": {
+                "leace_hellinger": 0.93375,
+                "leace_structured": 0.9025,
+                "pca": 0.915,
+                "euclidean": 0.4525,
+                "rand_p95": 0.08981250000000002
+              },
+              "16": {
+                "leace_hellinger": 0.94875,
+                "leace_structured": null,
+                "pca": 0.935,
+                "euclidean": 0.4825,
+                "rand_p95": 0.15875
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.07333333333333333,
+            "match_full": 0.84,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.4033333333333333,
+                "leace_structured": 0.25,
+                "pca": 0.20666666666666667,
+                "euclidean": 0.21333333333333335,
+                "rand_p95": 0.14733333333333334
+              },
+              "4": {
+                "leace_hellinger": 0.41,
+                "leace_structured": 0.3233333333333333,
+                "pca": 0.36,
+                "euclidean": 0.17,
+                "rand_p95": 0.198
+              },
+              "9": {
+                "leace_hellinger": 0.5666666666666667,
+                "leace_structured": 0.43333333333333335,
+                "pca": 0.5833333333333334,
+                "euclidean": 0.22666666666666666,
+                "rand_p95": 0.26016666666666666
+              },
+              "16": {
+                "leace_hellinger": 0.7466666666666667,
+                "leace_structured": null,
+                "pca": 0.6733333333333333,
+                "euclidean": 0.30333333333333334,
+                "rand_p95": 0.31666666666666665
+              }
+            }
+          }
+        },
+        "finetune": {
+          "ft_best_epoch": 4,
+          "ft_best_val_bce": 0.22746147215366364
+        },
+        "finetuned_hw": {
+          "ler_test_hw": 0.1032,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.6552346570397112,
+          "hyperedge_partial_r2": 0.23155018628053325,
+          "probing_active": {
+            "lambda_ridge_r2": 0.9440598408448502,
+            "f5_ridge_r2": 0.9365025288225676,
+            "f5_mlp_r2": 0.963983495749188,
+            "f5_perp_ridge_r2": 0.5692256335393339,
+            "logit_eta_ridge_r2": 0.8862553924128503,
+            "hellinger16_ridge_r2": 0.6438333578563534
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 1.005042314529419,
+            "neural_shift_cf": 3.855085849761963,
+            "neural_ratio": 3.835744817935344,
+            "exact_ratio": 60.795768009025075
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.0425,
+            "match_full": 0.965,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.8975,
+                "leace_structured": 0.86875,
+                "pca": 0.7925,
+                "euclidean": 0.2075,
+                "rand_p95": 0.061125000000000033
+              },
+              "4": {
+                "leace_hellinger": 0.89875,
+                "leace_structured": 0.865,
+                "pca": 0.83375,
+                "euclidean": 0.2725,
+                "rand_p95": 0.063875
+              },
+              "9": {
+                "leace_hellinger": 0.94125,
+                "leace_structured": 0.91125,
+                "pca": 0.92125,
+                "euclidean": 0.40125,
+                "rand_p95": 0.12187500000000001
+              },
+              "16": {
+                "leace_hellinger": 0.9525,
+                "leace_structured": null,
+                "pca": 0.94,
+                "euclidean": 0.4475,
+                "rand_p95": 0.15806250000000002
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.12333333333333334,
+            "match_full": 0.6666666666666666,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.35333333333333333,
+                "leace_structured": 0.14333333333333334,
+                "pca": 0.22,
+                "euclidean": 0.13666666666666666,
+                "rand_p95": 0.18666666666666668
+              },
+              "4": {
+                "leace_hellinger": 0.4533333333333333,
+                "leace_structured": 0.24333333333333335,
+                "pca": 0.31666666666666665,
+                "euclidean": 0.13666666666666666,
+                "rand_p95": 0.19066666666666668
+              },
+              "9": {
+                "leace_hellinger": 0.5333333333333333,
+                "leace_structured": 0.39666666666666667,
+                "pca": 0.46,
+                "euclidean": 0.15666666666666668,
+                "rand_p95": 0.21766666666666667
+              },
+              "16": {
+                "leace_hellinger": 0.6033333333333334,
+                "leace_structured": null,
+                "pca": 0.63,
+                "euclidean": 0.25333333333333335,
+                "rand_p95": 0.3406666666666667
+              }
+            }
+          }
+        }
+      }
+    ],
+    "gru_graphlike_ref": [
+      {
+        "seed": 51001,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 31.978252630000497,
+          "pretrain_best_step": 2500,
+          "pretrain_best_val_bce": 0.2905179560184479
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.13,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.18592057761732853,
+          "hyperedge_partial_r2": 0.031689260768782375,
+          "probing_active": {
+            "lambda_ridge_r2": 0.8172957519637097,
+            "f5_ridge_r2": 0.8335933520373469,
+            "f5_mlp_r2": 0.876359797651949,
+            "f5_perp_ridge_r2": 0.38485860843076114,
+            "logit_eta_ridge_r2": 0.5783515332041975,
+            "hellinger16_ridge_r2": 0.3890291707583455
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 1.4010388851165771,
+            "neural_shift_cf": 2.8672239780426025,
+            "neural_ratio": 2.0464985008635415,
+            "exact_ratio": 72.37829852885565
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.11,
+            "match_full": 0.90125,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.8475,
+                "leace_structured": 0.83,
+                "pca": 0.7975,
+                "euclidean": 0.1325,
+                "rand_p95": 0.11656250000000001
+              },
+              "4": {
+                "leace_hellinger": 0.85875,
+                "leace_structured": 0.84875,
+                "pca": 0.81125,
+                "euclidean": 0.135,
+                "rand_p95": 0.144375
+              },
+              "9": {
+                "leace_hellinger": 0.88875,
+                "leace_structured": 0.88625,
+                "pca": 0.8725,
+                "euclidean": 0.155,
+                "rand_p95": 0.14275
+              },
+              "16": {
+                "leace_hellinger": 0.885,
+                "leace_structured": null,
+                "pca": 0.89,
+                "euclidean": 0.17875,
+                "rand_p95": 0.183
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.17,
+            "match_full": 0.75,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.47,
+                "leace_structured": 0.2733333333333333,
+                "pca": 0.28,
+                "euclidean": 0.18333333333333332,
+                "rand_p95": 0.20683333333333334
+              },
+              "4": {
+                "leace_hellinger": 0.47,
+                "leace_structured": 0.38333333333333336,
+                "pca": 0.31,
+                "euclidean": 0.18333333333333332,
+                "rand_p95": 0.22383333333333333
+              },
+              "9": {
+                "leace_hellinger": 0.5633333333333334,
+                "leace_structured": 0.4066666666666667,
+                "pca": 0.62,
+                "euclidean": 0.19666666666666666,
+                "rand_p95": 0.26366666666666666
+              },
+              "16": {
+                "leace_hellinger": 0.5866666666666667,
+                "leace_structured": null,
+                "pca": 0.7033333333333334,
+                "euclidean": 0.23666666666666666,
+                "rand_p95": 0.34416666666666673
+              }
+            }
+          }
+        },
+        "finetune": {},
+        "finetuned_hw": null
+      },
+      {
+        "seed": 51002,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 33.086168971000006,
+          "pretrain_best_step": 2500,
+          "pretrain_best_val_bce": 0.29185980558395386
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.1273,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.18772563176895307,
+          "hyperedge_partial_r2": 0.04086111248458243,
+          "probing_active": {
+            "lambda_ridge_r2": 0.8234189731834008,
+            "f5_ridge_r2": 0.8307752854975007,
+            "f5_mlp_r2": 0.8659365255780096,
+            "f5_perp_ridge_r2": 0.3832707717158675,
+            "logit_eta_ridge_r2": 0.565769052594286,
+            "hellinger16_ridge_r2": 0.388462312493164
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 1.1920595169067383,
+            "neural_shift_cf": 3.4733636379241943,
+            "neural_ratio": 2.9137501850051803,
+            "exact_ratio": 96.543977811254
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.0925,
+            "match_full": 0.88375,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.8125,
+                "leace_structured": 0.8175,
+                "pca": 0.6725,
+                "euclidean": 0.10375,
+                "rand_p95": 0.100125
+              },
+              "4": {
+                "leace_hellinger": 0.8375,
+                "leace_structured": 0.825,
+                "pca": 0.775,
+                "euclidean": 0.10625,
+                "rand_p95": 0.11418750000000001
+              },
+              "9": {
+                "leace_hellinger": 0.8475,
+                "leace_structured": 0.84625,
+                "pca": 0.8625,
+                "euclidean": 0.12625,
+                "rand_p95": 0.14875
+              },
+              "16": {
+                "leace_hellinger": 0.845,
+                "leace_structured": null,
+                "pca": 0.875,
+                "euclidean": 0.13625,
+                "rand_p95": 0.1765
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.18,
+            "match_full": 0.8366666666666667,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.38333333333333336,
+                "leace_structured": 0.28,
+                "pca": 0.32,
+                "euclidean": 0.18666666666666668,
+                "rand_p95": 0.20366666666666666
+              },
+              "4": {
+                "leace_hellinger": 0.45666666666666667,
+                "leace_structured": 0.38666666666666666,
+                "pca": 0.5433333333333333,
+                "euclidean": 0.19,
+                "rand_p95": 0.2305
+              },
+              "9": {
+                "leace_hellinger": 0.5566666666666666,
+                "leace_structured": 0.44333333333333336,
+                "pca": 0.6166666666666667,
+                "euclidean": 0.20666666666666667,
+                "rand_p95": 0.2935
+              },
+              "16": {
+                "leace_hellinger": 0.6733333333333333,
+                "leace_structured": null,
+                "pca": 0.6666666666666666,
+                "euclidean": 0.22,
+                "rand_p95": 0.31183333333333335
+              }
+            }
+          }
+        },
+        "finetune": {},
+        "finetuned_hw": null
+      },
+      {
+        "seed": 51003,
+        "n_params": 104461,
+        "pretrain": {
+          "pretrain_wall_seconds": 32.65797100300006,
+          "pretrain_best_step": 2500,
+          "pretrain_best_val_bce": 0.28982460498809814
+        },
+        "zero_shot_hw": {
+          "ler_test_hw": 0.1298,
+          "n_disagree_exact_vs_pairwise": 554,
+          "hyperedge_disagree_agreement": 0.17328519855595667,
+          "hyperedge_partial_r2": 0.04215784710889968,
+          "probing_active": {
+            "lambda_ridge_r2": 0.8288594125615928,
+            "f5_ridge_r2": 0.8410975441217138,
+            "f5_mlp_r2": 0.8839016342065893,
+            "f5_perp_ridge_r2": 0.4086813551164127,
+            "logit_eta_ridge_r2": 0.615594661440161,
+            "hellinger16_ridge_r2": 0.4223234358363762
+          },
+          "triads_hw": {
+            "n_triads": 250,
+            "neural_shift_eq": 1.5642930269241333,
+            "neural_shift_cf": 2.8162131309509277,
+            "neural_ratio": 1.8003104805040542,
+            "exact_ratio": 62.442572375926474
+          },
+          "steering_general_hw": {
+            "n_pairs": 800,
+            "match_none": 0.095,
+            "match_full": 0.89625,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.84625,
+                "leace_structured": 0.84125,
+                "pca": 0.7475,
+                "euclidean": 0.1075,
+                "rand_p95": 0.09756250000000001
+              },
+              "4": {
+                "leace_hellinger": 0.85875,
+                "leace_structured": 0.85125,
+                "pca": 0.86125,
+                "euclidean": 0.1075,
+                "rand_p95": 0.1278125
+              },
+              "9": {
+                "leace_hellinger": 0.89375,
+                "leace_structured": 0.87375,
+                "pca": 0.87875,
+                "euclidean": 0.12375,
+                "rand_p95": 0.13
+              },
+              "16": {
+                "leace_hellinger": 0.88875,
+                "leace_structured": null,
+                "pca": 0.88,
+                "euclidean": 0.13375,
+                "rand_p95": 0.151875
+              }
+            }
+          },
+          "steering_lambda_matched_hw": {
+            "n_pairs": 300,
+            "match_none": 0.18,
+            "match_full": 0.7166666666666667,
+            "ranks": {
+              "1": {
+                "leace_hellinger": 0.43333333333333335,
+                "leace_structured": 0.3333333333333333,
+                "pca": 0.18666666666666668,
+                "euclidean": 0.19333333333333333,
+                "rand_p95": 0.18683333333333335
+              },
+              "4": {
+                "leace_hellinger": 0.53,
+                "leace_structured": 0.4033333333333333,
+                "pca": 0.4533333333333333,
+                "euclidean": 0.19666666666666666,
+                "rand_p95": 0.228
+              },
+              "9": {
+                "leace_hellinger": 0.65,
+                "leace_structured": 0.4866666666666667,
+                "pca": 0.6966666666666667,
+                "euclidean": 0.22333333333333333,
+                "rand_p95": 0.23883333333333337
+              },
+              "16": {
+                "leace_hellinger": 0.7066666666666667,
+                "leace_structured": null,
+                "pca": 0.7033333333333334,
+                "euclidean": 0.2633333333333333,
+                "rand_p95": 0.2906666666666667
+              }
+            }
+          }
+        },
+        "finetune": {},
+        "finetuned_hw": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "run_id": "blockC_varR_causal_tf_s26001",
+  "block": "block_c_length_gen",
+  "arch": "causal_tf",
+  "seed": 26001,
+  "train_rounds_pool": [
+    4,
+    6,
+    8
+  ],
+  "wall_seconds": 34.38189512491226,
+  "eval_by_rounds": {
+    "4": {
+      "rounds": 4,
+      "is_ood": false,
+      "ler_exact_bayes": 0.0621,
+      "ler_mwpm_std": 0.07275,
+      "ler_neural": 0.0962,
+      "output_kl": 0.06091532850722967,
+      "transferred_r8_probe_r2": 0.5951158324497412,
+      "refit_probe_r2": 0.857566263209191
+    },
+    "6": {
+      "rounds": 6,
+      "is_ood": false,
+      "ler_exact_bayes": 0.0904,
+      "ler_mwpm_std": 0.1098,
+      "ler_neural": 0.14945,
+      "output_kl": 0.0966126069653238,
+      "transferred_r8_probe_r2": 0.7889597164653998,
+      "refit_probe_r2": 0.8110722480302617
+    },
+    "8": {
+      "rounds": 8,
+      "is_ood": false,
+      "ler_exact_bayes": 0.1127,
+      "ler_mwpm_std": 0.1386,
+      "ler_neural": 0.1876,
+      "output_kl": 0.12679258876661845,
+      "transferred_r8_probe_r2": 0.7890577329153916,
+      "refit_probe_r2": 0.7890577329153916
+    },
+    "12": {
+      "rounds": 12,
+      "is_ood": true,
+      "ler_exact_bayes": 0.154,
+      "ler_mwpm_std": 0.191,
+      "ler_neural": 0.2941,
+      "output_kl": 0.20707355901956007,
+      "transferred_r8_probe_r2": 0.7214470012927328,
+      "refit_probe_r2": 0.7380767886678452
+    },
+    "16": {
+      "rounds": 16,
+      "is_ood": true,
+      "ler_exact_bayes": 0.1898,
+      "ler_mwpm_std": 0.23255,
+      "ler_neural": 0.39445,
+      "output_kl": 0.27736989329946465,
+      "transferred_r8_probe_r2": 0.6315261578894765,
+      "refit_probe_r2": 0.6707436252810691
+    }
+  }
+}

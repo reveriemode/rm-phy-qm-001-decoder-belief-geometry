@@ -1,0 +1,523 @@
+\documentclass{article}
+
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{xurl}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+
+\newcommand{\pagehyphen}{-}
+\newcommand{\multipage}[1]{}
+\newcommand{\na}{\text{n/a}}
+
+\title{Do Neural Decoders Hold Beliefs?\\Exact Posteriors and Steering in QEC Decoders}
+
+\author{%
+  Mohammed Sameer Khan\\
+  Reverie Mode\\
+  \texttt{sameer@reveriemode.org}
+}
+
+\emergencystretch=1.2em
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Recurrent neural decoders trained on quantum error-correction (QEC) syndromes often beat uncorrelated graph matching, and we test whether their hidden states represent exact Bayesian posteriors. Building exact forward-backward trellis filters over circuit-level detector error models (DEMs) in simulation and across all 9 physical distance-3 patches ($18$ $X$/$Z$ datasets, $900{,}000$ shots) of Google's Willow processor, we show that faults flipping three or more detectors drive $61.8\%$ of uncorrelated matching's excess logical error rate (LER) in simulation and $50.7\%$ under Shapley averaging ($59.0\%$ forward) on Willow. Under 1-bit training ($6.14\text{M}$ shots), a \texttt{GRU} closes $68.1\%$ of matching's gap and linearly tracks future continuation log-odds, though not the full 512-state posterior, while auxiliary next-detector loss linearizes carry-over marginals at unchanged $d=3$ LER. Pairwise and weak decoders also score high linear probe $R^2$, so probing alone does not verify multi-detector filtering. On held-out word pairs of three Willow datasets (two physical patches), fine-tuning with auxiliary loss closes $85.8\%$ to $95.3\%$ of matching's gap, placing point LER below \texttt{CM-RL} and within SE of \texttt{Harmony}/\texttt{Libra}. At $d=5$, a 2D spatial gated decoder beats uncorrelated matching ($0.0697$ vs.\ $0.0790$) while trailing correlated matching ($0.0626$), and Euclidean ridge projections stay near or just above random baselines at $d=5$ and on parity-matched $d=3$ swaps.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Surface codes protect quantum information by repeatedly measuring local parity checks [stabilizers] across noisy cycles~\citep{dennis2002topological,fowler2012surface,acharya2024willow}. Comparing consecutive parity checks yields binary \emph{detectors} (which flip to $1$ when a nearby fault occurs), and the full sequence of detector bits across rounds forms a \emph{syndrome}. Given a syndrome, a decoder predicts whether accumulated physical faults flipped the terminal logical bit, measured by its logical error rate (LER). Standard minimum-weight perfect matching (\texttt{MWPM-Std}) decodes rapidly by reducing the fault hypergraph to pairwise edges~\citep{higgott2025sparse}, losing accuracy when gate or $Y$-type faults flip three or four detectors together. Practical decoders recover much of that gap via two-pass correlated matching (\texttt{MWPM-Corr})~\citep{fowler2013correlated,higgott2025sparse}, belief-matching~\citep{higgott2023improved}, reinforcement-learning-optimized priors (\texttt{CM-RL})~\citep{sivak2024prior,acharya2024willow}, ensembled matchers (\texttt{Harmony}~\citep{shutty2024harmony} and \texttt{Libra}~\citep{jones2024libra}), or recurrent neural networks such as \texttt{AlphaQubit}~\citep{bausch2024alphaqubit,senior2025alphaqubit2}.
+
+Linear probe scores alone do not separate working multi-detector decoders from baselines. A \texttt{Graphlike GRU} trained with zero $\ge 3$-detector faults ($0.1338$ LER) gets $R^2 = 0.851$ on mid-circuit continuation log-odds, and a barely decoding \texttt{Add-LTF} ($2.1\%$ gap closed) gets $0.893$. We therefore pair exact undecomposed and pairwise-split DEM filters with exact-feature linear references and mid-circuit state swaps.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig0_conceptual_mechanism.pdf}
+  \caption{\textbf{Exact belief testbed and causal isolation pipeline.} \textbf{1:} Faults in circuit-level DEMs span at most two consecutive time slices, allowing exact 512-state trellis filtering across \texttt{Stim} simulations and all 9 physical Willow $d=3$ patches ($18$ $X$/$Z$ datasets) to separate $\ge 3$-detector faults from 2-detector splits. \textbf{2:} Mid-circuit linear probing compares 1-bit logical vs.\ auxiliary next-detector training against exact-feature linear references and pairwise-trained \texttt{Graphlike GRU} controls. \textbf{3:} Same-suffix triads and parity-matched subspace swaps test causal belief use at $d=3$ alongside exploratory 2D spatial steering at $d=5$.}
+  \label{fig:mechanism}
+\end{figure}
+
+In both \texttt{Stim}~\citep{gidney2021stim} surface-code circuits and Google's RL-calibrated Willow DEMs~\citep{acharya2024willow,acharya2024zenodo}, every fault spans at most two consecutive detector slices (Figure~\ref{fig:mechanism}), enabling exact forward-backward filtering across all 512 carry-over boundary states at distance $d=3$. We combine a pre-specified Stage-1 breadth study (90 runs), an exploratory Stage-2 factorial ($6.14\text{M}$ shots, $n=3$ seeds) with pairwise references and \texttt{SI1000}-inspired noise~\citep{gidney2021honeycomb}, a real Willow hardware evaluation (all 9 physical patches across $X$/$Z$ bases for exact filtering plus 3 datasets on 2 patches for neural decoding), and an exploratory 2D spatial decoder at $d=5$. We ask four questions: how fault correlations split matching's excess error (\textbf{RQ1}), how 1-bit vs.\ next-detector supervision and update design shape belief geometry (\textbf{RQ2}), whether mid-circuit swaps obey Bayesian equivalence and multi-rank causal steering (\textbf{RQ3}), and which diagnostics separate multi-detector filtering from pairwise baselines (\textbf{RQ4}).
+
+\paragraph{Main findings.}
+\begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+  \item \textbf{Three-rung attribution:} Shapley attribution assigns $61.8\%$ of \texttt{MWPM-Std}'s excess error in simulation and $50.7\% \pm 11.2\%$ across all 9 physical Willow $d=3$ patches ($\pm 18.5\%$ across $18$ $X$/$Z$ datasets, $900{,}000$ shots, forward $59.0\%$) to $\ge 3$-detector faults, where \texttt{ExactDEM} beats \texttt{Libra} on $9/9$ patches ($16/18$ datasets, continuity-corrected McNemar $z=8.33$, $p=7.85\text{e-}17$) and \texttt{Harmony}/\texttt{CM-RL} on all $18$.
+  \item \textbf{Partial beliefs and probing limits:} Under 1-bit loss ($6.14\text{M}$ shots), \texttt{GRU} closes $68.1\%$ of matching's gap and linearly tracks $f_4$ ($0.887$) while leaving the 512-state simplex $\sqrt{b_4}$ strongly curved ($0.556$). Next-detector loss (\texttt{+Aux}) leaves $d=3$ LER unchanged yet raises linear $\eta_4$ $R^2$ to $0.905$, while weak \texttt{Add-LTF} ($2.1\%$ gap, $f_4$ $R^2 = 0.893$) shows linear $R^2$ alone is insufficient.
+  \item \textbf{Hyperedge separation and steering:} Pairwise \texttt{Graphlike GRU} drops to $28.0\%$ on $\ge 3$-detector splits (vs.\ $67.5\%$ \texttt{GRU}) and $2.41\times$ on triads (vs.\ $5.19\times$, \texttt{ExactBayes} $30.3\times$). Matching $|\Delta\lambda_4| \le 0.25$ removes the 1D parity shortcut ($12.1\%$), with \texttt{PCA} and 1-seed \texttt{DAS} beating \texttt{LEACE} from $r \ge 4$.
+  \item \textbf{Willow neural replication and $d=5$ scaling:} On held-out pairs of three Willow datasets (two physical patches, $10{,}000$ shots, $\pm 21$ to $30$ shots SE), fine-tuned \texttt{GRU} (\texttt{+Aux}) closes $85.8\%$ to $95.3\%$, placing point LER between \texttt{CM-RL} and \texttt{Harmony}/\texttt{Libra} within SE (trailing \texttt{AlphaQubit}). At $d=5$, \texttt{SpatialGated} beats \texttt{MWPM-Std} ($0.0697$ vs.\ $0.0790$) while trailing \texttt{MWPM-Corr} ($0.0626$).
+\end{itemize}
+
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Classical and neural QEC decoders.}
+On stabilizer codes, exact maximum-likelihood decoding reduces to forward-backward trellis inference over boundary states~\citep{bahl1974optimal,pelchat2013degenerate}. Scalable decoders approximate this trellis with tensor networks~\citep{bravyi2014efficient}, \texttt{Sparse Blossom} matching~\citep{higgott2025sparse}, correlated matching~\citep{fowler2013correlated} (optionally using RL-optimized error priors~\citep{sivak2024prior}), belief-matching~\citep{higgott2023improved}, or ensembled matching (\texttt{Harmony}~\citep{shutty2024harmony}, \texttt{Libra}~\citep{jones2024libra}). Recent hardware work also benchmarks the sim-to-real decoder gap on Willow~\citep{manor2026simtoreal}. Neural decoders progressed from early feedforward and recurrent models~\citep{varsamopoulos2017decoding,krastanov2017deep,baireuther2018machine,chamberland2018deep} to \texttt{AlphaQubit} and \texttt{AlphaQubit~2}, which combine 2D spatial attention, recurrent state updates, and auxiliary noise-free-readout or fake-ending supervision~\citep{bausch2024alphaqubit,senior2025alphaqubit2}. Prior interpretability studies of neural QEC decoders examined Shapley input attributions~\citep{bodeker2025interpretability} or attention maps~\citep{ataides2025universal} rather than exact Bayesian posteriors.
+
+\paragraph{Belief representations and causal probing.}
+Sequence models trained on partially observable tasks can approximate Bayesian filtering~\citep{mikulik2020meta}, and both transformers trained with dense next-token cross-entropy on small hidden Markov models~\citep{shai2024belief,piotrowski2025constrained,riechers2025quantum} and pretrained LLMs in context~\citep{balcells2026incontext} embed the belief simplex linearly, motivating dedicated belief-state architectures~\citep{hu2025beliefstate}. Our gauge-invariant continuation target $f_t$ is a predictive state representation~\citep{littman2001predictive}. Because linear probing does not imply causal use~\citep{hewitt2019designing,belinkov2022probing,li2023emergent,nanda2023emergent} and Euclidean ridge projection distorts correlated axes under anisotropic covariance~\citep{haufe2014interpretation}, we use oblique concept erasure (\texttt{LEACE}~\citep{belrose2023leace}) and orthogonal \texttt{DAS}~\citep{geiger2024finding} across \texttt{GRU}~\citep{cho2014gru} and weight-tied looped~\citep{giannou2023looped,geiping2025recurrent} architectures.
+
+\section{Exact Three-Rung Filters and Experimental Protocols}
+\label{sec:methods}
+
+\paragraph{Exact Markovian trellis over circuit-level DEMs.}
+An $R$-round stabilizer memory circuit in \texttt{Stim~1.16.0}~\citep{gidney2021stim} generates $R+1$ detector slices $t \in \{0, \dots, R\}$ ($t=0$ reset checks, $t=1 \dots R-1$ bulk cycles, $t=R$ terminal readout with $m_{R+1}=0$) and a binary logical flip label $L \in \{0, 1\}$. The undecomposed DEM (\texttt{decompose\_errors=False}, \texttt{approximate\_disjoint\_errors=True}) lists independent Bernoulli fault mechanisms $e \in \mathcal{E}$ with probabilities $p_e$, detector flip sets $D(e)$, and logical flips $\delta_L(e) \in \{0, 1\}$. Across every $d=3$ surface and $d \in \{3, 5\}$ repetition DEM studied here (both \texttt{Stim} and Willow), every fault spans at most two consecutive slices: $\max_{e}[\max_{d \in D(e)} t(d) - \min_{d \in D(e)} t(d)] = 1$.
+
+Grouping mechanisms by earliest slice $\mathcal{E}_t = \{e \in \mathcal{E} : \min_{d \in D(e)} t(d) = t\}$ yields a finite Markov trellis~\citep{bahl1974optimal,pelchat2013degenerate}. After prefix $d_{0:t}$, the carry-over state $\sigma_t = (\pi_{t \to t+1}, \ell_t) \in \{0, 1\}^{m_{t+1}} \times \{0, 1\}$ records which slice-$(t+1)$ detectors were flipped by past faults alongside cumulative logical parity ($|\Sigma_t| \le 512$ at $d=3$, $8$ and $32$ on $d=3,5$ repetition codes, vs.\ $2^{25} \approx 3.36 \times 10^7$ on $d=5$ surface codes). Convolving $e \in \mathcal{E}_t$ sequentially under Bernoulli XOR addition produces non-negative transition kernels $J_t \in [0, 1]^{2^{m_t} \times 2^{m_{t+1}} \times 2}$ and exact forward update Eq.~\eqref{eq:forward} from $b_{-1}[0, 0] = 1$:
+\begin{equation}
+  \tilde{b}_t[\pi_{t+1}, \ell_t] = \sum_{\delta_t=0}^{2^{m_t}-1} \sum_{\delta_L \in \{0, 1\}} b_{t-1}[d_t \oplus \delta_t, \, \ell_t \oplus \delta_L] \, J_t[\delta_t, \pi_{t+1}, \delta_L], \qquad
+  b_t = \frac{\tilde{b}_t}{\sum_{\pi, \ell} \tilde{b}_t[\pi, \ell]}.
+  \label{eq:forward}
+\end{equation}
+At $t=R$, $b_R[0, 1] = P(L=1 \mid d_{0:R})$ defines \texttt{ExactBayes} (denoted \texttt{ExactDEM} on Willow, exact with respect to the independent-mechanism DEM). Four unit checks verify Eq.~\eqref{eq:forward}: $2^M$ brute-force enumeration on 50 random $\le 12$-mechanism subsets of a $d=3, R=3$ repetition code agrees to $< 10^{-12}$, direct XOR kernels match Fast Walsh-Hadamard convolution on $d=3$ surface codes to $8.33 \times 10^{-16}$, forward-backward contraction matches terminal posteriors to $< 10^{-12}$, and 30K-shot empirical LER matches expected Bayes risk ($z = 0.79$).
+
+\paragraph{Three-rung and Shapley fault attribution.}
+On $d=3, R=8$ surface codes, the undecomposed DEM contains $872$ mechanisms ($468$ touching $\ge 3$ detectors). Calling \texttt{Stim} with \texttt{decompose\_errors=True} emits $1{,}086$ entries containing $582$ $\ge 3$-detector \texttt{\^{}}-splits plus $200$ two-detector splits ($110$ cross-basis $X$-$Z$ correlations and $90$ same-basis boundary splits). \texttt{PairwiseBayes} splits \emph{only} the $\ge 3$-detector entries while keeping all $\le 2$-detector faults intact, whereas \texttt{StimDecompBayes} applies every \texttt{decompose\_errors=True} split (on Willow, the analogous third rung \texttt{DecompDEM} applies Google's shipped \texttt{\^{}}-decomposed RL-DEM rather than calling \texttt{Stim}'s decomposer). Because nonlinear thresholding makes sequential shares order-dependent, we compute both the forward order ($\ge 3$-detector split first) and reverse order ($2$-detector split first) to report order-invariant Shapley shares alongside \texttt{PyMatching~2.4.0}~\citep{higgott2025sparse} (\texttt{MWPM-Std} and \texttt{MWPM-Corr}). On repetition codes, building \texttt{PyMatching} from the undecomposed DEM avoids $16$ artificial boundary splits.
+
+\paragraph{Probing targets, exact-feature references, and study stages.}
+Mid-circuit logical parity $\ell_t$ depends on how boundary faults are assigned between slices: our default earliest-slice ($t_{\min}$) gauge assigns each fault to $\min t(d)$, while single-stabilizer relabelings shift $\ell_t \mapsto \ell_t \oplus \pi_{t+1,s}$. To remove that gauge dependence, we sample 64 active future suffixes $\{d_{t+1:R}^{(k)}\}_{k=1}^{64}$ and contract $b_t$ with backward likelihoods to form continuation log-odds $f_t \in [-8, 8]^{64}$~\citep{littman2001predictive}. At $t^* = \lfloor R/2 \rfloor$, we fit cross-validated ridge probes and 256-unit LayerNorm-GELU MLPs on hidden states $s_{t^*}$ (reporting uniform-averaged per-dimension $R^2$ on multi-dimensional targets) for five targets: (1)~logical log-odds $\lambda_{t^*} \in [-6, 6]$, (2)~$f_{t^*} \in \mathbb{R}^{64}$, (3)~top-8 PCs ($97.3\%$ of variance) of the $\lambda$-regressed residual $f_{t^*}^{\perp\lambda} = f_{t^*} - \widehat{f}_{t^*}(\lambda_{t^*})$, (4)~carry-over marginals $\mathrm{logit}(\eta_{t^*}) \in [-8, 8]^8$, and (5)~top-16 PCs of live-support Hellinger beliefs $\sqrt{b_{t^*}}$. For reference, we fit exact-feature linear readouts ($\sqrt{b_4}\to f_4$ and $f_4 \to \sqrt{b_4}, \mathrm{logit}\,\eta_4$), raw-prefix baselines (\texttt{RawHist-Ridge} and 20K-shot \texttt{RawHist-MLP} on $x_{0:4}$), prefix-hash selectivity~\citep{hewitt2019designing}, and four shot strata (\texttt{All}, \texttt{Active}, \texttt{Ambiguous} with posterior entropy $> 0.10$ bits, and \texttt{Pure-Memory} where $d_{t^*-1:t^*}=\mathbf{0}, d_{0:t^*-2}\neq\mathbf{0}$).
+
+Canonical spatial inputs $x_t = [d_t^{\text{aligned}}, \mathrm{valid\_mask}_t, \mathbb{I}[t=0], \mathbb{I}[t=R]]$ feed four study stages:
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+  \item \textbf{Stage 1 (Pre-specified 90-run breadth, $1.28\text{M}$ shots):} Evaluates 1-layer \texttt{GRU} ($D=128$, $101.9\text{K}$), \texttt{Add-LTF} (S1: \texttt{StatePassingLoopedTransformer}, $8.3\text{K}$, width 24, $K=3$, sigmoid input gate + LayerNorm), and 3-layer RoPE \texttt{Causal-TF}~\citep{su2024roformer} ($498.9\text{K}$) across noise rates, repetition codes, depth transfer ($1.54\text{M}$ shots), and widths, plus post-hoc width-32 \texttt{Gated-LTF}$^*$ ($19.1\text{K}$). Our $R=6$ pilot failed its cross-capacity probe bar (\texttt{Ridge}$(s_3) - \text{RawHist-MLP} \ge 0.08$, scoring $-0.014$), which also fails in Stage~1 ($+0.050$, Holm $p=1.000$). We revised to equal-capacity tests before Stage~1 and report both families in Appendix~\ref{app:registry}.
+  \item \textbf{Stage 2 (Exploratory $6.14\text{M}$-shot factorial, $n=3$ seeds, 2{,}000-rep bootstrap CIs):} Crosses \texttt{1-Bit} logical BCE vs.\ \texttt{+Aux} ($+0.5$ next-detector BCE) across \texttt{GRU} ($102.9\text{K}$), \texttt{Gated-LTF} ($41.0\text{K}$, width 48, per-slot \texttt{GRUCell}, no inter-round LN), and \texttt{Add-LTF} (S2: \texttt{ControlledLoopedTransformer} additive mode, $27.0\text{K}$, width 48, $\mathrm{LN}(0.7071[s_{t-1} + \mathrm{Blocks}^K(s_{t-1} + E(x_t))])$ where LN cancels $0.7071$). \texttt{Gated-LTF} vs.\ \texttt{Add-LTF} therefore compares full update designs rather than parameter-matched gating. We include a 6{,}000-step pairwise-DEM \texttt{Graphlike GRU} ($102.9\text{K}$, splitting $\ge 3$-det faults only), \texttt{SI1000}-inspired noise~\citep{gidney2021honeycomb} ($p=0.003$), and compact $d=5$ baselines.
+  \item \textbf{Willow 105Q hardware (Exploratory, $d=3, R=10$, Zenodo \texttt{13273331}~\citep{acharya2024zenodo}):} Audits all 9 physical patches ($18$ $X$/$Z$ datasets $\times 50{,}000 = 900{,}000$ shots) against \texttt{Libra} ($N=51$~\citep{jones2024libra}), \texttt{Harmony} ($N=101$~\citep{shutty2024harmony}), and \texttt{CM-RL}~\citep{sivak2024prior,acharya2024willow}. Google's shipped \texttt{error\_model.dem} (trained on a separate 13-cycle calibration run,~\citep{acharya2024willow} Supplement Sec.~III.B) defines \texttt{ExactDEM}. Verified by \texttt{verify\_willow\_sweep\_bits} in \path{scripts/08_willow_hardware_v11.py} from \texttt{sweep\_bits.b8} on our three neural datasets (two patches: \texttt{q6\_3/Z}, \texttt{q6\_7/Z}, \texttt{q6\_7/X}), each holds 10 distinct constant 5{,}000-shot blocks forming 5 bitwise-complement pairs. We pretrain $104.5\text{K}$ \texttt{GRU}s ($n=3$) on $5.12\text{M}$ DEM shots (selected on pair~3, \texttt{DEM-pretrained}), fine-tune on pairs $0$ to $2$ ($30\text{K}$), calibrate on pair~3 ($10\text{K}$), and test on held-out pair~4 ($10\text{K}$, $t^*=5$). \texttt{Graphlike GRU} trains on Google's fully \texttt{\^{}}-decomposed DEM (DEM-pretrained only).
+  \item \textbf{Exploratory $d=5$ 2D spatial scaling ($R=8, p=0.008$, $33.6\text{M}$ states):} \texttt{SpatialGated} ($157.7\text{K}$, $d_{\text{tok}}=96$, $4$ heads, $1$ block $\times K=2$, $25$ tokens = $2{,}400$-dim state) injects 2D stabilizer coordinates and relative $(dx, dy, |dx|, |dy|, \text{dist}, \ell_1)$ biases before a per-slot \texttt{GRUCell} ($12.29\text{M}$ shots, $n=2$ \texttt{+Aux}, $n=1$ \texttt{1-Bit}, $n=1$ fully decomposed \texttt{Graphlike}). Probing and steering use 32-suffix \texttt{MWPM-Corr} decisions on $4{,}000$-shot cal/test splits for both neural and raw baselines.
+\end{enumerate}
+
+\section{De-Confounded Causal Intervention Operators}
+\label{sec:causal_methods}
+
+Under anisotropic hidden covariance ($\Sigma_{ss} \neq \sigma^2 I$), ridge readout rows $W_{\text{dec}} = \Sigma_{us}(\Sigma_{ss} + \gamma I)^{-1}$ mix signal and noise-canceling directions, so Euclidean projection $P_{\text{euc}} = W_{\text{dec}}^\top (W_{\text{dec}} W_{\text{dec}}^\top)^{-1} W_{\text{dec}}$ corrupts uncorrelated coordinates~\citep{haufe2014interpretation}. All recurrent architectures pass a Markov splice check (splitting prefix $0 \dots t^*$ and resuming from state $s_{t^*}$ through suffix $t^*+1 \dots R$ matches full rollouts to $< 10^{-5}$ in \path{tests/test_core.py}).
+
+\paragraph{Same-suffix triads with per-model ExactBayes ratios.}
+For each active recipient $A$ ($|P_{\text{Exact}}(A) - 0.5| > 0.06$), we select two distinct-prefix donors rolled through $A$'s future suffix $d_{t^*+1:R}^{(A)}$. Equivalent donor $B_{\text{eq}}$ matches $A$'s continuation log-odds ($\|f_{t^*}^{(A)} - f_{t^*}^{(B_{\text{eq}})}\|_\infty \le 0.35$ in simulation, $0.45$ on Willow), while contrast donor $B_{\text{cf}}$ flips \texttt{ExactBayes} ($|P_{\text{Exact}} - 0.5| > 0.08$) at hidden distance $\|s_{t^*}^{(A)} - s_{t^*}^{(B)}\|_2$ matched within $\max(8\%, 0.08)$ ($10\%$ on Willow, $15\%$ in Stage~1). We report each model's contrast-to-equivalent logit shift ratio beside \texttt{ExactBayes} on those exact triads.
+
+\paragraph{Parity-matched carry-over steering via LEACE and DAS.}
+Swapping scalar logical parity $\lambda_{t^*}$ on unrestricted disagreement pairs flips predictions without testing the 8 carry-over bits $\pi_{t^*\to t^*+1}$. Alongside $1{,}500$ unrestricted pairs, we sample $700$ pairs matched on default-gauge parity ($|\lambda_4^{(A)} - \lambda_4^{(B)}| \le 0.25$, and $300$ pairs at $0.30$ without donor de-duplication on Willow, extracted in fp16 and scored in fp32) where distinct carry-over masks still flip \texttt{ExactBayes}, patching $s_{t^*}$ via Eq.~\eqref{eq:leace}:
+\begin{equation}
+  P_{\text{obl}}^{(r)} = \Sigma_{su}\bigl(W_{\text{dec}}\Sigma_{su}\bigr)^{-1} W_{\text{dec}}, \qquad
+  s_{t^*}^{\text{patch}} = \bigl(I - P_{\text{obl}}^{(r)}\bigr) s_{t^*}^{(A)} + P_{\text{obl}}^{(r)} s_{t^*}^{(B)}.
+  \label{eq:leace}
+\end{equation}
+\texttt{LEACE-Hellinger}~\citep{belrose2023leace} targets top-$r$ calibration $\sqrt{b_{t^*}}$ PCs ($\gamma = 10^{-2}\mathrm{tr}(\Sigma_{ss})/D$), \texttt{LEACE-Structured} targets $[\lambda_{t^*}, \mathrm{logit}(\eta_{t^*})]$ ($r=1$ isolates $\lambda_{t^*}$), exploratory 1-seed \texttt{DAS}~\citep{geiger2024finding} learns an orthonormal rank-$r$ projector (110 Adam steps on unrestricted calibration pairs), and controls test \texttt{Top-$r$ PCA}, \texttt{Euclidean} $P_{\text{euc}}^{(r)}$, and the 95th percentile of 20 covariance-matched random oblique draws (25 in Stage~1). At $d=5$, because exact $\lambda_4$ is unavailable, we test $800$ \emph{unrestricted} \texttt{MWPM-Corr} disagreement pairs inside the top-256 calibration PCA basis of the $2{,}400$-dim state, targeting top-$r$ PCs of 32-suffix \texttt{MWPM-Corr} decisions (using the first 32 shots of seed 84000 as future templates).
+
+\section{Empirical Results}
+\label{sec:results}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Distance-3 surface-code decoding across uniform depolarizing and \texttt{SI1000}-inspired noise ($R=8$, 30{,}000 test shots).} Stage-1 uniform rows ($1.28\text{M}$ shots, $n=5$ at $p=0.010$, $n=3$ else, $D=256$ from width sweep) report exact agreement where \texttt{ExactBayes} $\neq$ \texttt{StimDecompBayes} (shot count in parentheses) and \texttt{Active} linear ridge $R^2$ on $f_4$. \texttt{SI1000}-inspired ($p=0.003$, 50:1 asymmetry) uses $6.14\text{M}$ shots ($n=3$). Bold marks the best neural model per block ($\pm$: cross-seed SD). All $d=5$ models appear separately in Table~\ref{tab:d5_steering_app}.}
+  \label{tab:decoding}
+  \footnotesize
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+    \toprule
+    Regime ($d=3, R=8$) & Decoder & Params & LER ($\downarrow$) & Gap ($\uparrow$) & Disag.\ Agr. & $f_4$ $R^2$ \\
+    \midrule
+    Depol.\ $p=0.003$ & \texttt{Exact} / \texttt{Decomp} & \na & 0.0128/0.0171 & 100/0.8\% & 100/0\% ($296$) & \na \\
+    (1.28M shots) & \texttt{MWPM-Std} / \texttt{Corr} & \na & 0.0172/0.0188 & 0.0/$-36.6\%$ & \na/60.8\% & \na \\
+                  & \texttt{GRU} ($D=128$) & 101.9K & \textbf{0.0157$\pm$0.0001} & \textbf{34.6$\pm$2.7\%} & \textbf{58.1$\pm$2.1\%} & \textbf{0.956} \\
+                  & \texttt{Causal} / \texttt{Add-LTF} & 499K/8.3K & 0.0346/0.0999 & $< -390\%$ & 51.5/54.2\% & 0.796/0.656 \\
+    \midrule
+    Depol.\ $p=0.005$ & \texttt{Exact} / \texttt{Decomp} & \na & 0.0341/0.0437 & 100/0.3\% & 100/0\% ($744$) & \na \\
+    (1.28M shots) & \texttt{MWPM-Std} / \texttt{Corr} & \na & 0.0437/0.0452 & 0.0/$-15.3\%$ & \na/58.2\% & \na \\
+                  & \texttt{GRU} ($D=128$)$^\S$ & 101.9K & \textbf{0.0406$\pm$$<$0.0001} & \textbf{31.9$\pm$0.4\%} & \textbf{61.8$\pm$0.7\%} & \textbf{0.931} \\
+                  & \texttt{Causal} / \texttt{Add-LTF} & 499K/8.3K & 0.0770/0.1598 & $< -340\%$ & 51.6/51.3\% & 0.751/0.585 \\
+    \midrule
+    Depol.\ $p=0.010$ & \texttt{Exact} / \texttt{Decomp} & \na & 0.1108/0.1325 & 100/6.1\% & 100/0\% ($2{,}145$) & \na \\
+    (1.28M shots) & \texttt{MWPM-Std} / \texttt{Corr} & \na & 0.1339/0.1305 & 0.0/14.6\% & \na/54.8\% & \na \\
+                  & \texttt{GRU} ($128, n=5$) & 101.9K & 0.1257$\pm$0.0010 & 35.4$\pm$4.4\% & 63.5$\pm$1.1\% & 0.900 \\
+                  & \texttt{GRU} ($256, n=3$) & 400.4K & \textbf{0.1218$\pm$0.0006} & \textbf{52.3$\pm$2.8\%} & \textbf{67.3$\pm$0.6\%} & \textbf{0.923} \\
+                  & \texttt{Causal} / \texttt{Add-LTF}$^\ddag$ & 499K/8.3K & 0.2131/0.3255 & $< -340\%$ & 53.2/51.2\% & 0.633/0.483 \\
+                  & \texttt{Gated-LTF}$^*$ & 19.1K & 0.1404$\pm$0.0036 & $-28.2\pm15.6\%$ & 53.0$\pm$3.2\% & 0.878 \\
+    \midrule
+    \texttt{SI1000}-insp. & \texttt{Exact} / \texttt{Pairwise} & \na & 0.0151/0.0189 & 100/14.3\% & \na & \na \\
+    $p=0.003$ (6.14M) & \texttt{MWPM-Std} / \texttt{Corr} & \na & 0.0195/0.0223 & 0.0/$-61.7\%$ & \na & \na \\
+                      & \texttt{GRU} (128, 1-Bit) & 102.9K & \textbf{0.0173$\pm$0.0001} & \textbf{50.6$\pm$2.8\%} & \na & \textbf{0.938} \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{2pt}
+  {\footnotesize \raggedright $^\S$Sample SD $3.85 \times 10^{-5}$. $^\ddag$Majority-class collapse ($\text{SD}=0$). $^*$Post-hoc 3K-step width-32 diagnostic.\par}
+\end{table}
+
+\paragraph{Three-rung Shapley attribution and synthetic decoding (RQ1, RQ2).}
+On the flagship $d=3, R=8, p=0.010$ split ($30{,}000$ shots, Table~\ref{tab:factorial} caption), splitting $\ge 3$-detector hyperedges first assigns $66.3\%$ of \texttt{MWPM-Std}'s excess error to $\ge 3$-detector faults, $27.3\%$ to 2-detector cross-basis and boundary splits, and $6.4\%$ to path approximation ($739$ excess errors). On a separate x86\_64 SIMD-RNG draw (seed 33000, $689$ excess errors) testing both orders, splitting $\ge 3$-detector faults first vs.\ second yields $71.0\%$ vs.\ $52.5\%$, giving an order-invariant Shapley share of $61.8\%$ for $\ge 3$-detector faults and $26.8\%$ for 2-detector splits ($11.5\%$ matching). Across every Stage-1 noise rate and \texttt{SI1000}-inspired noise (Table~\ref{tab:decoding}, Appendix Figure~\ref{fig:decoding}), \texttt{GRU} outperforms \texttt{MWPM-Std}, and at $6.14\text{M}$ shots (Table~\ref{tab:factorial}) 1-bit \texttt{GRU} beats \texttt{PairwiseBayes} on every seed ($0.1214$ vs.\ $0.1299$), closing $68.1\%$ of matching's gap.
+
+Why does \texttt{PyMatching~2.4.0} \texttt{MWPM-Corr} raise LER at low-noise simulated $d=3$ ($p=0.003, 0.005$ and \texttt{SI1000}-inspired) while helping at $d=5$ (and Google's \texttt{CM-RL} aids Willow, where \texttt{PyMatching} \texttt{MWPM-Corr} was not run)? A 50{,}000-shot diagnostic isolates \texttt{Stim}'s $90$ same-basis 2-detector boundary splits inside \texttt{decompose\_errors=True}: at $p=0.003$, \texttt{MWPM-Corr} degrades LER from $0.0164$ to $0.0187$, but merging only those 90 same-basis 2-detector splits back into direct edges recovers $0.0167$ (and flips $p=0.005$ from $0.0428$ worse than $0.0408$ to $0.0398$ better, Appendix~\ref{app:scaling}). At higher effective noise ($d=3, p=0.010$ and $d=5$), cross-basis $X$-$Z$ correlations outweigh that low-$p$ boundary distortion.
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Exploratory $6.14\text{M}$-shot Supervision $\times$ Architecture factorial, exact-feature references, and pairwise control ($d=3, R=8, p=0.010$, $n=3$ seeds, 30{,}000 test shots).} Classical ladder: \texttt{ExactBayes} $0.1136$, \texttt{PairwiseBayes} $0.1299$, \texttt{StimDecompBayes} $0.1366$, \texttt{MWPM-Corr} $0.1364$, \texttt{MWPM-Std} $0.1382$. Bracketed Gap ranges are 2{,}000-rep seed $\times$ shot 95\% bootstrap CIs. Probes show \texttt{Active} linear ridge $R^2$ at $t^*=4$ (nonlinear for \texttt{RawHist-MLP}), partial $R^2(\Delta f_4 \mid f_4^{\text{Pairwise}})$, $\ge 3$-detector disagreement match ($n=1{,}854$), and \texttt{Triad} ratios (\texttt{Model/ExactBayes}).}
+  \label{tab:factorial}
+  \footnotesize
+  \setlength{\tabcolsep}{1.8pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrrrr@{}}
+    \toprule
+    Condition & Par. & LER & Gap [95\% CI] & $\lambda_4$ & $f_4$ & $f_4^{\perp\lambda}$ & $\eta_4$ & $\sqrt{b_4}$ & $\Delta f_{\mid\text{Pr}}$ & Hyp. & Triad (M/Ex) \\
+    \midrule
+    \multicolumn{12}{@{}l}{\emph{Exact-Feature Linear References \& 20K-Shot Full-Prefix Baseline ($t^*=4$, active shots)}} \\
+    Linear from $\sqrt{b_4}$ & \na & \na & \na & \na & 0.974 & \na & \na & 1.000 & \na & \na & \na \\
+    Linear from $f_4$ & \na & \na & \na & \na & 1.000 & \na & 0.442 & 0.569 & \na & \na & \na \\
+    \texttt{RawHist-MLP} & \na & \na & \na & \na & \na & 0.615 & 0.958 & 0.664 & \na & \na & \na \\
+    \midrule
+    \multicolumn{12}{@{}l}{\emph{Controlled Supervision $\times$ Architecture Factorial ($6{,}000 \times 1{,}024$ streaming shots)}} \\
+    \texttt{GRU} (1-Bit) & 102.9K & \textbf{0.1214} & \textbf{68.1\%} [60.7, 75.4] & 0.944 & 0.887 & 0.581 & 0.784 & 0.556 & 0.155 & 67.5\% & \textbf{5.19}/30.3$\times$ \\
+    \texttt{GRU} (+Aux) & 102.9K & \textbf{0.1215} & \textbf{67.7\%} [59.7, 75.3] & 0.950 & 0.895 & 0.586 & \textbf{0.905} & 0.625 & 0.151 & \textbf{68.0\%} & \textbf{5.19}/28.0$\times$ \\
+    \texttt{Gated-LTF} (1-Bit) & 41.0K & 0.1245 & 55.7\% [44.2, 66.5] & 0.956 & 0.927 & 0.723 & 0.842 & 0.677 & 0.237 & 60.3\% & 4.87/36.5$\times$ \\
+    \texttt{Gated-LTF} (+Aux) & 41.0K & 0.1242 & 57.0\% [48.3, 65.1] & \textbf{0.959} & \textbf{0.934} & \textbf{0.753} & 0.898 & \textbf{0.731} & \textbf{0.250} & 59.9\% & 4.03/30.2$\times$ \\
+    \texttt{Add-LTF} (1-Bit) & 27.0K & 0.1377 & 2.1\% [$-20.7$, 23.1] & 0.924 & 0.893 & 0.662 & 0.787 & 0.612 & 0.184 & 52.2\% & 2.69/41.6$\times$ \\
+    \texttt{Add-LTF} (+Aux) & 27.0K & 0.1326 & 22.9\% [$-3.7$, 44.9] & 0.942 & 0.913 & 0.730 & 0.865 & 0.692 & 0.189 & 56.0\% & 3.44/46.3$\times$ \\
+    \midrule
+    \multicolumn{12}{@{}l}{\emph{6{,}000-Step Pairwise Reference Decoder (identical \texttt{GRU} $D=128$ architecture, zero $\ge 3$-det faults)}} \\
+    \texttt{Graphlike GRU} & 102.9K & 0.1338 & 17.9\% [9.3, 25.3] & 0.903 & 0.851 & 0.519 & 0.680 & 0.478 & 0.076 & 28.0\% & 2.41/35.4$\times$ \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{2pt}
+  {\footnotesize \raggedright \texttt{RawHist-Ridge} scores $0.192$ on $f_4^{\perp\lambda}$ ($0.175$ on $f_4$ vs.\ $0.850$ \texttt{RawHist-MLP} in Stage~1, Table~\ref{tab:probing_app}), and 1-bit \texttt{GRU} MLPs reach $0.929$ on $\eta_4$ and $0.833$ on $\sqrt{b_4}$. An exploratory \texttt{MWPM-Imitator GRU} stopped early at step 500 due to a validation-label bug and is excluded here (documented in Appendix~\ref{app:registry}).\par}
+\end{table}
+
+\paragraph{Partial belief untangling, auxiliary supervision, and why linear $R^2$ is not enough (RQ2, RQ4).}
+Target geometry explains much of the gap between $f_4$ and $\sqrt{b_4}$ in Table~\ref{tab:factorial} and Figure~\ref{fig:probing}. On active shots, $f_4$'s first principal component carries $92.0\%$ of variance (while linear regression from $\lambda_4$ yields $0.689$ uniform-averaged $R^2$), and a ridge fit from exact $f_4$ predicts $\sqrt{b_4}$ at only $0.569$ ($0.921$ via MLP) and $\mathrm{logit}(\eta_4)$ at $0.442$. Under 1-bit training, \texttt{GRU} linearly tracks $f_4$ at $0.887$ (vs.\ $0.175$ linear \texttt{RawHist-Ridge} in Stage~1) and sits near the $f_4$-only linear reference on $\sqrt{b_4}$ ($0.556$ vs.\ $0.569$). Adding next-detector loss (\texttt{+Aux}) leaves $d=3$ LER unchanged yet lifts linear $\mathrm{logit}(\eta_4)$ readout across all three architectures ($+0.122$ \texttt{GRU}, $+0.056$ \texttt{Gated-LTF}, $+0.078$ \texttt{Add-LTF}) and pushes $\sqrt{b_4}$ above $0.569$ for \texttt{GRU} ($0.556 \to 0.625$), whereas \texttt{Gated-LTF} ($0.677$) and \texttt{Add-LTF} ($0.612$) already exceed $0.569$ under \texttt{1-Bit}. Linear $\sqrt{b_4}$ $R^2$ also declines with state-space size under 1-bit training, from $0.929$ ($8$ states) to $0.622$ ($32$ states) and $0.508$ to $0.556$ ($512$ states). Prefix-hash selectivity stays near zero ($0.010$ ridge, $0.111$ MLP). On \texttt{Pure-Memory} shots, Stage-1 all-shot calibration gives $0.961$ on \texttt{GRU} (vs.\ $0.925$ \texttt{RawHist-MLP}, while \texttt{Myopic-2} receives all zeros by definition), whereas Stage-2 active-only calibration drops \texttt{Pure-Memory} $R^2$ to $0.221$ to $0.752$ across the seven Table~\ref{tab:factorial} models ($0.302$ on 1-bit \texttt{GRU}), showing strong sensitivity to calibration support.
+
+High mid-circuit linear $R^2$ in Table~\ref{tab:factorial} does not track accuracy. \texttt{Add-LTF} (1-Bit) closes $2.1\%$ of matching's gap (CI $[-20.7\%, 23.1\%]$, rising to $22.9\%$ with \texttt{+Aux} while still improving at step 6{,}000) yet beats 1-bit \texttt{GRU} on $f_4$ ($0.893$ vs.\ $0.887$) and $\sqrt{b_4}$ ($0.612$ vs.\ $0.556$). \texttt{Gated-LTF} ($41.0\text{K}$) reaches condition means $55.7\%$ to $57.0\%$ ($48.8\%$ to $65.2\%$ per seed), though parameter count ($+52\%$), normalization, and schedule prevent isolating gating. Pairwise \texttt{Graphlike GRU} reaches $0.851$ on $f_4$ yet drops on $\ge 3$-detector disagreement match ($28.0\%$ vs.\ $52.2\%$ to $68.0\%$) and partial hyperedge $R^2$ ($0.076$ vs.\ $0.151$ to $0.250$).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_belief_geometry_and_strata.pdf}
+  \caption{\textbf{Round-by-round belief tracking and 1-bit vs.\ auxiliary supervision ($d=3, R=8, p=0.010$).} \textbf{A:} Linear ridge $R^2$ on $f_t$ across slices $t=1 \dots 7$ (Stage~1, mean $\pm$ SD). \textbf{B:} Stage-2 ($6.14\text{M}$-shot) active linear ridge $R^2$ at $t^*=4$ comparing 1-bit vs.\ \texttt{+Aux} loss and \texttt{Graphlike GRU} against exact-feature linear references (dashed: $\sqrt{b_4}\to f_4 = 0.974$, $f_4\to\eta_4 = 0.442$, $f_4\to\sqrt{b_4} = 0.569$).}
+  \label{fig:probing}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_causal_interventions.pdf}
+  \caption{\textbf{Same-suffix triads and parity-matched steering ($t^*=4, d=3, p=0.010$).} \textbf{A:} Mean $|\Delta\text{log-odds}|$ on matched triads ($\le 8\%$ caliper) across all 6{,}000-step Stage-2 models alongside \texttt{ExactBayes} ($30.3\times$ on \texttt{GRU} triads, per-model \texttt{ExactBayes} ratios $28.0\times$ to $46.3\times$ in Table~\ref{tab:factorial}). \textbf{B:} Counterfactual match across $r \in \{1 \dots 16\}$ on 1-bit \texttt{GRU} comparing general ($n=1{,}500$) vs.\ $\lambda_4$-matched ($n=700$) pairs.}
+  \label{fig:causal}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{\textbf{Mid-circuit ($t^*=4$) causal subspace steering on $6.14\text{M}$-shot decoders ($d=3, R=8, p=0.010$).} Counterfactual \texttt{ExactBayes} match on \textbf{General} pairs ($n=1{,}500$, \texttt{GRU} unpatched $0.032$, full swap $0.966$) and \textbf{$\lambda_4$-Matched Carry-Over} pairs ($n=700$, $|\Delta\lambda_4| \le 0.25$, \texttt{GRU} $0.090 / 0.823$, \texttt{Gated-LTF+Aux} $0.108 / 0.800$, \texttt{Graphlike GRU} $r=16$ $0.630$ \texttt{LEACE-Hell.}\ and $0.671$ \texttt{PCA} vs.\ $0.146 / 0.732$). Bold marks best 3-seed mean ($^\ddagger$1-seed \texttt{DAS}, \texttt{Rand p95}: 20 draws).}
+  \label{tab:causal}
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrr@{}}
+    \toprule
+    Pair Set & Model & $r$ & \texttt{DAS}$^\ddagger$ & \texttt{LEACE-Hell.} & \texttt{LEACE-Str.} & \texttt{Top-$r$ PCA} & \texttt{Euclidean} & \texttt{Rand p95} \\
+    \midrule
+    General & \texttt{GRU} & 1  & 0.851 & \textbf{0.812$\pm$0.018} & 0.732 & 0.692$\pm$0.101 & 0.121 & 0.042 \\
+    ($n=1{,}500$) & (1-Bit) & 4  & 0.933 & \textbf{0.853$\pm$0.015} & 0.780 & \textbf{0.853$\pm$0.010} & 0.303 & 0.054 \\
+                  &         & 9  & 0.951 & 0.898$\pm$0.006 & 0.864 & \textbf{0.911$\pm$0.004} & 0.487 & 0.091 \\
+                  &         & 16 & 0.959 & \textbf{0.933$\pm$0.001} & \na   & 0.927$\pm$0.007 & 0.533 & 0.141 \\
+    \midrule
+    $\lambda_4$-Matched & \texttt{GRU} & 1  & 0.380 & \textbf{0.329$\pm$0.030} & 0.121 & 0.229$\pm$0.044 & 0.146 & 0.116 \\
+    Carry-Over & (1-Bit) & 2  & 0.477 & \textbf{0.311$\pm$0.026} & 0.155 & 0.275$\pm$0.066 & 0.139 & 0.135 \\
+    ($n=700$) &        & 4  & 0.587 & 0.313$\pm$0.038 & 0.204 & \textbf{0.445$\pm$0.014} & 0.133 & 0.153 \\
+              &        & 9  & 0.664 & 0.469$\pm$0.012 & 0.437 & \textbf{0.643$\pm$0.005} & 0.175 & 0.190 \\
+              &        & 16 & 0.697 & 0.653$\pm$0.012 & \na   & \textbf{0.712$\pm$0.003} & 0.222 & 0.247 \\
+    \midrule
+    $\lambda_4$-Matched & \texttt{Gated-LTF} & 1  & 0.411 & \textbf{0.373$\pm$0.024} & 0.127 & 0.281$\pm$0.055 & 0.132 & 0.118 \\
+    Carry-Over & (+Aux) & 4  & 0.610 & 0.396$\pm$0.049 & 0.187 & \textbf{0.476$\pm$0.062} & 0.142 & 0.131 \\
+    ($n=700$) &       & 9  & 0.644 & 0.489$\pm$0.045 & 0.384 & \textbf{0.583$\pm$0.031} & 0.143 & 0.146 \\
+              &       & 16 & 0.650 & 0.611$\pm$0.030 & \na   & \textbf{0.658$\pm$0.026} & 0.150 & 0.161 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\paragraph{Same-suffix triads and parity-matched causal steering (RQ3).}
+On same-suffix triads (Figure~\ref{fig:causal}A, Table~\ref{tab:factorial}), 1-bit \texttt{GRU} shifts logits $5.19\times \pm 0.43\times$ more on contrast than equivalent donors ($2.783$ vs.\ $0.537$ nats), vs.\ $4.87\times$ / $4.03\times$ (\texttt{Gated-LTF}), $2.69\times$ to $3.44\times$ (\texttt{Add-LTF}), and $2.41\times$ (\texttt{Graphlike GRU}). Triads separate full-DEM gated models from \texttt{Graphlike} and \texttt{Add-LTF} (with minor rank inversions: $2.69\times > 2.41\times$ and $4.03\times < 4.87\times$), while trailing \texttt{ExactBayes} ($30.3\times$, $3.282$ vs.\ $0.108$ nats), reflecting $\sim 5\times$ higher equivalent-prefix drift at the $0.35$ tolerance.
+
+On unrestricted pairs (Table~\ref{tab:causal}, Figure~\ref{fig:causal}B), rank-1 \texttt{LEACE-Hellinger} flips $81.2\%$ of decisions ($80.8\%$ raw and $85.6\%$ normalized recovery in Stage~1, Table~\ref{tab:causal_app}) mainly because scalar $\lambda_4$ alone (\texttt{LEACE-Str.} $r=1$) flips $73.2\%$. Matching $|\Delta\lambda_4| \le 0.25$ removes that 1D effect (\texttt{LEACE-Str.} $r=1$: $12.1\%$ vs.\ $9.0\%$ unpatched), while full swaps hold $82.3\%$. Rank-9 marginal steering (\texttt{LEACE-Str.}: $0.437$) trails \texttt{Top-9 PCA} ($0.643$) and 1-seed \texttt{DAS} ($0.664$), rising to $0.712$ (\texttt{PCA}) and $0.653$ (\texttt{LEACE-Hell.}) at $r=16$ (vs.\ $0.222$ Euclidean). \texttt{Graphlike GRU} reaches comparable $\lambda_4$-matched recovery at $r=16$ ($0.630$ \texttt{LEACE}, $0.671$ \texttt{PCA}) because pairwise chains also track an 8-stabilizer boundary. In \texttt{Causal-TF}, patching slice $t^*=4$ alone scores $0.333$ (vs.\ $0.242$ unpatched) compared to $0.737$ for swapping the prefix key-value cache $0 \dots t^*$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_willow_and_d5_spatial.pdf}
+  \caption{\textbf{Willow hardware ($d=3, R=10$) and exploratory $d=5$ spatial steering.} \textbf{A:} Held-out pair-4 LER ($10{,}000$ shots/dataset, $\pm 1$ binomial SE, $n=3$ neural seeds) across three Willow datasets (two physical patches), including \texttt{Harmony}, \texttt{Libra}, and \texttt{ExactDEM}. \textbf{B:} Unrestricted mid-circuit ($t^*=4$) \texttt{MWPM-Corr} steering inside the top-256 calibration basis of \texttt{SpatialGated} (\texttt{+Aux}, $n=2$, $800$ pairs, LER $0.0697$ vs.\ $0.0790$ \texttt{MWPM-Std} and $0.0626$ \texttt{MWPM-Corr}).}
+  \label{fig:willow_d5}
+\end{figure}
+
+\paragraph{Willow hardware validation and exploratory $d=5$ spatial scaling (RQ1 to RQ4).}
+Across all 9 physical Willow $d=3, R=10$ patches ($18$ $X$/$Z$ datasets, $900{,}000$ shots, Appendix Table~\ref{tab:willow_all18}), \texttt{ExactDEM} averages $0.0613$ LER, beating \texttt{Libra} ($0.0621$, $99.32\%$ agreement) on $9/9$ patches and $16/18$ datasets (pooled continuity-corrected McNemar $+655$ shots, $z=8.33$, $p=7.85\text{e-}17$) and beating \texttt{Harmony} ($0.0631$, $z=15.18$), \texttt{CM-RL} ($0.0648$, $z=22.67$), \texttt{PairwiseBayes} ($0.0733$), shipped \texttt{DecompDEM} ($0.0799$), and \texttt{MWPM-Std} ($0.0814$) on all $18/18$. Three-rung hardware attribution assigns $59.0\% \pm 12.1\%$ across 18 datasets ($39.6\%$ to $87.2\%$) forward-order and $50.7\% \pm 11.2\%$ per patch ($\pm 18.5\%$ across 18 datasets) under Shapley averaging to $\ge 3$-det faults ($42.0\% \pm 20.7\%$ to 2-det splits, \texttt{q6\_3/Z} $-10.3\%$ outlier in Table~\ref{tab:willow_all18}).
+
+On held-out word pair~4 of three Willow datasets (two patches, $10\text{K}$ shots, SE $\pm 21$ to $30$ shots, Figure~\ref{fig:willow_d5}A, Table~\ref{tab:willow_app}), fine-tuned \texttt{GRU} (\texttt{+Aux}) closes $85.8\%$, $87.5\%$, and $95.3\%$ of matching's gap ($75.6\%$ to $94.0\%$ \texttt{1-Bit}, dipping $77.8\% \to 75.6\%$ on \texttt{q6\_7/Z}, and $75.6\%$ to $88.3\%$ DEM-pretrained). Point LER beats \texttt{MWPM-Std}, \texttt{PairwiseBayes}, and \texttt{CM-RL} on every dataset and seed (mean $16$ to $35$ shots below \texttt{CM-RL}, $9$ to $46$ per seed), within SE of \texttt{Harmony}/\texttt{Libra} while trailing \texttt{ExactDEM}, the stronger of \texttt{Harmony}/\texttt{Libra}, and larger \texttt{AlphaQubit}~\citep{acharya2024willow} (Table~S1) and \texttt{AlphaQubit~2}~\citep{senior2025alphaqubit2} (paired tests need per-shot logs). Core $d=3$ probing and hyperedge results replicate (Table~\ref{tab:willow_app}: $f_5$ $R^2 = 0.921$ to $0.956$, \texttt{+Aux} lifts $\mathrm{logit}(\eta_5)$ by $+0.082$ to $+0.100$, decomposed \texttt{Graphlike} drops to $18.2\%$ to $30.8\%$ match and $1.99$ to $2.25\times$ triads), though Willow's $0.30$ tolerance leaves \texttt{Graphlike} 1D flips ($0.179$ to $0.317$) and \texttt{Graphlike} \texttt{PCA-16} beats \texttt{GRU+Aux} on \texttt{q6\_7/Z} ($0.699$ vs.\ $0.669$, below \texttt{GRU 1-Bit} $0.721$). On \texttt{q6\_3/Z}, \texttt{FT} trims LER by $10$ shots while nudging \texttt{ExactDEM} match down ($77.6\% \to 70.2\%$), showing hardware-DEM mismatch.
+
+At $d=5, R=8, p=0.008$ (Table~\ref{tab:d5_steering_app}, Figure~\ref{fig:willow_d5}B), flat \texttt{GRU-192} ($0.0937$) and \texttt{Gated-LTF} ($0.1090$) trail \texttt{MWPM-Std} ($0.0791$), while 2D \texttt{SpatialGated} beats \texttt{MWPM-Std} ($0.0790$ x86\_64) under \texttt{1-Bit} ($0.0706$, $n=1$) and \texttt{+Aux} ($0.0697 \pm 0.0003$, $n=2$, $56.8\%$ toward \texttt{MWPM-Corr} $0.0626$, \texttt{Graphlike} collapsing at $0.3859$). Both probe 32-suffix \texttt{MWPM-Corr} at $R^2 = 0.637$ (vs.\ $0.054$ ridge, $0.036$ MLP on 4K splits). On $800$ \emph{unrestricted} pairs in the top-256 basis ($0.062 / 0.895$), rank-1 \texttt{LEACE} locates 1D parity ($0.651$ \texttt{+Aux}, $0.681$ \texttt{1-Bit}) where \texttt{PCA-1} stalls ($0.136$, $0.154$). For $r \ge 16$, \texttt{PCA} beats \texttt{LEACE} ($0.774$ to $0.822$ vs.\ $0.748$ to $0.779$), while \texttt{Euclidean} stays just above random p95 ($0.089$ to $0.137$ vs.\ $0.067$ to $0.128$). Appendix~\ref{app:scaling} gives transfer and repetition results.
+
+\section{Discussion, Limitations, and Conclusion}
+\label{sec:discussion}
+
+\paragraph{Do neural decoders hold beliefs?}
+At $d=3$, the answer is partial. Recurrent decoders trained on the final bit linearly encode $f_t$ near the exact-feature $\sqrt{b_t}\to f_t$ reference ($0.887$ to $0.956$) while leaving the 512-state simplex curved ($0.508$ to $0.556$ 1-bit \texttt{GRU}, $0.677$ \texttt{Gated-LTF}). Aux loss linearizes $\eta_t$ at fixed $d=3$ LER. Pairwise \texttt{Graphlike} and weak \texttt{Add-LTF} ($2.1\%$ gap) also get high $R^2$, so hyperedge match, partial $R^2$, and triads verify multi-detector use (while parity-matched swaps test carry-over beyond 1D parity).
+
+\paragraph{Limitations.}
+Exact filtering scales as $O(2^{m_t + m_{t+1}})$, capping exact posteriors at $d=3$ ($512$ states). At $d=5$ ($33.6\text{M}$ states), \texttt{SpatialGated} trails \texttt{MWPM-Corr} ($0.0697$ vs.\ $0.0626$), uses $n=1$ to $2$ seeds with a collapsed \texttt{Graphlike} run, tests unrestricted pairs, and stops at step 6{,}000 (like Stage~2). Willow runs cover 3 datasets on 2 of 9 patches ($10\text{K}$ slices, $\pm 21$ to $30$ shots SE, no per-shot logs), select on pair~3, omit \texttt{Graphlike} FT, and treat the RL-DEM as shipped. \texttt{Gated-LTF} vs.\ \texttt{Add-LTF} varies params/LN, \texttt{DAS} uses 1 seed, transfer omits \texttt{MWPM-Corr}, and Stage-1 $p$-values reflect seed variance.
+
+\paragraph{Conclusion.}
+Across \texttt{Stim} and $900{,}000$ Willow shots, our three-rung DEM filters trace $61.8\%$ (simulation) and $50.7\%$ (Willow) of matching's extra error to $\ge 3$-detector faults under Shapley averaging. Recurrent decoders read out continuation log-odds linearly while leaving the 512-state posterior curved. Pairwise and weak controls show why linear probes alone do not verify multi-detector filtering.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\newpage
+\appendix
+\section{Provenance, Hyperparameters, and Hypothesis Registry}
+\label{app:registry}
+
+Stage-1 configs and analysis code were SHA-256 hashed locally prior to execution (not externally pre-registered: \path{configs/kill_test.json} \texttt{cbfd70b02beb}, \path{configs/main_study.json} \texttt{3fb5d0bcd62c}, \path{interventions.py} \texttt{2cff8ead1153}, \path{01_kill_test.py} \texttt{8382312afeb4}, \path{03_analyze.py} \texttt{a4fbf0470ff9}), and \path{scripts/07_verify_paper_tables.py} checks the formatted numeric cells of Tables~\ref{tab:decoding} to~\ref{tab:d5_steering_app} plus headline Abstract, Appendix~A, and Conclusion figures against the saved JSON outputs under round-half-up arithmetic (main-text prose and figures are audited separately):
+\begin{enumerate}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+  \item \textbf{Feasibility pilot outcome and hypothesis revision:} Our $R=6, t^*=3$ feasibility pilot ($19.6\text{s}$ on Apple M4 Pro, $1.28\text{M}$ shots, seeds $11001..11011$) passed splice validity ($0.00$ float32 splice error, $0.949$ full-swap match), decoding (\texttt{GRU} $0.1023$ vs.\ \texttt{MWPM-Std} $0.1046$), triad invariance ($13.10\times$ under wide band matching), and steering ($r=16$ \texttt{LEACE} $0.919$ vs.\ $0.156$ random), but failed its original cross-capacity probe bar requiring linear \texttt{Ridge}$(s_3)$ ($0.872$) to exceed nonlinear 256-unit \texttt{RawHist-MLP} ($0.886$) by $+0.08$ (scoring $-0.014$, vs.\ $0.960$ for equal-capacity \texttt{MLP}$(s_3)$). Before running any Stage-1 seed ($20000+$), we revised to equal-capacity tests and 1-to-1 caliper matching, reporting both Holm~\citep{holm1979simple} families in Table~\ref{tab:registry}. Family~I and Family~II share two overlapping tests (I.2/II.4 and I.3/II.6), and test II.3 compares \texttt{Pure-Memory} \texttt{Ridge}$(s_4)$ ($0.961$) against \texttt{Myopic-2} ($-0.057$), which receives identically zero inputs on silent slices $t-1, t$ (the non-trivial baseline is \texttt{RawHist-MLP} at $0.925$, Table~\ref{tab:probing_app}).
+  \item \textbf{Maintenance updates, RNG provenance, and excluded imitator:} Before Stage~1, memory cleanup (\path{gc.collect()}/\path{mps.empty_cache()}) was added to \path{02_run_main.py} (\texttt{9b3f2565} to \texttt{9af9ed17}), and an output-length bug ($30{,}000$ test vs.\ $20{,}000$ cal) was fixed in non-frozen \path{probes.py}. After Stage-1 results completed, \path{02_run_main.py} (\texttt{9af9ed17} to \texttt{8058030a}) added \texttt{gated\_looped\_tf} for the post-hoc width-32 diagnostic without altering any Stage-1 path. Because \texttt{Stim~1.16.0}'s SIMD RNG differs between macOS ARM64 (where all Stage-1/2 runs executed) and x86\_64 Linux (where Willow, $d=5$ \texttt{SpatialGated}, and the Shapley addendum executed), every stage scores all baselines on its own shared test split. In Stage~2, an exploratory \texttt{MWPM-Imitator GRU} ($102.9\text{K}$) selected step 500 ($512\text{K}$ shots, $0.1614$ test LER, $0.831$ $\lambda_4$, $0.765$ $f_4$, $31.4\%$ hyperedge match, $1.70/41.1\times$ triad) because validation BCE scored true circuit labels rather than \texttt{MWPM} teacher labels (it reached $0.1358$ min val LER by step 6{,}000), so we exclude this bug-stopped checkpoint from main tables and figures and use 6{,}000-step \texttt{Graphlike GRU} as our pairwise reference.
+  \item \textbf{Hyperparameters and logged compute:} Models train with AdamW~\citep{loshchilov2019adamw} (weight decay $10^{-4}$, clip $1.0$, OneCycle cosine schedule: $10\%$ warmup in Stage~1, $8\%$ in Stage~2), selecting lowest 20{,}000-shot val BCE every 250 steps in Stage~1 (200 in depth transfer on a 12{,}000-shot $R=8$ split) and every 500 steps in Stage~2. Stage~1 ($65.0\text{ min}$ summed across 90 run JSONs) uses batch $512$, $\mathrm{lr}=3\times 10^{-3}$, $2{,}500$ steps ($3{,}000$ in depth transfer), and post-hoc \texttt{Gated-LTF}$^*$ ($10.1\text{ min}$, 5 seeds) uses $3{,}000$ steps at $\mathrm{lr}=1.5\times 10^{-3}$. Stage~2 ($75.6\text{ min}$ logged completion pass resuming from 24 saved factorial JSONs) uses batch $1{,}024$: $6{,}000$ steps on $d=3$ and \texttt{SI1000}-inspired ($\mathrm{lr}=2.5\times 10^{-3}$ \texttt{GRU}, $1.5\times 10^{-3}$ looped, where all factorial seeds select step $6{,}000$ and \texttt{Graphlike GRU} seed $41002$ selects $4{,}000$) and $7{,}000$ steps on compact $d=5$ surface and repetition codes. MLP probes use 256 LayerNorm-GELU units (decay $10^{-3}$, $85/15$ val split: $\mathrm{lr}=2\times 10^{-3}$, batch $512$, 35 epochs, patience 6 in Stage~1, and $\mathrm{lr}=2.5\times 10^{-3}$, batch $1{,}024$, 28 epochs, patience 5 in Stage~2).
+  \item \textbf{Willow hardware and $d=5$ spatial runs (free Colab Tesla T4, x86\_64, $\$0$):} All Willow ($12.7\text{ min}$ 18-dataset audit, $45.9\text{ min}$ summed across the three 9-run neural datasets in \path{scripts/08_willow_hardware_v11.py}, which also defines an unrun \texttt{WillowGatedLTF} prototype class), $d=5$ \texttt{SpatialGated} ($133.1\text{ min}$ across 4 runs in \path{scripts/09_d5_spatial_v11.py}, $6{,}000 \times 2{,}048 = 12.29\text{M}$ shots, $\mathrm{lr}=2\times 10^{-3}$, fp16 AMP), and CPU Shapley/McNemar audit runs ($16.0\text{ min}$ in \path{scripts/10_audit_addendum.py}) used \texttt{Stim~1.16.0}, \texttt{PyMatching~2.4.0}, and \texttt{PyTorch~2.14.1+cu130}.
+\end{enumerate}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Original pre-pilot (Family~I) and revised (Family~II) hypothesis tests on Stage-1 flagship $d=3, R=8, p=0.010$ runs ($n=5$ seeds, $1.28\text{M}$ shots, shared 30{,}000-shot test set).} One-sided Student $t$-tests ($\mathrm{df}=4$) across seeds only, with joint Holm-Bonferroni adjustment across \texttt{GRU} and \texttt{Add-LTF} ($m=6$ in Family~I, $m=12$ in Family~II), plus post-hoc 5-seed \texttt{Gated-LTF}$^*$ means.}
+  \label{tab:registry}
+  \footnotesize
+  \setlength{\tabcolsep}{0.9pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+    \toprule
+    Test ID & Alternative ($H_1$) & \texttt{GRU} Mean$\pm$SD & $t_{4}$ & Raw $p$ & Holm $p$ & \texttt{Add-LTF} & \texttt{G-LTF}$^*$ \\
+    \midrule
+    \multicolumn{8}{@{}l}{\textbf{Family I: Original Pre-Pilot Specification ($m=6$ joint Holm family)}} \\
+    I.1 Cross-cap.\ $R^2$ & $\text{Ridge}(s_4) - \text{RawMLP} > 0.08$ & $+0.050\pm0.006$ & $-11.12$ & $0.9998$ & $1.000$ & $-0.368$ ($1.0$) & $+0.028$ \\
+    I.2 Equiv.\ ratio & $\text{Shift}_{\text{c}}/\text{Shift}_{\text{m}} > 2.0\times$ & $4.582\pm0.502$ & $11.51$ & $1.63\text{e-}4$ & $\mathbf{8.13\text{e-}4}$ & $1.019$ ($1.0$) & $3.411$ \\
+    I.3 Decomp.\ lift & $R^2(\Delta f_4) - R^2_{\text{init}} > 0.10$ & $+0.355\pm0.003$ & $186.13$ & $2.50\text{e-}9$ & $\mathbf{1.50\text{e-}8}$ & $+0.043$ ($1.0$) & $+0.278$ \\
+    \midrule
+    \multicolumn{8}{@{}l}{\textbf{Family II: Revised Pre-Stage-1 Specification ($m=12$ joint Holm family)}} \\
+    II.1 Lin.\ untangle & $\text{Ridge}(s_4) - \text{RawRidge} > 0.30$ & $+0.725\pm0.006$ & $155.72$ & $5.10\text{e-}9$ & $\mathbf{4.59\text{e-}8}$ & $+0.308$ ($1.0$) & $+0.703$ \\
+    II.2 Equal-cap.\ MLP & $\text{MLP}(s_4) - \text{RawMLP} > 0.00$ & $+0.106\pm0.001$ & $230.98$ & $1.05\text{e-}9$ & $\mathbf{1.16\text{e-}8}$ & $-0.383$ ($1.0$) & $+0.091$ \\
+    II.3 Pure-mem.\ floor & $\text{Ridge}_{\text{PM}} - \text{Myop2} > 0.50$ & $+1.018\pm0.002$ & $526.93$ & $3.89\text{e-}11$ & $\mathbf{4.67\text{e-}10}$ & $+0.463$ ($1.0$) & $+1.005$ \\
+    II.4 Equiv.\ ratio & $\text{Shift}_{\text{c}}/\text{Shift}_{\text{m}} > 2.5\times$ & $4.582\pm0.502$ & $9.28$ & $3.75\text{e-}4$ & $\mathbf{2.62\text{e-}3}$ & $1.019$ ($1.0$) & $3.411$ \\
+    II.5 Rank-1 LEACE & $\text{LEACE}_{1} - \text{Rand95}_{1} > 0.50$ & $+0.743\pm0.017$ & $32.08$ & $2.82\text{e-}6$ & $\mathbf{2.25\text{e-}5}$ & $+0.000$ ($1.0$) & $+0.627$ \\
+    II.6 Decomp.\ lift & $R^2(\Delta f_4) - R^2_{\text{init}} > 0.10$ & $+0.355\pm0.003$ & $186.13$ & $2.50\text{e-}9$ & $\mathbf{2.50\text{e-}8}$ & $+0.043$ ($1.0$) & $+0.278$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{Depth Transfer, Width Scaling, Loop Passes, and Repetition Controls}
+\label{app:scaling}
+
+Figure~\ref{fig:decoding} shows synthetic Bayes gap closure across noise rates and $\ge 3$-detector disagreement match across all 6{,}000-step Stage-2 models. On our 50{,}000-shot \texttt{PyMatching~2.4.0} low-$p$ diagnostic ($d=3, R=8$), merging only \texttt{Stim}'s $90$ same-basis 2-detector boundary splits lowers \texttt{MWPM-Corr} LER from $0.0187$ to $0.0167$ at $p=0.003$ (vs.\ $0.0164$ \texttt{MWPM-Std}), from $0.0428$ to $0.0398$ at $p=0.005$ (vs.\ $0.0408$), and from $0.1328$ to $0.1304$ at $p=0.010$ (vs.\ $0.1358$), explaining why default \texttt{Stim} correlated matching degrades at low $p$ while aiding higher-noise $d=3$ and $d=5$ regimes. Figure~\ref{fig:ood} and Table~\ref{tab:scaling_rep} summarize depth transfer ($R \in \{4,6,8\} \to \{12,16\}$, where transferred $t=4$ $\lambda_t$ probes hold $R^2=0.899$ at $t=8, R=16$), test-time loop scaling ($K=1 \dots 6$ on \texttt{Gated-LTF}$^*$: LER drops $0.2699 \to 0.1404$ at $K=3$ before drifting to $0.2173$ at unseen $K=6$), \texttt{GRU} width scaling, and repetition splits ($d=5$ $L=1$ rates $10.4\%$ at $p=0.010$ and $35.0\%$ at $p=0.050$).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_decoding_and_hyperedges.pdf}
+  \caption{\textbf{Synthetic Bayes gap closure and $\ge 3$-detector hyperedge alignment ($d=3, R=8$).} \textbf{A:} Percentage of the \texttt{MWPM-Std}-to-\texttt{ExactBayes} LER gap closed across Stage-1 depolarizing ($1.28\text{M}$ shots), \texttt{SI1000}-inspired ($6.14\text{M}$), and Stage-2 flagship ($6.14\text{M}$) runs. \textbf{B:} \texttt{ExactBayes} agreement across all six 6{,}000-step Stage-2 models plus \texttt{Graphlike GRU} on the $1{,}854$ $\ge 3$-detector disagreement shots.}
+  \label{fig:decoding}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_ood_depth_and_loops.pdf}
+  \caption{\textbf{Zero-shot circuit-depth transfer and test-time loop scaling ($d=3, p=0.010$).} \textbf{A:} Models trained on $R \in \{4,6,8\}$ evaluated zero-shot at unseen $R \in \{12,16\}$ (20{,}000 shots/depth). \textbf{B:} Test-time recurrent loops $K \in \{1,2,3,4,6\}$ on post-hoc \texttt{Gated-LTF}$^*$ (trained on $K \in \{2,3,4\}$).}
+  \label{fig:ood}
+\end{figure}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Zero-shot depth transfer, \texttt{GRU} width scaling, and repetition-code splits.} Panel~A evaluates 20{,}000 test shots per depth ($^\dagger$unseen depths, transferring the $R=8, t=4$ $\lambda_t$ probe to $t=R/2$). Panel~B sweeps width $D$ ($R=8, p=0.010$, 30{,}000 shots). Panel~C reports Stage-1 ($1.28\text{M}$ shots, $n=3$) alongside Stage-2's split comparing \texttt{ExactBayes}, native uncorrupted \texttt{MWPM}, and \texttt{Stim}-decomposed \texttt{MWPM}.}
+  \label{tab:scaling_rep}
+  \footnotesize
+  \setlength{\tabcolsep}{1.8pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{\hspace{6pt}}lrrrrr@{}}
+    \toprule
+    \multicolumn{6}{@{}l}{\textbf{A. Depth Transfer ($d=3$, train $R \in \{4,6,8\}$)}} & \multicolumn{6}{l@{}}{\textbf{B. \texttt{GRU} Width Sweep ($d=3, R=8, p=0.010$)}} \\
+    \cmidrule(r{6pt}){1-6} \cmidrule(l){7-12}
+    $R$ & \texttt{Exact} & \texttt{MWPM} & \texttt{GRU} & Gap & $\lambda_{R/2}$ $R^2$ & $D$ & Params & LER & Gap & Act.\ $R^2$ & $r=1 / 16$ \\
+    \midrule
+    4  & 0.0621 & 0.0728 & \textbf{0.0682} & 42.7\% & 0.931 & 32  & 7.0K   & 0.1428 & $-38.7\%$ & 0.830 & 0.786 / 0.874 \\
+    6  & 0.0904 & 0.1098 & \textbf{0.0997} & 52.0\% & 0.928 & 64  & 26.4K  & \textbf{0.1327} & 5.0\% & 0.857 & 0.804 / 0.892 \\
+    8  & 0.1127 & 0.1386 & \textbf{0.1243} & 55.1\% & 0.926 & 128 & 101.9K & \textbf{0.1258} & 35.2\% & 0.895 & 0.808 / 0.912 \\
+    12$^\dagger$ & 0.1540 & 0.1910 & \textbf{0.1813} & 26.2\% & 0.918 & 256 & 400.4K & \textbf{0.1218} & \textbf{52.3\%} & \textbf{0.923} & \textbf{0.812 / 0.919} \\
+    16$^\dagger$ & 0.1898 & 0.2326 & \textbf{0.2272} & 12.6\% & 0.899 & \na & \na & \na & \na & \na & \na \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+    \toprule
+    \multicolumn{9}{@{}l}{\textbf{C. Repetition-Code Splits ($R=8$, 30{,}000 shots: Stage-1 Split [Cols.\ 2 to 8] vs.\ Stage-2 Split [Col.\ 9])}} \\
+    \midrule
+    Cell $(d, p)$ & \texttt{Exact} & \texttt{MWPM}$_{\text{Dec}}$ & \texttt{GRU} (1.3M) & Act.\ $R^2$ & Pure-Mem $R^2$ & Hell.\ $R^2$ & Ratio & Stage-2 \texttt{Exact} / \texttt{Nat} / \texttt{Dec} \\
+    \midrule
+    $(3, 0.010)$ & 0.0153 & 0.0183 & 0.0156$\pm$0.0001 & 0.996 & 0.998 & 0.929 & $9.96\times$ & 0.0150 / 0.0155 / 0.0176 \\
+    $(3, 0.020)$ & 0.0577 & 0.0649 & 0.0578$\pm$0.0002 & 0.990 & 0.975 & 0.921 & $10.81\times$ & 0.0543 / 0.0564 / 0.0622 \\
+    $(3, 0.050)$ & 0.2321 & 0.2514 & 0.2347$\pm$0.0003 & 0.976 & 0.984 & 0.898 & $7.58\times$ & 0.2318 / 0.2393 / 0.2515 \\
+    $(5, 0.010)^\star$ & 0.0023 & 0.0022 & 0.0052$\pm$0.0012 & 0.925 & 0.962 & 0.622 & $6.14\times$ & 0.0025 / 0.0025 / 0.0026 \\
+    $(5, 0.020)$ & 0.0166 & 0.0176 & 0.0236$\pm$0.0008 & 0.906 & 0.905 & 0.620 & $6.97\times$ & 0.0175 / 0.0188 / 0.0192 \\
+    $(5, 0.050)$ & 0.1619 & 0.1738 & 0.1931$\pm$0.0004 & 0.721 & 0.637 & 0.545 & $4.04\times$ & 0.1637 / 0.1697 / 0.1753 \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{2pt}
+  {\footnotesize \raggedright $^\star$On Stage-2's $(5, 0.010)$ split, $7.17\text{M}$-shot \texttt{GRU} (\texttt{+Aux}, $\mathrm{lr}=2\times 10^{-3}$) reaches $0.0028 \pm 0.0001$ LER vs.\ $0.0025$ native \texttt{MWPM}.\par}
+\end{table}
+
+\section{Stage-1 Probing Strata and Rank-1..32 Subspace Sweep}
+\label{app:strata}
+
+Tables~\ref{tab:probing_app} and~\ref{tab:causal_app} report Stage-1 ($1.28\text{M}$-shot, $n=5$) probing across all four strata and general-pair steering across $r \in \{1 \dots 32\}$. A single logical probe fit at $t=3$ on \texttt{GRU} transfers across bulk slices $t' \in \{2,4,5,6,7\}$ at $R^2 \in [0.852, 0.928]$, and single-stabilizer gauge relabelings at $t^*=4$ span $R^2 \in [0.824, 0.930]$.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Stage-1 mid-circuit ($t^*=4$) continuation probing across all four strata ($d=3, R=8, p=0.010$, $n=5$ seeds, 20{,}000 cal shots, 30{,}000 test shots).} Out-of-sample $R^2$ on $f_4$ (probes fit across all 20{,}000 calibration shots).}
+  \label{tab:probing_app}
+  \footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+    \toprule
+    Stratum ($N_{\text{test}}$) & \texttt{GRU} Ridge & \texttt{GRU} MLP & Lin.\ Rat. & KL-$R^2$ & \texttt{Init} & \texttt{Raw} Ridge & \texttt{Raw} MLP & \texttt{Myop-2} & Hash \\
+    \midrule
+    \texttt{All} ($30{,}000$) & 0.907$\pm$0.006 & 0.959 & 0.945 & 0.887 & 0.314 & 0.226 & 0.861 & 0.270 & 0.027 \\
+    \texttt{Active} ($27{,}876$) & \textbf{0.900$\pm$0.006} & \textbf{0.956} & \textbf{0.941} & \textbf{0.881} & 0.263 & 0.175 & 0.850 & 0.236 & $-0.008$ \\
+    \texttt{Ambiguous} ($25{,}995$) & 0.892$\pm$0.007 & 0.953 & 0.936 & 0.875 & 0.213 & 0.126 & 0.838 & 0.198 & $-0.008$ \\
+    \texttt{Pure-Memory} ($5{,}272$) & \textbf{0.961$\pm$0.002} & \textbf{0.983} & \textbf{0.978} & \textbf{0.962} & 0.213 & 0.163 & 0.925 & $-0.057$ & $-0.009$ \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Stage-1 general-pair causal steering across $r \in \{1 \dots 32\}$ on flagship \texttt{GRU} ($d=3, R=8, p=0.010$, $n=5$ seeds, 1{,}500 pairs).} Unpatched $0.052 \pm 0.004$, full 128-dim swap $0.936 \pm 0.009$, and \texttt{Cov-Rand p95} uses 25 draws.}
+  \label{tab:causal_app}
+  \footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}rrrrrrrr@{}}
+    \toprule
+    $r$ & LEACE $P_{\text{obl}}^{(r)}$ & Recov. & Top-$r$ PCA & Euc.\ $P_{\text{euc}}^{(r)}$ & Cov-Rand p95 & Shuffled & Complement \\
+    \midrule
+    1  & \textbf{0.808$\pm$0.016} & \textbf{85.6\%} & 0.657$\pm$0.067 & 0.121$\pm$0.009 & 0.066$\pm$0.005 & 0.061$\pm$0.007 & 0.173$\pm$0.010 \\
+    2  & \textbf{0.835$\pm$0.021} & \textbf{88.6\%} & 0.772$\pm$0.037 & 0.175$\pm$0.023 & 0.074$\pm$0.013 & 0.068$\pm$0.016 & 0.151$\pm$0.016 \\
+    4  & \textbf{0.843$\pm$0.017} & 89.5\% & 0.829$\pm$0.020 & 0.203$\pm$0.026 & 0.082$\pm$0.005 & 0.076$\pm$0.012 & 0.141$\pm$0.015 \\
+    9  & 0.881$\pm$0.011 & 93.9\% & \textbf{0.898$\pm$0.004} & 0.381$\pm$0.060 & 0.119$\pm$0.014 & 0.099$\pm$0.014 & 0.108$\pm$0.012 \\
+    16 & 0.910$\pm$0.008 & 97.1\% & \textbf{0.912$\pm$0.008} & 0.422$\pm$0.059 & 0.171$\pm$0.014 & 0.134$\pm$0.023 & 0.078$\pm$0.008 \\
+    32 & 0.918$\pm$0.008 & 98.1\% & \textbf{0.931$\pm$0.008} & 0.545$\pm$0.056 & 0.274$\pm$0.025 & 0.231$\pm$0.040 & 0.073$\pm$0.004 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\section{Complete Willow Hardware Audit and Exploratory $d=5$ Tables}
+\label{app:willow_d5}
+
+Table~\ref{tab:willow_all18} lists every individual $X$/$Z$ dataset across all 9 physical Willow $d=3, R=10$ patches ($18$ datasets, $900{,}000$ shots) with forward and Shapley attribution shares plus McNemar $z$-scores against \texttt{Libra}. Table~\ref{tab:willow_app} details the 3-dataset Willow neural study (2 physical patches), and Table~\ref{tab:d5_steering_app} separates all rotated $d=5$ decoding and steering comparisons cleanly from Table~\ref{tab:decoding}.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Complete per-dataset audit of all 9 physical Google Willow $d=3, R=10$ patches across $X$ and $Z$ bases ($18$ datasets $\times$ $50{,}000$ shots = $900{,}000$ shots, Zenodo \texttt{13273331}).} \texttt{ExactDEM} beats \texttt{Libra} on $9/9$ physical patches and $16/18$ datasets (pooled $99.32\%$ agreement, continuity-corrected McNemar $+655$ shots, $z=8.33$, $p=7.85\text{e-}17$) and beats \texttt{Harmony} ($z=15.18$), \texttt{CM-RL} ($z=22.67$), \texttt{CM-SI1000} (mean $0.0711 \pm 0.0188$), \texttt{PairwiseBayes}, Google's shipped \texttt{DecompDEM} ($0.0799 \pm 0.0188$), and \texttt{MWPM-Std} on all $18/18$. Columns 8 and 9 report forward ($\ge 3$-det first) and order-invariant Shapley $\ge 3$-det shares (per-location $9$-patch Shapley mean $50.7\% \pm 11.2\%$, where \texttt{q6\_3/Z}'s $-10.3\%$ row reflects reverse-order \texttt{split2\_first} LER $0.0743$ breaking coupled RL-DEM weights above \texttt{MWPM-Std} $0.0608$). Column 10 ($z_{\text{Ex-Lib}}^*$) reports uncorrected per-dataset McNemar $z$-scores, whereas the pooled bottom row ($+8.33$) uses continuity correction.}
+  \label{tab:willow_all18}
+  \footnotesize
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+    \toprule
+    Dataset ($R=10$) & \texttt{ExactDEM} & \texttt{Libra} & \texttt{Harmony} & \texttt{CM-RL} & \texttt{Pairwise} & \texttt{MWPM-Std} & Fwd $\ge 3$ & Shap.\ $\ge 3$ & $z_{\text{Ex-Lib}}^*$ \\
+    \midrule
+    \texttt{q10\_7/X} & 0.0493 & 0.0491 & 0.0498 & 0.0517 & 0.0577 & 0.0646 & 54.7\% & 55.1\% & $-0.76$ \\
+    \texttt{q10\_7/Z} & 0.0541 & 0.0546 & 0.0555 & 0.0562 & 0.0662 & 0.0726 & 65.3\% & 63.8\% & $+1.53$ \\
+    \texttt{q2\_7/X} & 0.0539 & 0.0546 & 0.0571 & 0.0561 & 0.0610 & 0.0667 & 55.4\% & 38.4\% & $+2.34$ \\
+    \texttt{q2\_7/Z} & 0.0520 & 0.0519 & 0.0526 & 0.0532 & 0.0585 & 0.0671 & 42.9\% & 47.3\% & $-0.34$ \\
+    \texttt{q4\_5/X} & 0.0603 & 0.0611 & 0.0617 & 0.0639 & 0.0689 & 0.0756 & 56.3\% & 56.1\% & $+2.76$ \\
+    \texttt{q4\_5/Z} & 0.0516 & 0.0519 & 0.0530 & 0.0537 & 0.0661 & 0.0700 & 78.7\% & 70.6\% & $+0.88$ \\
+    \texttt{q4\_9/X} & 0.0615 & 0.0629 & 0.0638 & 0.0660 & 0.0767 & 0.0842 & 67.0\% & 62.3\% & $+3.93$ \\
+    \texttt{q4\_9/Z} & 0.0568 & 0.0579 & 0.0582 & 0.0603 & 0.0669 & 0.0747 & 56.5\% & 51.8\% & $+3.35$ \\
+    \texttt{q6\_11/X} & 0.0606 & 0.0616 & 0.0622 & 0.0642 & 0.0737 & 0.0808 & 65.0\% & 60.1\% & $+2.61$ \\
+    \texttt{q6\_11/Z} & 0.0601 & 0.0615 & 0.0629 & 0.0640 & 0.0682 & 0.0805 & 39.6\% & 44.0\% & $+3.43$ \\
+    \texttt{q6\_3/X} & 0.0494 & 0.0497 & 0.0499 & 0.0533 & 0.0666 & 0.0742 & 69.3\% & 60.4\% & $+0.89$ \\
+    \texttt{q6\_3/Z} & 0.0414 & 0.0418 & 0.0425 & 0.0443 & 0.0513 & 0.0608 & 51.2\% & $-10.3\%$ & $+1.51$ \\
+    \texttt{q6\_7/X} & 0.0970 & 0.0975 & 0.0988 & 0.1019 & 0.1102 & 0.1213 & 54.5\% & 57.8\% & $+0.98$ \\
+    \texttt{q6\_7/Z} & 0.0720 & 0.0730 & 0.0747 & 0.0778 & 0.0831 & 0.0930 & 52.8\% & 50.5\% & $+2.38$ \\
+    \texttt{q8\_5/X} & 0.0588 & 0.0604 & 0.0612 & 0.0622 & 0.0713 & 0.0783 & 64.3\% & 51.3\% & $+4.77$ \\
+    \texttt{q8\_5/Z} & 0.0471 & 0.0476 & 0.0492 & 0.0512 & 0.0585 & 0.0670 & 57.1\% & 50.0\% & $+1.57$ \\
+    \texttt{q8\_9/X} & 0.0981 & 0.0995 & 0.1007 & 0.1030 & 0.1229 & 0.1265 & 87.2\% & 73.5\% & $+2.96$ \\
+    \texttt{q8\_9/Z} & 0.0801 & 0.0805 & 0.0819 & 0.0839 & 0.0920 & 0.1070 & 44.1\% & 30.4\% & $+0.80$ \\
+    \midrule
+    \textbf{Mean (18 datasets)} & \textbf{0.0613} & 0.0621 & 0.0631 & 0.0648 & 0.0733 & 0.0814 & 59.0\% & 50.7\% & $+8.33$ \\
+    Cross-dataset SD & 0.0159 & 0.0161 & 0.0162 & 0.0167 & 0.0185 & 0.0190 & 12.1\% & 18.5\% & (16/18, 9/9 loc.) \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Disjoint-word neural probing and steering on 3 Willow datasets (2 physical patches, held-out word pair~4, $10{,}000$ shots/dataset, $n=3$ seeds, $104.5\text{K}$-param \texttt{GRU}, $t^*=5$).} \texttt{DEM}: DEM-pretrained (checkpoint selected on pair~3), \texttt{FT}: fine-tuned on pairs $0$ to $2$ ($30{,}000$ shots). Pair-4 baselines (\texttt{ExactDEM}, \texttt{Libra}, \texttt{Harmony}, \texttt{CM-RL}, \texttt{Pairwise}, \texttt{MWPM-Std}) are $0.0438$, $0.0445$, $0.0435$, $0.0477$, $0.0520$, $0.0602$ (\texttt{q6\_3/Z}, SE $\pm 0.0021$), $0.0754$, $0.0758$, $0.0781$, $0.0812$, $0.0877$, $0.0952$ (\texttt{q6\_7/Z}, SE $\pm 0.0027$), and $0.1012$, $0.1029$, $0.1020$, $0.1059$, $0.1166$, $0.1272$ (\texttt{q6\_7/X}, SE $\pm 0.0030$), with \texttt{Hyp} counts $298, 517, 554$ and exact-feature $\sqrt{b_5}\to f_5$ refs $0.967, 0.966, 0.966$ (\texttt{RawRidge} $0.186, 0.162, 0.185$, \texttt{RawMLP} $0.805, 0.687, 0.724$).}
+  \label{tab:willow_app}
+  \footnotesize
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrrrrrr@{}}
+    \toprule
+    Dataset & Cond. & LER (DEM/FT) & Gap (DEM/FT) & $f_5$ & $\eta_5$ & $\sqrt{b_5}$ & $\Delta f_{\mid\text{Pr}}$ & Hyp. & Triad & Gen $r_1$ & $\lambda_5$-m.\ $r_{1/16}$ \\
+    \midrule
+    \texttt{q6\_3/Z} & \texttt{1-Bit} & .0478/.0463 & 75.6/84.6\% & .952 & .798 & .590 & .172 & 77.5\% & 5.13/48.6 & .902 & .060/.881 \\
+                     & \texttt{+Aux} & .0471/\textbf{.0461} & 79.7/\textbf{85.8\%} & \textbf{.956} & \textbf{.898} & \textbf{.676} & .169 & \textbf{77.6\%} & \textbf{5.15}/49.3 & \textbf{.921} & .073/.851 \\
+                     & \texttt{Graph.} & .0618 & $-9.8\%$ & .901 & .590 & .414 & .063 & 30.8\% & 2.16/70.5 & .869 & .317/.799 \\
+    \midrule
+    \texttt{q6\_7/Z} & \texttt{1-Bit} & .0798/.0802 & 77.8/75.6\% & .923 & .813 & .576 & .198 & \textbf{72.0\%} & 4.55/53.4 & .870 & .074/.721 \\
+                     & \texttt{+Aux} & .0793/\textbf{.0779} & 80.3/\textbf{87.5\%} & \textbf{.938} & \textbf{.896} & \textbf{.647} & \textbf{.216} & 70.7\% & \textbf{4.56}/54.6 & \textbf{.900} & .118/.669 \\
+                     & \texttt{Graph.} & .0992 & $-20.4\%$ & .846 & .617 & .411 & .039 & 26.4\% & 1.99/71.7 & .825 & .179/.699 \\
+    \midrule
+    \texttt{q6\_7/X} & \texttt{1-Bit} & .1042/.1028 & 88.3/94.0\% & .921 & .802 & .555 & .235 & 69.2\% & 4.72/52.3 & \textbf{.898} & .206/.756 \\
+                     & \texttt{+Aux} & .1050/\textbf{.1024} & 85.5/\textbf{95.3\%} & \textbf{.935} & \textbf{.884} & \textbf{.638} & \textbf{.250} & \textbf{69.4\%} & \textbf{4.85}/57.5 & .896 & .211/.706 \\
+                     & \texttt{Graph.} & .1290 & $-7.1\%$ & .835 & .587 & .400 & .038 & 18.2\% & 2.25/77.1 & .835 & .296/.691 \\
+    \bottomrule
+  \end{tabular*}
+  \vspace{2pt}
+  {\footnotesize \raggedright Columns 5 to 12 give DEM-pretrained $t^*=5$ values (Triad: Model/Exact $\times$, $\lambda_5$-m.\ $r_{1/16}$: \texttt{LEACE-Str} $r=1$ / \texttt{Top-16 PCA}). After \texttt{FT}, \texttt{GRU} (\texttt{+Aux}) retains $f_5 = 0.951, 0.937, 0.930$, $\eta_5 = 0.897, 0.894, 0.885$, \texttt{Hyp} $70.2\%, 67.5\%, 66.6\%$, and triads $4.36, 3.98, 3.90\times$. \texttt{Graphlike GRU} was evaluated DEM-pretrained only.\par}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Exploratory rotated $d=5, R=8, p=0.008$ decoding and unrestricted mid-circuit ($t^*=4$) \texttt{MWPM-Corr} steering ($33.6\text{M}$ states, 30{,}000 test shots).} \textbf{Panel~A:} Compact Stage-2 models ($7.17\text{M}$ shots, ARM64 split: \texttt{MWPM-Std} $0.0791$, \texttt{MWPM-Corr} $0.0633$, raw ridge $0.043$) vs.\ 2D \texttt{SpatialGated} ($12.29\text{M}$ shots, x86\_64 split: \texttt{MWPM-Std} $0.0790$, \texttt{MWPM-Corr} $0.0626$, 4K-shot raw ridge $0.054$, raw MLP $0.036$). Gap is share of \texttt{MWPM-Std} to \texttt{MWPM-Corr} closed, and $R^2$ is linear ridge on 32-suffix \texttt{MWPM-Corr} decisions. \textbf{Panel~B:} Unrestricted steering ($800$ balanced pairs, top-256 calibration basis of $2{,}400$-dim state, unpatched/full $0.062 / 0.895$ \texttt{+Aux} and $0.070 / 0.890$ \texttt{1-Bit}). Collapsed \texttt{Graphlike} scored $0.500$ across all ranks.}
+  \label{tab:d5_steering_app}
+  \footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    \multicolumn{6}{@{}l}{\textbf{A. Rotated $d=5$ Decoding \& 32-Suffix \texttt{MWPM-Corr} Probing}} \\
+    \midrule
+    Model (Split, Seeds) & Params & Test LER ($\downarrow$) & Std$\to$Corr Gap & 32-Suffix $R^2$ & Notes \\
+    \midrule
+    \texttt{MWPM-Std} / \texttt{MWPM-Corr} (ARM64) & \na & 0.0791 / \textbf{0.0633} & 0 / 100\% & 0.043 (Raw) & Classical baselines \\
+    \texttt{GRU-192} (1-Bit / +Aux, $n=3$) & 237.3K & 0.0963 / 0.0937 & $< 0\%$ & 0.587 / 0.607 & SD $\pm 0.0031 / 0.0014$ \\
+    \texttt{Gated-LTF} (+Aux, $n=3$) & 44.9K & 0.1090$\pm$0.0031 & $< 0\%$ & 0.569 & No 2D spatial bias \\
+    \midrule
+    \texttt{MWPM-Std} / \texttt{MWPM-Corr} (x86\_64) & \na & 0.0790 / \textbf{0.0626} & 0 / 100\% & 0.054 (Raw) & Classical baselines \\
+    \texttt{SpatialGated} (1-Bit, $n=1$) & 157.7K & 0.0706 & 51.2\% & 0.637 & Beats \texttt{Std}, trails \texttt{Corr} \\
+    \texttt{SpatialGated} (+Aux, $n=2$) & 157.7K & \textbf{0.0697$\pm$0.0003} & \textbf{56.8\%} & \textbf{0.637} & Beats \texttt{Std}, trails \texttt{Corr} \\
+    \texttt{SpatialGated} (\texttt{Graphlike}, $n=1$) & 157.7K & 0.3859 & $< 0\%$ & 0.042 & Majority-class collapse \\
+    \bottomrule
+  \end{tabular*}
+  \par\vspace{4pt}
+  \setlength{\tabcolsep}{2.2pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+    \toprule
+    \multicolumn{9}{@{}l}{\textbf{B. Unrestricted $t^*=4$ \texttt{MWPM-Corr} Subspace Steering (Top-256 Basis of 2{,}400D State, $800$ Pairs)}} \\
+    \midrule
+    & \multicolumn{4}{c}{\texttt{SpatialGated (+Aux)} ($n=2$, LER $0.0697$)} & \multicolumn{4}{c}{\texttt{SpatialGated (1-Bit)} ($n=1$, LER $0.0706$)} \\
+    \cmidrule(lr){2-5} \cmidrule(lr){6-9}
+    Rank $r$ & \texttt{LEACE} & \texttt{Top-$r$ PCA} & \texttt{Euclidean} & \texttt{Rand p95} & \texttt{LEACE} & \texttt{Top-$r$ PCA} & \texttt{Euclidean} & \texttt{Rand p95} \\
+    \midrule
+    1  & \textbf{0.651} & 0.136 & 0.089 & 0.067 & \textbf{0.681} & 0.154 & 0.095 & 0.071 \\
+    4  & \textbf{0.688} & 0.346 & 0.122 & 0.072 & \textbf{0.695} & 0.579 & 0.125 & 0.080 \\
+    8  & \textbf{0.716} & 0.673 & 0.124 & 0.077 & 0.723 & \textbf{0.738} & 0.128 & 0.084 \\
+    16 & 0.748 & \textbf{0.774} & 0.126 & 0.092 & 0.759 & \textbf{0.814} & 0.129 & 0.094 \\
+    24 & 0.764 & \textbf{0.814} & 0.132 & 0.109 & 0.778 & \textbf{0.819} & 0.134 & 0.131 \\
+    32 & 0.779 & \textbf{0.822} & 0.137 & 0.128 & 0.784 & \textbf{0.836} & 0.138 & 0.138 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}
+
+\end{document}

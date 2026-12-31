@@ -1,0 +1,106 @@
+{
+  "circuit": "surf_d5_R8_p0.0080",
+  "condition": "spatial_aux",
+  "seed": 52001,
+  "n_params": 157735,
+  "state_dim": 2400,
+  "steps": 6000,
+  "batch_size": 2048,
+  "ler_mwpm_std": 0.07896666666666667,
+  "ler_mwpm_corr": 0.06263333333333333,
+  "ler_neural": 0.06986666666666666,
+  "gap_vs_mwpm_std_toward_corr": 0.5571428571428576,
+  "training": {
+    "wall_seconds": 2030.7542843299998,
+    "best_step": 6000,
+    "best_val_bce": 0.17294904589653015,
+    "best_val_ler": 0.07135,
+    "val_curve": [
+      {
+        "step": 1000,
+        "val_bce": 0.3193725049495697,
+        "val_ler": 0.1473,
+        "elapsed_s": 336.4243787579999
+      },
+      {
+        "step": 2000,
+        "val_bce": 0.22092504799365997,
+        "val_ler": 0.09365,
+        "elapsed_s": 675.1922473519999
+      },
+      {
+        "step": 3000,
+        "val_bce": 0.19943977892398834,
+        "val_ler": 0.08465,
+        "elapsed_s": 1014.1234315290003
+      },
+      {
+        "step": 4000,
+        "val_bce": 0.18327225744724274,
+        "val_ler": 0.0759,
+        "elapsed_s": 1352.9535452990003
+      },
+      {
+        "step": 5000,
+        "val_bce": 0.17466314136981964,
+        "val_ler": 0.0713,
+        "elapsed_s": 1691.9113875149997
+      },
+      {
+        "step": 6000,
+        "val_bce": 0.17294904589653015,
+        "val_ler": 0.07135,
+        "elapsed_s": 2030.7500473949995
+      }
+    ]
+  },
+  "probing_32suffix_mwpm_corr": {
+    "ridge_r2": 0.6404770316652805,
+    "mlp_r2": 0.6499385356881445,
+    "rawhist_ridge_r2": 0.053771575351331855,
+    "rawhist_mlp_r2": 0.03603497809716753
+  },
+  "steering_mwpm_corr_t4": {
+    "n_pairs": 800,
+    "match_none": 0.0675,
+    "match_full": 0.90125,
+    "ranks": {
+      "1": {
+        "leace_match": 0.64125,
+        "pca_match": 0.11375,
+        "euclidean_match": 0.08875,
+        "rand_p95": 0.07006250000000001
+      },
+      "4": {
+        "leace_match": 0.675,
+        "pca_match": 0.26875,
+        "euclidean_match": 0.12625,
+        "rand_p95": 0.0738125
+      },
+      "8": {
+        "leace_match": 0.70375,
+        "pca_match": 0.71625,
+        "euclidean_match": 0.1275,
+        "rand_p95": 0.0805
+      },
+      "16": {
+        "leace_match": 0.7375,
+        "pca_match": 0.79,
+        "euclidean_match": 0.13,
+        "rand_p95": 0.0891875
+      },
+      "24": {
+        "leace_match": 0.755,
+        "pca_match": 0.82,
+        "euclidean_match": 0.12875,
+        "rand_p95": 0.106625
+      },
+      "32": {
+        "leace_match": 0.77625,
+        "pca_match": 0.82125,
+        "euclidean_match": 0.13875,
+        "rand_p95": 0.1314375
+      }
+    }
+  }
+}

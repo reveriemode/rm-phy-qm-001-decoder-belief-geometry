@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this code or paper in your research, please cite it using the metadata below."
+title: "Do Neural Decoders Hold Beliefs? Exact Posteriors and Steering in QEC Decoders"
+type: software
+authors:
+  - family-names: "Khan"
+    given-names: "Mohammed Sameer"
+    affiliation: "Reverie Mode"
+    email: "sameer@reveriemode.org"
+license: "MIT"
+url: "https://reveriemode.org/research/quantum/001-decoder-belief-geometry"
+repository-code: "https://github.com/reveriemode/rm-phy-qm-001-decoder-belief-geometry"
+preferred-citation:
+  type: report
+  authors:
+    - family-names: "Khan"
+      given-names: "Mohammed Sameer"
+      affiliation: "Reverie Mode"
+  title: "Do Neural Decoders Hold Beliefs? Exact Posteriors and Steering in QEC Decoders"
+  year: 2027
+  institution:
+    name: "Reverie Mode"
