@@ -1,6 +1,6 @@
 # Codebase Architecture
 
-Engineering reference for `belief_decoders` (`RM-PHY-QM-001`). For paper prose, see [`paper/main.pdf`](../paper/main.pdf). For a zero-background conceptual guide, visit [reveriemode.org/research/quantum/001-decoder-belief-geometry/course](https://reveriemode.org/research/quantum/001-decoder-belief-geometry/course/).
+Engineering reference for `belief_decoders` (`RM-PHY-QM-001`). For paper prose, see [`paper/main.pdf`](../paper/main.pdf). For a zero-background conceptual guide, visit [reveriemode.org/research/quantum/001-decoder-belief-geometry/course](https://reveriemode.org/research/quantum/001-decoder-belief-geometry/course).
 
 ---
 

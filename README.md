@@ -5,7 +5,7 @@
 <p align="center">
   <strong>Reverie Mode Technical Report <code>RM-PHY-QM-001</code></strong><br />
   <a href="https://reveriemode.org/research/quantum/001-decoder-belief-geometry"><strong>Research Page</strong></a> &middot;
-  <a href="https://reveriemode.org/research/quantum/001-decoder-belief-geometry/course/"><strong>Interactive Course</strong></a> &middot;
+  <a href="https://reveriemode.org/research/quantum/001-decoder-belief-geometry/course"><strong>Interactive Course</strong></a> &middot;
   <a href="paper/main.pdf"><strong>Paper (PDF)</strong></a> &middot;
   <a href="docs/ARCHITECTURE.md"><strong>Code Docs</strong></a> &middot;
   <a href="docs/REPRODUCTION.md"><strong>Reproduction</strong></a> &middot;
