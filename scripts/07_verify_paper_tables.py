@@ -317,7 +317,7 @@ def verify_revision_checks(tex: str, root: Path) -> int:
     assert not re.search(r"56\.8%.*42\.0%", canonical)
     assert "\u2014" not in expanded and "\u2013" not in expanded
     assert ";" not in expanded, "Prose semicolons are disallowed in expanded manuscript"
-    assert not re.search(r"(/Users/sameer|/home/ubuntu|monkfromearth|RML-PHY|tekina|gatech|heylevo|theinternetfolks)", expanded, re.IGNORECASE)
+    assert not re.search(r"(/Users/|/home/|RML-[A-Z]+)", expanded, re.IGNORECASE)
     assert "leftover" in expanded
     checks += 9
     willow = _load_strict_json(root / "results" / "upgrades" / "v11_willow" / "w1_all18_three_rung.json")
