@@ -1,0 +1,19 @@
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Saved Willow pretrained and fine-tuned donor responses for \texttt{GRU+Aux}.} The three datasets occupy two physical locations (\texttt{q6\_7/Z} and \texttt{q6\_7/X} are two preparation-basis datasets at one patch, not independent patch replication). Weak/contrast gives absolute drift in nats, and \texttt{C/E} denotes contrast-over-weak drift (\texttt{E} = weak continuation-matched donor). RoM is the ratio of unrounded seed-mean shifts and MoR is the mean of three per-seed ratios across seeds 51001, 51002, and 51003 (triple counts follow that order). Each weak match tests only 64 target continuation log-odds, and these values do not reconstruct complete posterior equivalence, directed sign flips, or native use. Exact trajectory equivalence, equivalence-preserving continuation scores, and local rollout recovery are unavailable. Pair-3 selection precedes held-out pair-4 evaluation. No checkpoint gradients or per-triad outputs were saved, and rows report pooled seed summaries on separately selected triples rather than independent shot-level samples.}
+  \label{tab:willow_triad_absolute_drift}
+  \footnotesize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrr@{}}
+    \toprule
+    Patch/basis & GRU+Aux stage & Weak/contrast nats & C/E (RoM) & C/E (MoR) & Triples per seed \\
+    \midrule
+\texttt{q6\_3/Z} & Pretrained & $0.940$/$4.822$ & 5.131 & 5.147 & 143/151/169 \\
+\texttt{q6\_3/Z} & Fine-tuned & $1.141$/$4.963$ & 4.348 & 4.356 & 149/153/183 \\
+\texttt{q6\_7/X} & Pretrained & $0.881$/$4.270$ & 4.847 & 4.849 & 250/250/250 \\
+\texttt{q6\_7/X} & Fine-tuned & $0.921$/$3.573$ & 3.881 & 3.897 & 250/250/250 \\
+\texttt{q6\_7/Z} & Pretrained & $0.909$/$4.137$ & 4.553 & 4.556 & 196/208/205 \\
+\texttt{q6\_7/Z} & Fine-tuned & $0.916$/$3.646$ & 3.982 & 3.980 & 210/193/199 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

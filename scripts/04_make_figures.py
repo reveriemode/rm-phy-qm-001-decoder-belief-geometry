@@ -144,19 +144,19 @@ def build_fig0_conceptual(paper_figs: Path, docs_assets: Path) -> None:
 
     draw_arrow(3.66, 1.10, 3.79, 1.10, col_green)
 
-    # Column 3: Causal Subspace Steering
+    # Column 3: Controlled donor-state intervention tests.
     draw_box(3.81, 0.04, 1.66, 2.14, "#FAF8F5", "#9AE6B4")
-    ax.text(4.64, 2.02, "3. Causal Steering", fontsize=7.6, fontweight="bold", ha="center", color=col_green)
+    ax.text(4.64, 2.02, "3. State Interventions", fontsize=7.6, fontweight="bold", ha="center", color=col_green)
     draw_box(3.87, 1.38, 1.54, 0.50, col_green_bg, col_green, lw=0.75)
     ax.text(4.64, 1.71, r"Mid-circuit splice $t^*$", fontsize=6.9, fontweight="bold", ha="center", color=col_green)
     ax.text(4.64, 1.48, r"$s' = (I-P)s_A + Ps_B$", fontsize=6.7, ha="center", color=col_ink)
     draw_arrow(4.64, 1.35, 4.64, 1.18, col_green)
     draw_box(3.87, 0.11, 1.54, 1.04, "#FFFFFF", col_green, lw=0.75)
-    ax.text(4.64, 0.99, "Isolation Tests", fontsize=6.9, fontweight="bold", ha="center", color=col_ink)
-    ax.text(3.92, 0.77, r"• Triads $(A,B_{\mathrm{eq}},B_{\mathrm{cf}})$", fontsize=6.5, color=col_ink)
+    ax.text(4.64, 0.99, "Model-State Tests", fontsize=6.9, fontweight="bold", ha="center", color=col_ink)
+    ax.text(3.92, 0.77, "• Weak/contrast triads", fontsize=6.5, color=col_ink)
     ax.text(3.92, 0.56, r"• $\lambda$-matched $r\!=\!1\dots 16$", fontsize=6.5, color=col_green, fontweight="bold")
     ax.text(3.92, 0.35, r"• LEACE vs PCA/Euc", fontsize=6.5, color=col_ink)
-    ax.text(3.92, 0.16, r"• $d=5$ 2D Spatial", fontsize=6.5, color=col_muted)
+    ax.text(3.92, 0.16, "• Not a native-use test", fontsize=6.5, color=col_muted)
 
     save_dual(fig, paper_figs, docs_assets, "fig0_conceptual_mechanism")
 
@@ -186,6 +186,8 @@ def main() -> None:
     build_fig0_conceptual(paper_figs, docs_assets)
 
     fac = up["u2_u3_controlled_factorial_and_deconfounded_steering"]
+    record_path = root / "results" / "revision_saved_record_analysis.json"
+    saved_record_analysis = json.loads(record_path.read_text()) if record_path.exists() else None
     ceil = up["u1_exact_representation_ceilings"]
     si = up["u4a_si1000_asymmetric_superconducting_noise"]
 
@@ -418,14 +420,15 @@ def main() -> None:
     save_dual(fig, paper_figs, docs_assets, "fig2_belief_geometry_and_strata")
 
     # ---------------- FIGURE 3: Same-Suffix Triad Shifts & Parity-Matched Steering ----------------
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 2.48), dpi=300)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(5.5, 2.62), dpi=300)
 
-    # Panel A: Include ALL converged models (GRU, Gated-LTF, Add-LTF, Graphlike GRU), drop broken step-500 imitator
+    # Panel A: ratios of unrounded means; use short labels so no text overlaps.
     tri_models = [
-        ("Exact\n(GRU)", None, COL_EXACT),
-        ("GRU\n1-Bit", "gru_1bit", COL_GRU),
-        ("G-LTF\n1-Bit", "gated_ltf_1bit", COL_GATED),
-        ("Add\n1-Bit", "additive_ltf_1bit", COL_ADDLOOP),
+        ("Exact\nGRU 1-bit", None, COL_EXACT),
+        ("GRU\n+Aux", "gru_aux", COL_GRU_DEEP),
+        ("GRU\n1-bit", "gru_1bit", COL_GRU),
+        ("G-LTF\n1-bit", "gated_ltf_1bit", COL_GATED),
+        ("Add\n1-bit", "additive_ltf_1bit", COL_ADDLOOP),
         ("Graph.\nGRU", "gru_graphlike_ref", COL_GRAPH),
     ]
     eq_sh, cf_sh, ratios_txt = [], [], []
@@ -434,28 +437,52 @@ def main() -> None:
             ps_ref = fac["gru_1bit"]["per_seed"]
             e_m = mean_sd([r["triad_equivalence"]["exact_bayes_shift_eq_nats"] for r in ps_ref])[0]
             c_m = mean_sd([r["triad_equivalence"]["exact_bayes_shift_cf_nats"] for r in ps_ref])[0]
-            rat = mean_sd([r["triad_equivalence"]["exact_bayes_shift_ratio"] for r in ps_ref])[0]
         else:
-            ps_k = fac[key]["per_seed"]
-            e_m = mean_sd([r["triad_equivalence"]["neural_shift_eq"] for r in ps_k])[0]
-            c_m = mean_sd([r["triad_equivalence"]["neural_shift_cf"] for r in ps_k])[0]
-            rat = mean_sd([r["triad_equivalence"]["neural_shift_ratio"] for r in ps_k])[0]
+            assert len(fac[key]["per_seed"]) == 3, f"Expected labeled n=3: {_lbl}"
+            ps_ref = fac[key]["per_seed"]
+            e_m = mean_sd([r["triad_equivalence"]["neural_shift_eq"] for r in ps_ref])[0]
+            c_m = mean_sd([r["triad_equivalence"]["neural_shift_cf"] for r in ps_ref])[0]
+        # C/E is the ratio of mean absolute drifts, not the mean of per-seed ratios.
+        rat = c_m / e_m
         eq_sh.append(e_m)
         cf_sh.append(c_m)
         ratios_txt.append(f"{rat:.1f}x")
 
     x3 = np.arange(len(tri_models))
     w3 = 0.35
-    ax1.bar(x3 - w3 / 2, eq_sh, width=w3 * 0.92, color=COL_LIGHT_GRAY, label=r"Equiv. $B_{\mathrm{eq}}$")
-    ax1.bar(x3 + w3 / 2, cf_sh, width=w3 * 0.92, color=COL_GRU, label=r"Contrast $B_{\mathrm{cf}}$")
+    ax1.bar(x3 - w3 / 2, eq_sh, width=w3 * 0.92, color=COL_LIGHT_GRAY, label="Weak match")
+    ax1.bar(x3 + w3 / 2, cf_sh, width=w3 * 0.92, color=COL_GRU, label="Contrast")
     for idx, r_str in enumerate(ratios_txt):
         top_y = max(eq_sh[idx], cf_sh[idx]) + 0.12
         ax1.text(x3[idx], top_y, r_str, ha="center", va="bottom", fontsize=6.6, fontweight="bold", color=COL_EXACT)
     ax1.set_xticks(x3)
     ax1.set_xticklabels([m[0] for m in tri_models], fontsize=6.5)
-    ax1.set_ylim(0, 4.35)
+    ax1.set_ylim(0, 4.75)
     ax1.set_ylabel(r"Mean $|\Delta$ log-odds$|$ (nats)")
-    ax1.set_title("A. Same-suffix triad swaps", loc="left", pad=4)
+    ax1.set_title("A. Weak/contrast drift (C/E ratio of means)", loc="left", pad=4)
+    for idx, (eq_value, cf_value) in enumerate(zip(eq_sh, cf_sh, strict=True)):
+        if eq_value < 0.38:
+            ax1.text(x3[idx] - w3 / 2, eq_value + 0.06, f"{eq_value:.2f}", ha="center", va="bottom",
+                     fontsize=5.8, rotation=90, color=COL_EXACT)
+        else:
+            ax1.text(x3[idx] - w3 / 2, eq_value / 2, f"{eq_value:.2f}", ha="center", va="center",
+                     fontsize=5.8, rotation=90, color=COL_EXACT)
+        ax1.text(x3[idx] + w3 / 2, cf_value / 2, f"{cf_value:.2f}", ha="center", va="center",
+                 fontsize=5.8, rotation=90, color="white")
+    if saved_record_analysis is None:
+        raise ValueError("Figure 3 requires the saved-record analysis that defines C/E")
+    for idx, (_lbl, key, _c) in enumerate(tri_models):
+        if key is None:
+            condition = saved_record_analysis["triad_drift_checks"]["reference_1bit_triad_exact"]
+            prefix = "exact_bayes_shift"
+        else:
+            condition = saved_record_analysis["triad_drift_checks"]["simulation_conditions"][key]
+            prefix = "neural_shift"
+        e_v, c_v = condition[prefix + "_eq_nats" if key is None else prefix + "_eq"], condition[prefix + "_cf_nats" if key is None else prefix + "_cf"]
+        if not math.isclose(e_v["mean"], eq_sh[idx], abs_tol=1e-12) or not math.isclose(c_v["mean"], cf_sh[idx], abs_tol=1e-12):
+            raise ValueError(f"Figure 3 absolute drift differs from record analysis: {_lbl}")
+        if ratios_txt[idx] != f'{c_v["mean"] / e_v["mean"]:.1f}x':
+            raise ValueError(f"Figure 3 C/E differs from ratio of means: {_lbl}")
     ax1.legend(
         frameon=False,
         ncol=2,
@@ -466,7 +493,7 @@ def main() -> None:
         fontsize=6.5,
     )
 
-    # Panel B: Consistent LEACE = teal (COL_SUP_AUX), PCA = green (COL_PCA), DAS = violet (COL_DAS), Euc = slate (COL_EUC)
+    # Panel B: LEACE, PCA, DAS, Euclidean, and covariance-matched random controls
     ranks = [1, 2, 4, 9, 16]
     rk_s = [str(r) for r in ranks]
     ps_g1 = fac["gru_1bit"]["per_seed"]
@@ -491,7 +518,7 @@ def main() -> None:
     ax2.set_xlabel(r"Intervention subspace rank $r$")
     ax2.set_ylabel("Counterfactual match")
     ax2.set_ylim(0.0, 1.04)
-    ax2.set_title(r"B. General vs. $\lambda_4$-matched ($d=3$)", loc="left", pad=4)
+    ax2.set_title("B. Donor edits under partial matching", loc="left", pad=4, fontsize=7.0)
     ax2.legend(
         frameon=False,
         loc="upper left",

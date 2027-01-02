@@ -7,11 +7,13 @@ from __future__ import annotations
 import json
 import math
 import re
+import subprocess
+import sys
 from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import numpy as np
-from scipy.stats import ttest_1samp
+from scipy.stats import ttest_1samp, wilcoxon
 
 
 def rhu(val: float, places: int) -> str:
@@ -131,6 +133,204 @@ def _assert_caption_tokens(block: str, label: str, tokens: list[str]) -> int:
 
 def _strip0(s: str) -> str:
     return s[1:] if s.startswith("0.") else s
+
+
+def verify_revision_checks(tex: str, root: Path) -> int:
+    """Rebuild saved-record arithmetic and check generated numerical table cells.
+
+    This adds to the original checks; it does not reproduce hardware experiments.
+    """
+    subprocess.run(
+        [sys.executable, str(root / "scripts" / "11_analyze_saved_records.py")],
+        cwd=root, check=True, capture_output=True, text=True,
+    )
+    report = _load_strict_json(root / "results" / "revision_saved_record_analysis.json")
+    includes = [rf"\input{{{Path(path).stem}}}" for path in report["manuscript_table_sources"]]
+    assert includes == [
+        r"\input{generated_triad_drift_table}",
+        r"\input{generated_willow_pair_table}",
+        r"\input{generated_willow_drift_table}",
+    ]
+    assert all(tex.count(include) == 1 for include in includes)
+    assert tex.count(r"\input{generated_") == len(includes)
+    expanded = tex
+    canonical = tex.replace(r"\%", "%")
+    for include, relative in zip(includes, report["manuscript_table_sources"], strict=True):
+        generated = (root / relative).read_text()
+        assert not re.search(r"(?:nan|NaN|Infinity)", generated)
+        expanded = expanded.replace(include, generated)
+    canonical = expanded.replace(r"\%", "%")
+    artifact_checks = _load_strict_json(root / "results/revision_analysis_checks.json")
+    check_ids = {row["check_id"] for row in artifact_checks["checks"]}
+    assert artifact_checks["status"] == "pass"
+    assert artifact_checks["n_checks"] == len(artifact_checks["checks"]) == len(check_ids)
+    assert artifact_checks["scope"] != "independent_hardware_reproduction"
+    for check_id in ("willow_centered_sign_flip", "willow_exact_libra_cluster_t", "stage1_neural_exact_model_decisions", "stage1_partial_matching_caveat"):
+        assert check_id in check_ids
+    checks = 13
+    libra = report["hardware_exact_vs_libra"]
+    pairs = report["saved_agreement_integrity"]
+    drift = report["triad_drift_checks"]
+    assert libra["n_clusters"] == 9 and libra["n_datasets"] == 18
+    assert libra["net_target_errors_avoided"] == 655
+    assert pairs["internally_consistent"] is True
+    assert report["native_rollout_controls"]["available"] is False
+    assert report["artifact_audit"]["willow_archive_downloaded_or_inspected"] is False
+    assert report["stage1_equivariance_semantics"]["complete_posterior_equivalence_enforced"] is False
+    checks += 6
+    for row in libra["clusters"]:
+        assert row["n_datasets"] == 2 and row["n_shots"] == 100000
+        assert math.isclose(row["n_shots"] * row["net_errors_avoided_per_100k"],
+                            100000 * row["net_target_errors_avoided"], abs_tol=1e-8)
+        checks += 2
+    cells = pairs["pooled_cells_reconstructed_from_summaries"]
+    assert (cells["target_only"], cells["comparator_only"]) == (2752, 3407)
+    assert cells["comparator_only"] - cells["target_only"] == 655
+    assert cells["discordant"] == 6159
+    assert cells["both_correct"] + cells["both_wrong"] == cells["agree"] == 893841
+    checks += 4
+    for row in report["three_rung_checks"]["willow_per_dataset"]:
+        assert math.isclose(row["shapley_sum"], 1.0, abs_tol=1e-10)
+        checks += 1
+    table = _extract_label_block(expanded, "tab:willow_pair")
+    rows = _parse_tabular_rows(table)
+    assert len(rows) == len(libra["clusters"]) + 1
+    assert len(rows[0]) == 4
+    checks += 2
+    for idx, cluster in enumerate(libra["clusters"], start=1):
+        total_asserts = _assert_row_cells(rows, idx, {
+            1: "100,000", 2: str(cluster["net_target_errors_avoided"]),
+            3: f"{cluster['net_errors_avoided_per_100k']:.1f}",
+        }, f"Willow cluster {cluster['cluster']}")
+        assert cluster["cluster"] == f"d3_at_{rows[idx][0]}"
+        checks += total_asserts + 1
+    for token in ("841,387", "52,454", "3,407 ExactDEM-only-correct, and 2,752 Libra-only-correct",
+                  "net 655", "42.07", "103.49", "0.00390625"):
+        assert token in table, token
+        checks += 1
+    assert "6,159" in expanded
+    checks += 1
+    assert libra["exact_centered_sign_flip_p_two_sided"] == libra["two_sided_sign_test_p"] == libra["two_sided_sign_flip_p"] == 2 / 512
+    sign_ranks = {row["comparator"]: row["one_sided_exact_wilcoxon_p"]
+                  for row in report["hardware_wilcoxon_by_comparator"]}
+    assert len(sign_ranks) == 4
+    assert all(row["n_datasets_at_nine_physical_locations"] == 18
+               for row in report["hardware_wilcoxon_by_comparator"])
+    willow = _load_strict_json(root / "results" / "upgrades" / "v11_willow" / "w1_all18_three_rung.json")
+    for comparator, difference_key in (("libra_rl", "ler_libra_rl"),
+                                       ("harmony_rl", "ler_harmony_rl"),
+                                       ("cm_rl", "ler_cm_rl"),
+                                       ("stim_decomp_bayes", "ler_stim_decomp_bayes")):
+        diffs = [row[difference_key] - row["ler_exact_dem"] for row in willow["patches"].values()]
+        expected = float(wilcoxon(diffs, alternative="greater", method="exact").pvalue)
+        assert math.isclose(sign_ranks[comparator], expected, rel_tol=1e-14)
+    assert sign_ranks["libra_rl"] < 0.0025
+    assert f"p={fmt_pval_tex(sign_ranks['libra_rl'])}<0.0025" in canonical
+    checks += 10
+    assert "0.0078125" not in expanded
+    checks += 2
+    block = _extract_label_block(expanded, "tab:triad_drift")
+    rows = _parse_tabular_rows(block)
+    labels = [r"\texttt{GRU} (1-Bit)", r"\texttt{GRU} (+Aux)",
+              r"\texttt{Gated-LTF} (1-Bit)", r"\texttt{Gated-LTF} (+Aux)",
+              r"\texttt{Add-LTF} (1-Bit)", r"\texttt{Add-LTF} (+Aux)",
+              r"\texttt{Graphlike GRU}"]
+    keys = ["gru_1bit", "gru_aux", "gated_ltf_1bit", "gated_ltf_aux",
+            "additive_ltf_1bit", "additive_ltf_aux", "gru_graphlike_ref"]
+    for idx, (label, key) in enumerate(zip(labels, keys, strict=True), start=2):
+        row = drift["simulation_conditions"][key]
+        eq, cf = row["neural_shift_eq"], row["neural_shift_cf"]
+        assert row["n_seeds"] == eq["n"] == cf["n"] == 3
+        assert len(eq["values"]) == len(cf["values"]) == 3
+        ratio = cf["mean"] / eq["mean"]
+        assert len(rows[idx]) == 8
+        total_asserts = _assert_row_cells(rows, idx, {
+            0: "S2", 1: label, 2: "3",
+            3: f"{rhu(eq['mean'], 3)}/{rhu(cf['mean'], 3)}",
+            4: rhu(ratio, 3), 5: rhu(row["mean_of_seed_ratios"]["mean"], 3),
+            6: f"{row['exact_bayes_shift_eq_nats']['mean']:.3f}/{row['exact_bayes_shift_cf_nats']['mean']:.3f}",
+            7: rhu(row["exact_ratio_of_seed_means"], 3),
+        }, f"revision triad {key}")
+        assert len(row["seeds"]) == 3
+        checks += total_asserts + 3
+    eq, cf = drift["stage1_gru_equivalent_nats"], drift["stage1_gru_contrast_nats"]
+    assert eq["n"] == cf["n"] == 5
+    checks += _assert_row_cells(rows, 1, {
+        0: "S1", 1: r"\texttt{GRU} (1-Bit)", 2: "5",
+        3: f"{rhu(eq['mean'], 3)}/{rhu(cf['mean'], 3)}",
+        4: rhu(cf["mean"] / eq["mean"], 3),
+        5: rhu(drift["stage1_gru_mean_of_ratios"]["mean"], 3),
+    }, "Stage-1 approximate continuation matching") + 1
+    for token in ("64 continuation log-odds", "off-natural-state"):
+        assert token in block, token
+        checks += 1
+    for token in ("5.917", "20.584", "20.601", "585", "2{,}842", "sign-inversion",
+                  "512-state", "checkpoint gradients", "66.3%", "27.3%"):
+
+        assert token in canonical, token
+        checks += 1
+    assert "93.587" not in expanded
+    assert "79.98" not in expanded and "98.74" not in expanded
+    checks += 3
+    willow_drift = _extract_label_block(expanded, "tab:willow_triad_absolute_drift")
+    willow_rows = _parse_tabular_rows(willow_drift)
+    assert len(willow_rows) == 7
+    assert len(drift["willow_aux_triads"]) == 3
+    assert all(row["condition"] == "gru_aux" for row in drift["willow_aux_triads"])
+    for index, row in enumerate(drift["willow_aux_triads"]):
+        for offset, stage in enumerate(("zero_shot", "fine_tuned")):
+            data = row[stage]
+            checks += _assert_row_cells(willow_rows, 1 + 2 * index + offset, {
+                0: row["dataset"].removeprefix("d3_at_").removesuffix("/r10"),
+                2: (f"{rhu(data['neural_shift_eq']['mean'], 3)}/"
+                    f"{rhu(data['neural_shift_cf']['mean'], 3)}"),
+                3: rhu(data["ratio_of_preserved_means"], 3),
+                4: rhu(data["mean_of_seed_ratios"]["mean"], 3),
+            }, f"Willow drift for {row['dataset']} {stage}")
+    for token in ("two physical locations", "two preparation-basis datasets at one patch",
+                  "not independent patch replication", "No checkpoint gradients"):
+        assert token in willow_drift
+        checks += 1
+    for token in ("two physical locations", "0.3859", "local rollout recovery",
+                  "No checkpoint gradients", "same excess-error denominator"):
+        assert token in expanded, token
+        checks += 1
+    assert "within SE" not in expanded
+    title = re.search(r"\\title\{([^}]+)", expanded)
+    assert title is not None and title.group(1) == "Exact DEM Attribution and Partial Belief Geometry in Quantum Error-Correction Decoders"
+    sim_add = _load_strict_json(root / "results" / "upgrades" / "v11_audit_addendum.json")["sim_shapley_three_rung"]
+    up_rung = _load_strict_json(root / "results" / "upgrades" / "main_track_upgrades.json")["u1_three_rung_hyperedge_split"]
+    assert math.isclose(report["leftover_matching_residual"]["simulation_main_percent"], 100.0 * sim_add["matching_approx_share"], rel_tol=1e-12)
+    for sh_tok in (
+        f"{rhu(100.0 * sim_add['forward_ge3_share'], 1)}%",
+        f"{rhu(100.0 * sim_add['reverse_ge3_share'], 1)}%",
+        f"{rhu(100.0 * sim_add['shapley_ge3_share'], 1)}%",
+        f"{rhu(100.0 * sim_add['shapley_2det_share'], 1)}%",
+        f"{rhu(100.0 * sim_add['matching_approx_share'], 1)}%",
+        f"{rhu(100.0 * up_rung['true_ge3_hyperedge_share_of_mwpm_gap'], 1)}%",
+        f"{rhu(100.0 * up_rung['stim_2det_boundary_split_share_of_mwpm_gap'], 1)}%",
+        f"{rhu(100.0 * up_rung['matching_approx_residual_share_of_mwpm_gap'], 1)}%",
+    ):
+        assert sh_tok in canonical, f"Missing exact attribution share {sh_tok}"
+        checks += 1
+    assert not re.search(r"(?<![0-9.])1\.2%", canonical)
+    assert not re.search(r"56\.8%.*42\.0%", canonical)
+    assert "\u2014" not in expanded and "\u2013" not in expanded
+    assert ";" not in expanded, "Prose semicolons are disallowed in expanded manuscript"
+    assert not re.search(r"(/Users/sameer|/home/ubuntu|monkfromearth|RML-PHY|tekina|gatech|heylevo|theinternetfolks)", expanded, re.IGNORECASE)
+    assert "leftover" in expanded
+    checks += 9
+    willow = _load_strict_json(root / "results" / "upgrades" / "v11_willow" / "w1_all18_three_rung.json")
+    hardware_table = _parse_tabular_rows(_extract_label_block(expanded, "tab:willow_all18"))
+    hardware_rows = {r[0]: r for r in hardware_table[1:] if len(r) > 1 and r[0].startswith("q")}
+    assert len(hardware_rows) == 18
+    for dataset, row in willow["patches"].items():
+        name = dataset.removeprefix("d3_at_").removesuffix("/r10")
+        checks += _assert_row_cells([hardware_rows[name]], 0, {
+            1: rhu(row["ler_exact_dem"], 4), 2: rhu(row["ler_libra_rl"], 4),
+        }, f"ExactDEM and Libra for {dataset}") + 1
+    print(f"REVISION SAVED-RECORD AND CLAIM CHECKS PASSED ({checks}; not independent hardware reproduction).")
+    return checks
 
 
 def main() -> None:
@@ -838,6 +1038,9 @@ def main() -> None:
             rhu(pm_d["p=0.003"]["ler_mwpm_corr_merged_same_basis_2det"], 4),
         ],
     )
+    legacy_count = total_asserts
+    total_asserts += verify_revision_checks(tex, root)
+    assert legacy_count == 956, f"Legacy verifier count changed: {legacy_count}"
     print(f"ALL 10 TABLES + ABSTRACT + CONCLUSION + ADDENDUM EXACTLY VERIFIED ({total_asserts} round-half-up assertions passed).")
 
 

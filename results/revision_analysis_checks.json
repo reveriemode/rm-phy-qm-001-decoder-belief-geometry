@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "pass",
+  "scope": "saved_record_consistency",
+  "checks": [
+    {
+      "check_id": "willow_centered_sign_flip",
+      "value": 0.00390625
+    },
+    {
+      "check_id": "willow_exact_libra_cluster_t",
+      "interval": [
+        42.07004789866342,
+        103.48550765689212
+      ],
+      "df": 8
+    },
+    {
+      "check_id": "stage1_neural_exact_model_decisions",
+      "equivalent_mean": 0.05917398233801598,
+      "contrast_pooled": 0.20584095707248418,
+      "contrast_disagreements": 585,
+      "contrast_pairs": 2842,
+      "contrast_mean_of_seed_fractions": 0.20601186980004593,
+      "weak_selector": "Arithmetic mean of one minus matched_bayes_agreement over saved seeds; no weak count identities survive",
+      "contrast_selector": "Recovered integer disagreements divided by pooled n_contrast_pairs, with the five-seed arithmetic mean given separately"
+    },
+    {
+      "check_id": "stage1_selection_decision_change",
+      "fraction": 1.0,
+      "interpretation": "Imposed by the contrast selection, not an observed model-response rate"
+    },
+    {
+      "check_id": "stage1_partial_matching_caveat",
+      "value": "64 predictive continuation log-odds were approximate; no full posterior-equivalence test or natural-rollout record survives."
+    },
+    {
+      "check_id": "saved_records_only",
+      "value": "Post-hoc saved JSON analysis only; no neural training, Willow archive access, or new hardware experiment"
+    }
+  ],
+  "n_checks": 6
+}

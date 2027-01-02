@@ -1,4 +1,4 @@
-"""Gate-4C Main-Track Upgrade Suite (un-anchored Opus 5.5 Max + Carbon High syntheses).
+"""Stage-2 exploratory factorial, exact analytical references, and scaling suite.
 
 Preserves 100% of locked results/kill_test/ and results/main/ untouched and writes new
 main-track experiments and exact analytical ceilings to results/upgrades/:

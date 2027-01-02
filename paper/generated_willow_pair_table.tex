@@ -1,0 +1,22 @@
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Saved-record \texttt{ExactDEM} versus \texttt{Libra} comparisons on Willow.} All locations have $d=3,R=10$. Each location pools its two preparation-basis datasets ($X+Z$ counts the two datasets and their complementary preparation words, not four independent experiments). Net errors avoided means Libra mistakes minus ExactDEM mistakes. The unweighted nine-location mean is 72.78 per $100{,}000$ shots, with $95\%$ cluster-$t$ interval $[42.07,103.49]$ ($df=8$). All nine effects are positive. The two-sided centered exhaustive sign-flip calculation is $p=0.00390625$ ($2/512$), conditional on symmetric exchangeability of the nine observed effects and no balanced basis-pair assignment (not a randomized-hardware experiment or transfer estimate). Across 6,159 discordant shots, reconstructed aggregates give 841,387 both-correct, 52,454 both-wrong, 3,407 ExactDEM-only-correct, and 2,752 Libra-only-correct shots, net 655. Continuity-corrected McNemar gives $z=8.33$, $p=7.85e-17$. No per-shot decoder output was archived, so this agreement reconstruction is not raw-prediction reproduction.}
+  \label{tab:willow_pair}
+  \footnotesize
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrr@{}}
+    \toprule
+    Location & Shots ($X+Z$) & Net avoided & Net per $100{,}000$ \\
+    \midrule
+\texttt{q10\_7} & $100{,}000$ & 14 & 14.0 \\
+\texttt{q2\_7} & $100{,}000$ & 31 & 31.0 \\
+\texttt{q4\_5} & $100{,}000$ & 58 & 58.0 \\
+\texttt{q4\_9} & $100{,}000$ & 125 & 125.0 \\
+\texttt{q6\_11} & $100{,}000$ & 118 & 118.0 \\
+\texttt{q6\_3} & $100{,}000$ & 39 & 39.0 \\
+\texttt{q6\_7} & $100{,}000$ & 74 & 74.0 \\
+\texttt{q8\_5} & $100{,}000$ & 107 & 107.0 \\
+\texttt{q8\_9} & $100{,}000$ & 89 & 89.0 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

@@ -1,0 +1,21 @@
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Absolute final-logit drift before donor-response ratios.} S1 is the pre-specified breadth study and S2 is the exploratory factorial. Each row gives arithmetic means of per-seed weak/contrast drifts in nats, the contrast-over-weak ratio (\texttt{C/E}, where \texttt{E} denotes the weak continuation-matched donor) of unrounded seed means (RoM), and the mean of per-seed ratios (MoR). Weak pairs approximately match 64 continuation log-odds with a distance caliper and distinct prefixes, while contrast pairs change the exact decision and are selected for posterior confidence $>0.08$. Both deliver an entire donor state and retain the recipient suffix as constructed off-natural-state tests. \texttt{ExactBayes} gives absolute drift and RoM on the same selected Stage-2 triples, and its higher ratios do not make weak model responses evidence of exact Bayesian updates.}
+  \label{tab:triad_drift}
+  \footnotesize
+  \setlength{\tabcolsep}{2.4pt}
+  \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+    \toprule
+    Stage & Model & Seeds & Weak/contrast nats & C/E (RoM) & C/E (MoR) & Exact E/C & Exact C/E (RoM) \\
+    \midrule
+S1 & \texttt{GRU} (1-Bit) & 5 & $0.482$/$2.196$ & 4.555 & 4.582 & \na & \na \\
+S2 & \texttt{GRU} (1-Bit) & 3 & $0.537$/$2.783$ & 5.180 & 5.187 & 0.108/3.282 & 30.279 \\
+S2 & \texttt{GRU} (+Aux) & 3 & $0.545$/$2.828$ & 5.194 & 5.195 & 0.116/3.240 & 28.012 \\
+S2 & \texttt{Gated-LTF} (1-Bit) & 3 & $0.588$/$2.862$ & 4.865 & 4.873 & 0.096/3.489 & 36.257 \\
+S2 & \texttt{Gated-LTF} (+Aux) & 3 & $0.640$/$2.577$ & 4.026 & 4.026 & 0.108/3.267 & 30.148 \\
+S2 & \texttt{Add-LTF} (1-Bit) & 3 & $0.911$/$2.400$ & 2.636 & 2.694 & 0.090/3.663 & 40.908 \\
+S2 & \texttt{Add-LTF} (+Aux) & 3 & $0.769$/$2.631$ & 3.422 & 3.443 & 0.086/3.793 & 44.312 \\
+S2 & \texttt{Graphlike GRU} & 3 & $0.848$/$2.047$ & 2.416 & 2.414 & 0.098/3.443 & 35.266 \\
+    \bottomrule
+  \end{tabular*}
+\end{table}

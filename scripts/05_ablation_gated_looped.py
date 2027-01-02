@@ -1,5 +1,5 @@
 """Post-hoc mechanistic ablation (D-05): Gated vs. Additive Looped Transformer on flagship surf_d3 (R=8, p=0.010).
-Leaves all 90 pre-registered Gate-4 runs in results/main/runs/ untouched and writes results/main/ablation_gated_looped.json.
+Leaves all 90 pre-specified Stage-1 runs in results/main/runs/ untouched and writes results/main/ablation_gated_looped.json.
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or paper in your research, please cite it using the metadata below."
-title: "Do Neural Decoders Hold Beliefs? Exact Posteriors and Steering in QEC Decoders"
+title: "Exact DEM Attribution and Partial Belief Geometry in Quantum Error-Correction Decoders"
 type: software
 authors:
   - family-names: "Khan"
@@ -16,7 +16,7 @@ preferred-citation:
     - family-names: "Khan"
       given-names: "Mohammed Sameer"
       affiliation: "Reverie Mode"
-  title: "Do Neural Decoders Hold Beliefs? Exact Posteriors and Steering in QEC Decoders"
+  title: "Exact DEM Attribution and Partial Belief Geometry in Quantum Error-Correction Decoders"
   year: 2027
   institution:
     name: "Reverie Mode"

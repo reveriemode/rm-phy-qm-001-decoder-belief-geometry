@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "belief-decoders"
 version = "0.1.0"
-description = "Exact Bayesian belief geometry and causal interventions in recurrent quantum error-correction decoders."
+description = "Exact DEM attribution and partial belief geometry in quantum error-correction decoders."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

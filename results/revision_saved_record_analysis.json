@@ -1,0 +1,3263 @@
+{
+  "analysis_scope": "Post-hoc saved JSON analysis only; no neural training, Willow archive access, or new hardware experiment",
+  "generated_at_utc": "2027-01-02T09:58:40.256909+00:00",
+  "hardware_exact_vs_libra": {
+    "n_nonzero": 9,
+    "n_positive": 9,
+    "one_sided_p": 0.001953125,
+    "two_sided_p": 0.00390625,
+    "n_clusters": 9,
+    "n_datasets": 18,
+    "n_shots": 900000,
+    "mean_net_errors_avoided": 72.77777777777777,
+    "mean_net_errors_avoided_per_100k": 72.77777777777777,
+    "sd_net_errors_avoided_per_100k": 39.94927339069441,
+    "student_t_95_interval_per_100k": [
+      42.07004789866342,
+      103.48550765689212
+    ],
+    "student_t_df": 8,
+    "net_target_errors_avoided": 655,
+    "clusters_with_nonnegative_effect": 9,
+    "one_sided_sign_test_p_upper_tail": 0.001953125,
+    "two_sided_sign_test_p": 0.00390625,
+    "sign_test_assumption": "Null signs have equal probability under exchangeability; not hardware randomization",
+    "sign_flip_reference": "Centered effects with all 2^n sign assignments; exhaustive two-sided sign flips assume symmetric distribution about zero",
+    "sign_flip_permutations": 512,
+    "two_sided_sign_flip_p": 0.00390625,
+    "exact_centered_sign_flip_p_two_sided": 0.00390625,
+    "exact_centered_sign_flip_region_size": 2,
+    "exact_centered_sign_flip_reference_size": 512,
+    "statistic_note": "The sign test counts positive patch improvements; the separate sign-flip statistic sums signed patch effects.",
+    "clusters": [
+      {
+        "cluster": "d3_at_q10_7",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 14,
+        "net_errors_avoided_per_100k": 14.0
+      },
+      {
+        "cluster": "d3_at_q2_7",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 31,
+        "net_errors_avoided_per_100k": 31.0
+      },
+      {
+        "cluster": "d3_at_q4_5",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 58,
+        "net_errors_avoided_per_100k": 58.0
+      },
+      {
+        "cluster": "d3_at_q4_9",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 125,
+        "net_errors_avoided_per_100k": 125.0
+      },
+      {
+        "cluster": "d3_at_q6_11",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 118,
+        "net_errors_avoided_per_100k": 118.0
+      },
+      {
+        "cluster": "d3_at_q6_3",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 39,
+        "net_errors_avoided_per_100k": 39.0
+      },
+      {
+        "cluster": "d3_at_q6_7",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 74,
+        "net_errors_avoided_per_100k": 74.0
+      },
+      {
+        "cluster": "d3_at_q8_5",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 107,
+        "net_errors_avoided_per_100k": 107.0
+      },
+      {
+        "cluster": "d3_at_q8_9",
+        "n_datasets": 2,
+        "n_shots": 100000,
+        "net_target_errors_avoided": 89,
+        "net_errors_avoided_per_100k": 89.0
+      }
+    ]
+  },
+  "hardware_wilcoxon_by_comparator": [
+    {
+      "comparator": "libra_rl",
+      "n_datasets_at_nine_physical_locations": 18,
+      "one_sided_exact_wilcoxon_p": 1.9073486328125e-05,
+      "interpretation": "Complementary-dataset pairing; not 18 independent physical patches"
+    },
+    {
+      "comparator": "harmony_rl",
+      "n_datasets_at_nine_physical_locations": 18,
+      "one_sided_exact_wilcoxon_p": 3.814697265625e-06,
+      "interpretation": "Complementary-dataset pairing; not 18 independent physical patches"
+    },
+    {
+      "comparator": "cm_rl",
+      "n_datasets_at_nine_physical_locations": 18,
+      "one_sided_exact_wilcoxon_p": 3.814697265625e-06,
+      "interpretation": "Complementary-dataset pairing; not 18 independent physical patches"
+    },
+    {
+      "comparator": "stim_decomp_bayes",
+      "n_datasets_at_nine_physical_locations": 18,
+      "one_sided_exact_wilcoxon_p": 3.814697265625e-06,
+      "interpretation": "Complementary-dataset pairing; not 18 independent physical patches"
+    }
+  ],
+  "saved_agreement_integrity": {
+    "internally_consistent": true,
+    "per_dataset": [
+      {
+        "dataset": "d3_at_q10_7/Z/r10",
+        "agreement": 0.99424,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49712,
+          "discordant": 288,
+          "both_correct": 47139,
+          "both_wrong": 2573,
+          "target_only": 131,
+          "comparator_only": 157
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q10_7/X/r10",
+        "agreement": 0.99504,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49752,
+          "discordant": 248,
+          "both_correct": 47416,
+          "both_wrong": 2336,
+          "target_only": 130,
+          "comparator_only": 118
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q2_7/Z/r10",
+        "agreement": 0.9957,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49785,
+          "discordant": 215,
+          "both_correct": 47295,
+          "both_wrong": 2490,
+          "target_only": 110,
+          "comparator_only": 105
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q2_7/X/r10",
+        "agreement": 0.99528,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49764,
+          "discordant": 236,
+          "both_correct": 47168,
+          "both_wrong": 2596,
+          "target_only": 100,
+          "comparator_only": 136
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q4_5/Z/r10",
+        "agreement": 0.99332,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49666,
+          "discordant": 334,
+          "both_correct": 47244,
+          "both_wrong": 2422,
+          "target_only": 159,
+          "comparator_only": 175
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q4_5/X/r10",
+        "agreement": 0.99536,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49768,
+          "discordant": 232,
+          "both_correct": 46850,
+          "both_wrong": 2918,
+          "target_only": 95,
+          "comparator_only": 137
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q4_9/Z/r10",
+        "agreement": 0.99462,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49731,
+          "discordant": 269,
+          "both_correct": 46998,
+          "both_wrong": 2733,
+          "target_only": 107,
+          "comparator_only": 162
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q4_9/X/r10",
+        "agreement": 0.99364,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49682,
+          "discordant": 318,
+          "both_correct": 46733,
+          "both_wrong": 2949,
+          "target_only": 124,
+          "comparator_only": 194
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q6_11/Z/r10",
+        "agreement": 0.9919,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49595,
+          "discordant": 405,
+          "both_correct": 46757,
+          "both_wrong": 2838,
+          "target_only": 168,
+          "comparator_only": 237
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q6_11/X/r10",
+        "agreement": 0.99294,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49647,
+          "discordant": 353,
+          "both_correct": 46767,
+          "both_wrong": 2880,
+          "target_only": 152,
+          "comparator_only": 201
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "agreement": 0.99538,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49769,
+          "discordant": 231,
+          "both_correct": 47804,
+          "both_wrong": 1965,
+          "target_only": 104,
+          "comparator_only": 127
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q6_3/X/r10",
+        "agreement": 0.99348,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49674,
+          "discordant": 326,
+          "both_correct": 47359,
+          "both_wrong": 2315,
+          "target_only": 155,
+          "comparator_only": 171
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "agreement": 0.99154,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49577,
+          "discordant": 423,
+          "both_correct": 46163,
+          "both_wrong": 3414,
+          "target_only": 187,
+          "comparator_only": 236
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "agreement": 0.98706,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49353,
+          "discordant": 647,
+          "both_correct": 44815,
+          "both_wrong": 4538,
+          "target_only": 311,
+          "comparator_only": 336
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q8_5/Z/r10",
+        "agreement": 0.9949,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49745,
+          "discordant": 255,
+          "both_correct": 47504,
+          "both_wrong": 2241,
+          "target_only": 115,
+          "comparator_only": 140
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q8_5/X/r10",
+        "agreement": 0.99408,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49704,
+          "discordant": 296,
+          "both_correct": 46873,
+          "both_wrong": 2831,
+          "target_only": 107,
+          "comparator_only": 189
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q8_9/Z/r10",
+        "agreement": 0.98988,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49494,
+          "discordant": 506,
+          "both_correct": 45731,
+          "both_wrong": 3763,
+          "target_only": 244,
+          "comparator_only": 262
+        },
+        "error": null
+      },
+      {
+        "dataset": "d3_at_q8_9/X/r10",
+        "agreement": 0.98846,
+        "valid_paired_table_from_agreement_and_lers": true,
+        "derived_cells": {
+          "n_shots": 50000,
+          "agree": 49423,
+          "discordant": 577,
+          "both_correct": 44771,
+          "both_wrong": 4652,
+          "target_only": 253,
+          "comparator_only": 324
+        },
+        "error": null
+      }
+    ],
+    "pooled_cells_reconstructed_from_summaries": {
+      "n_shots": 900000,
+      "agree": 893841,
+      "discordant": 6159,
+      "both_correct": 841387,
+      "both_wrong": 52454,
+      "target_only": 2752,
+      "comparator_only": 3407
+    },
+    "mean_dataset_agreement_pct": 99.31566666666666,
+    "evidence_bound": "All 18 saved agreement counts and error marginals reconcile exactly; this is JSON consistency, not raw shot reproduction",
+    "allowed_claim": "The saved agreement is 99.32%, and its aggregate reconstruction has 3407 ExactDEM-only-correct and 2752 Libra-only-correct shots, net 655",
+    "net_comparison_is_separately_verified": true,
+    "pooled_saved_mcnemar": {
+      "n_exact_only_correct": 3407,
+      "n_other_only_correct": 2752,
+      "net_exact_minus_other": 655,
+      "z_signed": 8.346150234546448,
+      "p_two_sided": 7.854788018370595e-17,
+      "continuity_corrected_z_signed": 8.333408020447905,
+      "continuity_corrected_p_two_sided": 7.854788018370595e-17,
+      "saved_z_definition": "The saved z_signed is uncorrected; the archived p_two_sided uses continuity correction."
+    }
+  },
+  "leftover_matching_residual": {
+    "simulation_main_percent": 11.465892597968132,
+    "definition": "The matching/path-approximation Shapley share is averaged over both decomposition orders. Willow shares are averaged over physical locations without weighting; these are not fractions of total logical error. The simulation record is a single 30,000-shot summary, not a median."
+  },
+  "three_rung_checks": {
+    "willow_per_dataset": [
+      {
+        "dataset": "d3_at_q10_7/X/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q10_7/Z/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q2_7/X/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q2_7/Z/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q4_5/X/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q4_5/Z/r10",
+        "shapley_sum": 0.9999999999999999
+      },
+      {
+        "dataset": "d3_at_q4_9/X/r10",
+        "shapley_sum": 1.0000000000000002
+      },
+      {
+        "dataset": "d3_at_q4_9/Z/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q6_11/X/r10",
+        "shapley_sum": 0.9999999999999999
+      },
+      {
+        "dataset": "d3_at_q6_11/Z/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q6_3/X/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "shapley_sum": 0.9999999999999999
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q8_5/X/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q8_5/Z/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q8_9/X/r10",
+        "shapley_sum": 1.0
+      },
+      {
+        "dataset": "d3_at_q8_9/Z/r10",
+        "shapley_sum": 1.0
+      }
+    ],
+    "simulation": {
+      "n_shots": 30000,
+      "seed": 33000,
+      "platform": "x86_64",
+      "ler_exact": 0.1141,
+      "ler_split3_first": 0.1304,
+      "ler_split2_first": 0.12236666666666667,
+      "ler_stim_decomp": 0.13443333333333332,
+      "ler_mwpm_std": 0.13706666666666667,
+      "forward_ge3_share": 0.7097242380261243,
+      "forward_2det_share": 0.1756168359941944,
+      "reverse_ge3_share": 0.5253991291727134,
+      "reverse_2det_share": 0.3599419448476053,
+      "shapley_ge3_share": 0.6175616835994189,
+      "shapley_2det_share": 0.2677793904208998,
+      "matching_approx_share": 0.11465892597968132
+    },
+    "assertion": "Both orders and final sums checked without clamping; negative residual retained"
+  },
+  "triad_drift_checks": {
+    "simulation_conditions": {
+      "gru_1bit": {
+        "seeds": [
+          41001,
+          41002,
+          41003
+        ],
+        "n_seeds": 3,
+        "identity": [
+          "condition=gru_1bit;seed=41001;best_step=6000",
+          "condition=gru_1bit;seed=41002;best_step=6000",
+          "condition=gru_1bit;seed=41003;best_step=6000"
+        ],
+        "n_triads_per_seed": [
+          298,
+          306,
+          279
+        ],
+        "stage": "Stage-2 exploratory factorial; one or three saved seed summaries per condition",
+        "neural_eq_agreement": {
+          "mean": 0.9060147982119888,
+          "sd": 0.011831966588864337,
+          "n": 3,
+          "values": [
+            0.8926174496644296,
+            0.9150326797385621,
+            0.910394265232975
+          ]
+        },
+        "neural_cf_agreement": {
+          "mean": 0.9177157813162551,
+          "sd": 0.024976285905478485,
+          "n": 3,
+          "values": [
+            0.9328859060402684,
+            0.9313725490196079,
+            0.8888888888888888
+          ]
+        },
+        "ratio_of_seed_means": 5.180055973037863,
+        "exact_ratio_of_seed_means": 30.278736700815315,
+        "mean_of_seed_ratios_definition": "Arithmetic mean of per-seed ratios of aggregate contrast and weak drifts: mean_s(mean_donor(C_s)/mean_donor(E_s)). This is not the mean of per-donor-plotted values or donor-level inverse-response fractions.",
+        "neural_shift_eq": {
+          "mean": 0.5372894406318665,
+          "sd": 0.018261403025509527,
+          "n": 3,
+          "values": [
+            0.5575336813926697,
+            0.5322768092155457,
+            0.522057831287384
+          ]
+        },
+        "neural_shift_cf": {
+          "mean": 2.783189376195272,
+          "sd": 0.17952838616383254,
+          "n": 3,
+          "values": [
+            2.652815580368042,
+            2.9879558086395264,
+            2.708796739578247
+          ]
+        },
+        "exact_bayes_shift_eq_nats": {
+          "mean": 0.10839343825923392,
+          "sd": 0.0036393407485852216,
+          "n": 3,
+          "values": [
+            0.10448789001480026,
+            0.1116896485604759,
+            0.10900277620242559
+          ]
+        },
+        "exact_bayes_shift_cf_nats": {
+          "mean": 3.282016377147425,
+          "sd": 0.17043016504227437,
+          "n": 3,
+          "values": [
+            3.1514091299327096,
+            3.474806279967812,
+            3.2198337215417525
+          ]
+        },
+        "mean_of_seed_ratios": {
+          "mean": 5.186784845654273,
+          "sd": 0.42770884911540674,
+          "n": 3,
+          "values": [
+            4.758126134624807,
+            5.613537461914018,
+            5.188690940423993
+          ]
+        },
+        "metric": "Arithmetic mean of per-donor-pair absolute final-logit differences within each seed. MoR = mean_s(mean_donor(C_s) / mean_donor(E_s)); it is not the mean of donor-level ratio plots or inverse-response fractions.",
+        "interpretation": "Constructed donor-state response, not evidence of native Bayesian computation or per-shot inversion frequency"
+      },
+      "gru_aux": {
+        "seeds": [
+          41001,
+          41002,
+          41003
+        ],
+        "n_seeds": 3,
+        "identity": [
+          "condition=gru_aux;seed=41001;best_step=6000",
+          "condition=gru_aux;seed=41002;best_step=6000",
+          "condition=gru_aux;seed=41003;best_step=6000"
+        ],
+        "n_triads_per_seed": [
+          272,
+          218,
+          264
+        ],
+        "stage": "Stage-2 exploratory factorial; one or three saved seed summaries per condition",
+        "neural_eq_agreement": {
+          "mean": 0.8980563868583297,
+          "sd": 0.02666337387037832,
+          "n": 3,
+          "values": [
+            0.8676470588235294,
+            0.9174311926605505,
+            0.9090909090909091
+          ]
+        },
+        "neural_cf_agreement": {
+          "mean": 0.9269983292177032,
+          "sd": 0.0029718530880360476,
+          "n": 3,
+          "values": [
+            0.9301470588235294,
+            0.926605504587156,
+            0.9242424242424242
+          ]
+        },
+        "ratio_of_seed_means": 5.193585717105735,
+        "exact_ratio_of_seed_means": 28.011727013581197,
+        "mean_of_seed_ratios_definition": "Arithmetic mean of per-seed ratios of aggregate contrast and weak drifts: mean_s(mean_donor(C_s)/mean_donor(E_s)). This is not the mean of per-donor-plotted values or donor-level inverse-response fractions.",
+        "neural_shift_eq": {
+          "mean": 0.5446104009946188,
+          "sd": 0.010275369744270187,
+          "n": 3,
+          "values": [
+            0.554817795753479,
+            0.5447450280189514,
+            0.5342683792114258
+          ]
+        },
+        "neural_shift_cf": {
+          "mean": 2.8284807999928794,
+          "sd": 0.08752488861823338,
+          "n": 3,
+          "values": [
+            2.8755741119384766,
+            2.727492094039917,
+            2.882376194000244
+          ]
+        },
+        "exact_bayes_shift_eq_nats": {
+          "mean": 0.11566083258462379,
+          "sd": 0.004729807503608155,
+          "n": 3,
+          "values": [
+            0.12102468343347474,
+            0.11208845386291161,
+            0.11386936045748504
+          ]
+        },
+        "exact_bayes_shift_cf_nats": {
+          "mean": 3.2398596685239984,
+          "sd": 0.05880672680185591,
+          "n": 3,
+          "values": [
+            3.262257509091345,
+            3.173145131783441,
+            3.28417636469721
+          ]
+        },
+        "mean_of_seed_ratios": {
+          "mean": 5.19494267319327,
+          "sd": 0.1943201819171006,
+          "n": 3,
+          "values": [
+            5.182916146431926,
+            5.006915077240556,
+            5.394996795907329
+          ]
+        },
+        "metric": "Arithmetic mean of per-donor-pair absolute final-logit differences within each seed. MoR = mean_s(mean_donor(C_s) / mean_donor(E_s)); it is not the mean of donor-level ratio plots or inverse-response fractions.",
+        "interpretation": "Constructed donor-state response, not evidence of native Bayesian computation or per-shot inversion frequency"
+      },
+      "gated_ltf_1bit": {
+        "seeds": [
+          41001,
+          41002,
+          41003
+        ],
+        "n_seeds": 3,
+        "identity": [
+          "condition=gated_ltf_1bit;seed=41001;best_step=6000",
+          "condition=gated_ltf_1bit;seed=41002;best_step=6000",
+          "condition=gated_ltf_1bit;seed=41003;best_step=6000"
+        ],
+        "n_triads_per_seed": [
+          350,
+          350,
+          340
+        ],
+        "stage": "Stage-2 exploratory factorial; one or three saved seed summaries per condition",
+        "neural_eq_agreement": {
+          "mean": 0.9106162464985994,
+          "sd": 0.01471820212250462,
+          "n": 3,
+          "values": [
+            0.8942857142857142,
+            0.9228571428571428,
+            0.9147058823529411
+          ]
+        },
+        "neural_cf_agreement": {
+          "mean": 0.873249299719888,
+          "sd": 0.016106052851209942,
+          "n": 3,
+          "values": [
+            0.86,
+            0.8685714285714285,
+            0.8911764705882353
+          ]
+        },
+        "ratio_of_seed_means": 4.864622184349183,
+        "exact_ratio_of_seed_means": 36.257348284959086,
+        "mean_of_seed_ratios_definition": "Arithmetic mean of per-seed ratios of aggregate contrast and weak drifts: mean_s(mean_donor(C_s)/mean_donor(E_s)). This is not the mean of per-donor-plotted values or donor-level inverse-response fractions.",
+        "neural_shift_eq": {
+          "mean": 0.588391900062561,
+          "sd": 0.025285186520765644,
+          "n": 3,
+          "values": [
+            0.5827919244766235,
+            0.6160076260566711,
+            0.5663761496543884
+          ]
+        },
+        "neural_shift_cf": {
+          "mean": 2.8623042901357016,
+          "sd": 0.049094846092475705,
+          "n": 3,
+          "values": [
+            2.8409054279327393,
+            2.827540874481201,
+            2.918466567993164
+          ]
+        },
+        "exact_bayes_shift_eq_nats": {
+          "mean": 0.09621958589907688,
+          "sd": 0.009093402259418435,
+          "n": 3,
+          "values": [
+            0.09495583825531993,
+            0.08782415829299416,
+            0.10587876114891656
+          ]
+        },
+        "exact_bayes_shift_cf_nats": {
+          "mean": 3.4886670377773683,
+          "sd": 0.08398345990494795,
+          "n": 3,
+          "values": [
+            3.435057629300173,
+            3.585455633231373,
+            3.4454878508005597
+          ]
+        },
+        "mean_of_seed_ratios": {
+          "mean": 4.872543902963702,
+          "sd": 0.2813908744537091,
+          "n": 3,
+          "values": [
+            4.874647895102553,
+            4.590106931924694,
+            5.15287688186386
+          ]
+        },
+        "metric": "Arithmetic mean of per-donor-pair absolute final-logit differences within each seed. MoR = mean_s(mean_donor(C_s) / mean_donor(E_s)); it is not the mean of donor-level ratio plots or inverse-response fractions.",
+        "interpretation": "Constructed donor-state response, not evidence of native Bayesian computation or per-shot inversion frequency"
+      },
+      "gated_ltf_aux": {
+        "seeds": [
+          41001,
+          41002,
+          41003
+        ],
+        "n_seeds": 3,
+        "identity": [
+          "condition=gated_ltf_aux;seed=41001;best_step=6000",
+          "condition=gated_ltf_aux;seed=41002;best_step=6000",
+          "condition=gated_ltf_aux;seed=41003;best_step=6000"
+        ],
+        "n_triads_per_seed": [
+          336,
+          260,
+          288
+        ],
+        "stage": "Stage-2 exploratory factorial; one or three saved seed summaries per condition",
+        "neural_eq_agreement": {
+          "mean": 0.9046194546194547,
+          "sd": 0.017153066435865304,
+          "n": 3,
+          "values": [
+            0.9226190476190477,
+            0.8884615384615384,
+            0.9027777777777778
+          ]
+        },
+        "neural_cf_agreement": {
+          "mean": 0.8959020146520146,
+          "sd": 0.016888824865539387,
+          "n": 3,
+          "values": [
+            0.8869047619047619,
+            0.9153846153846154,
+            0.8854166666666666
+          ]
+        },
+        "ratio_of_seed_means": 4.0260971735450495,
+        "exact_ratio_of_seed_means": 30.148475175231145,
+        "mean_of_seed_ratios_definition": "Arithmetic mean of per-seed ratios of aggregate contrast and weak drifts: mean_s(mean_donor(C_s)/mean_donor(E_s)). This is not the mean of per-donor-plotted values or donor-level inverse-response fractions.",
+        "neural_shift_eq": {
+          "mean": 0.6399993896484375,
+          "sd": 0.01597004748251893,
+          "n": 3,
+          "values": [
+            0.6268467307090759,
+            0.6353820562362671,
+            0.6577693819999695
+          ]
+        },
+        "neural_shift_cf": {
+          "mean": 2.576699733734131,
+          "sd": 0.1726980962145957,
+          "n": 3,
+          "values": [
+            2.665376901626587,
+            2.3776779174804688,
+            2.687044382095337
+          ]
+        },
+        "exact_bayes_shift_eq_nats": {
+          "mean": 0.10837056921652914,
+          "sd": 0.009090624891482843,
+          "n": 3,
+          "values": [
+            0.10429228643608102,
+            0.102033245475824,
+            0.1187861757376824
+          ]
+        },
+        "exact_bayes_shift_cf_nats": {
+          "mean": 3.2672074157501974,
+          "sd": 0.14982009798977075,
+          "n": 3,
+          "values": [
+            3.330891411919839,
+            3.096066016246837,
+            3.3746648190839155
+          ]
+        },
+        "mean_of_seed_ratios": {
+          "mean": 4.026416084492248,
+          "sd": 0.25997154616941665,
+          "n": 3,
+          "values": [
+            4.252039248272968,
+            3.7421231747789996,
+            4.0850858304247755
+          ]
+        },
+        "metric": "Arithmetic mean of per-donor-pair absolute final-logit differences within each seed. MoR = mean_s(mean_donor(C_s) / mean_donor(E_s)); it is not the mean of donor-level ratio plots or inverse-response fractions.",
+        "interpretation": "Constructed donor-state response, not evidence of native Bayesian computation or per-shot inversion frequency"
+      },
+      "additive_ltf_1bit": {
+        "seeds": [
+          41001,
+          41002,
+          41003
+        ],
+        "n_seeds": 3,
+        "identity": [
+          "condition=additive_ltf_1bit;seed=41001;best_step=6000",
+          "condition=additive_ltf_1bit;seed=41002;best_step=6000",
+          "condition=additive_ltf_1bit;seed=41003;best_step=6000"
+        ],
+        "n_triads_per_seed": [
+          350,
+          330,
+          350
+        ],
+        "stage": "Stage-2 exploratory factorial; one or three saved seed summaries per condition",
+        "neural_eq_agreement": {
+          "mean": 0.8664069264069264,
+          "sd": 0.033706574001792666,
+          "n": 3,
+          "values": [
+            0.9028571428571428,
+            0.8363636363636363,
+            0.86
+          ]
+        },
+        "neural_cf_agreement": {
+          "mean": 0.7771717171717172,
+          "sd": 0.05211663362650247,
+          "n": 3,
+          "values": [
+            0.8371428571428572,
+            0.7515151515151515,
+            0.7428571428571429
+          ]
+        },
+        "ratio_of_seed_means": 2.635704370057071,
+        "exact_ratio_of_seed_means": 40.90812914514413,
+        "mean_of_seed_ratios_definition": "Arithmetic mean of per-seed ratios of aggregate contrast and weak drifts: mean_s(mean_donor(C_s)/mean_donor(E_s)). This is not the mean of per-donor-plotted values or donor-level inverse-response fractions.",
+        "neural_shift_eq": {
+          "mean": 0.9107057054837545,
+          "sd": 0.07340192616714623,
+          "n": 3,
+          "values": [
+            0.8305208683013916,
+            0.974581241607666,
+            0.9270150065422058
+          ]
+        },
+        "neural_shift_cf": {
+          "mean": 2.4003510077794394,
+          "sd": 0.762477255074866,
+          "n": 3,
+          "values": [
+            3.2387173175811768,
+            1.7482987642288208,
+            2.2140369415283203
+          ]
+        },
+        "exact_bayes_shift_eq_nats": {
+          "mean": 0.08955206846091734,
+          "sd": 0.009574115396905421,
+          "n": 3,
+          "values": [
+            0.07868111016722133,
+            0.09324674751418681,
+            0.09672834770134386
+          ]
+        },
+        "exact_bayes_shift_cf_nats": {
+          "mean": 3.6634075818139955,
+          "sd": 0.6029127632000849,
+          "n": 3,
+          "values": [
+            4.246412076278616,
+            3.04238580616933,
+            3.70142486299404
+          ]
+        },
+        "mean_of_seed_ratios": {
+          "mean": 2.6939566507022614,
+          "sd": 1.085617378720724,
+          "n": 3,
+          "values": [
+            3.899621841176739,
+            1.7938974090500992,
+            2.388350701879946
+          ]
+        },
+        "metric": "Arithmetic mean of per-donor-pair absolute final-logit differences within each seed. MoR = mean_s(mean_donor(C_s) / mean_donor(E_s)); it is not the mean of donor-level ratio plots or inverse-response fractions.",
+        "interpretation": "Constructed donor-state response, not evidence of native Bayesian computation or per-shot inversion frequency"
+      },
+      "additive_ltf_aux": {
+        "seeds": [
+          41001,
+          41002,
+          41003
+        ],
+        "n_seeds": 3,
+        "identity": [
+          "condition=additive_ltf_aux;seed=41001;best_step=6000",
+          "condition=additive_ltf_aux;seed=41002;best_step=6000",
+          "condition=additive_ltf_aux;seed=41003;best_step=6000"
+        ],
+        "n_triads_per_seed": [
+          321,
+          350,
+          350
+        ],
+        "stage": "Stage-2 exploratory factorial; one or three saved seed summaries per condition",
+        "neural_eq_agreement": {
+          "mean": 0.8940453938584779,
+          "sd": 0.006078330502724714,
+          "n": 3,
+          "values": [
+            0.8878504672897196,
+            0.8942857142857142,
+            0.9
+          ]
+        },
+        "neural_cf_agreement": {
+          "mean": 0.7942352766651832,
+          "sd": 0.035806041492792984,
+          "n": 3,
+          "values": [
+            0.7912772585669782,
+            0.8314285714285714,
+            0.76
+          ]
+        },
+        "ratio_of_seed_means": 3.421827544939884,
+        "exact_ratio_of_seed_means": 44.31248853728019,
+        "mean_of_seed_ratios_definition": "Arithmetic mean of per-seed ratios of aggregate contrast and weak drifts: mean_s(mean_donor(C_s)/mean_donor(E_s)). This is not the mean of per-donor-plotted values or donor-level inverse-response fractions.",
+        "neural_shift_eq": {
+          "mean": 0.7690000534057617,
+          "sd": 0.05680459107197017,
+          "n": 3,
+          "values": [
+            0.8187808990478516,
+            0.7810983061790466,
+            0.707120954990387
+          ]
+        },
+        "neural_shift_cf": {
+          "mean": 2.631385564804077,
+          "sd": 0.6006299995718039,
+          "n": 3,
+          "values": [
+            2.0687026977539062,
+            3.263864278793335,
+            2.5615897178649902
+          ]
+        },
+        "exact_bayes_shift_eq_nats": {
+          "mean": 0.08558737469071036,
+          "sd": 0.01804111754064218,
+          "n": 3,
+          "values": [
+            0.10493205854265897,
+            0.08260975659148094,
+            0.06922030893799115
+          ]
+        },
+        "exact_bayes_shift_cf_nats": {
+          "mean": 3.792589559918007,
+          "sd": 0.7215592330713098,
+          "n": 3,
+          "values": [
+            3.039235828007728,
+            4.477473081857566,
+            3.8610597698887275
+          ]
+        },
+        "mean_of_seed_ratios": {
+          "mean": 3.4425614529738855,
+          "sd": 0.8405775411646386,
+          "n": 3,
+          "values": [
+            2.5265644327555403,
+            4.178557619410812,
+            3.6225623067553046
+          ]
+        },
+        "metric": "Arithmetic mean of per-donor-pair absolute final-logit differences within each seed. MoR = mean_s(mean_donor(C_s) / mean_donor(E_s)); it is not the mean of donor-level ratio plots or inverse-response fractions.",
+        "interpretation": "Constructed donor-state response, not evidence of native Bayesian computation or per-shot inversion frequency"
+      },
+      "gru_graphlike_ref": {
+        "seeds": [
+          41001,
+          41002,
+          41003
+        ],
+        "n_seeds": 3,
+        "identity": [
+          "condition=gru_graphlike_ref;seed=41001;best_step=6000",
+          "condition=gru_graphlike_ref;seed=41002;best_step=4000",
+          "condition=gru_graphlike_ref;seed=41003;best_step=6000"
+        ],
+        "n_triads_per_seed": [
+          350,
+          350,
+          350
+        ],
+        "stage": "Stage-2 exploratory factorial; one or three saved seed summaries per condition",
+        "neural_eq_agreement": {
+          "mean": 0.8552380952380952,
+          "sd": 0.021444438569900387,
+          "n": 3,
+          "values": [
+            0.8428571428571429,
+            0.8428571428571429,
+            0.88
+          ]
+        },
+        "neural_cf_agreement": {
+          "mean": 0.7866666666666666,
+          "sd": 0.009184429296183773,
+          "n": 3,
+          "values": [
+            0.7828571428571428,
+            0.7971428571428572,
+            0.78
+          ]
+        },
+        "ratio_of_seed_means": 2.415564530247905,
+        "exact_ratio_of_seed_means": 35.26627152227086,
+        "mean_of_seed_ratios_definition": "Arithmetic mean of per-seed ratios of aggregate contrast and weak drifts: mean_s(mean_donor(C_s)/mean_donor(E_s)). This is not the mean of per-donor-plotted values or donor-level inverse-response fractions.",
+        "neural_shift_eq": {
+          "mean": 0.8475034236907959,
+          "sd": 0.020994705913611918,
+          "n": 3,
+          "values": [
+            0.8235040903091431,
+            0.8624698519706726,
+            0.856536328792572
+          ]
+        },
+        "neural_shift_cf": {
+          "mean": 2.0471992095311484,
+          "sd": 0.13324006639006275,
+          "n": 3,
+          "values": [
+            1.8939679861068726,
+            2.111854076385498,
+            2.135775566101074
+          ]
+        },
+        "exact_bayes_shift_eq_nats": {
+          "mean": 0.09761707975474071,
+          "sd": 0.006921413524676626,
+          "n": 3,
+          "values": [
+            0.10026427098038954,
+            0.0897627683204529,
+            0.1028241999633797
+          ]
+        },
+        "exact_bayes_shift_cf_nats": {
+          "mean": 3.442590439841856,
+          "sd": 0.09491485866685094,
+          "n": 3,
+          "values": [
+            3.335020265570301,
+            3.478200720207304,
+            3.514550333747962
+          ]
+        },
+        "mean_of_seed_ratios": {
+          "mean": 2.4140012143959146,
+          "sd": 0.10134096449139807,
+          "n": 3,
+          "values": [
+            2.299888984638653,
+            2.448612054740331,
+            2.4935026038087598
+          ]
+        },
+        "metric": "Arithmetic mean of per-donor-pair absolute final-logit differences within each seed. MoR = mean_s(mean_donor(C_s) / mean_donor(E_s)); it is not the mean of donor-level ratio plots or inverse-response fractions.",
+        "interpretation": "Constructed donor-state response, not evidence of native Bayesian computation or per-shot inversion frequency"
+      }
+    },
+    "stage1_gru_equivalent_nats": {
+      "mean": 0.48198907000771146,
+      "sd": 0.03618259266883864,
+      "n": 5,
+      "values": [
+        0.49137769829557865,
+        0.531865691382951,
+        0.43112620254274175,
+        0.48217906598953436,
+        0.47339669182775135
+      ]
+    },
+    "stage1_gru_contrast_nats": {
+      "mean": 2.195556791551028,
+      "sd": 0.10677968093990492,
+      "n": 5,
+      "values": [
+        2.076505060694149,
+        2.2574446284493734,
+        2.3469977505442476,
+        2.1377943352299886,
+        2.1590421828373834
+      ]
+    },
+    "stage1_gru_ratio_of_seed_means": 4.555200373145185,
+    "stage1_gru_mean_of_ratios": {
+      "mean": 4.581701156711434,
+      "sd": 0.5015231225490933,
+      "n": 5,
+      "values": [
+        4.225883811774192,
+        4.244388508270935,
+        5.443876379356847,
+        4.433610842981701,
+        4.560746241173493
+      ]
+    },
+    "stage1_gru_equivalent_counterfactual_mismatch_fraction": {
+      "mean": 0.05917398233801598,
+      "sd": 0.007884590783118851,
+      "n": 5,
+      "values": [
+        0.04761904761904767,
+        0.06261180679785328,
+        0.06386554621848739,
+        0.054744525547445244,
+        0.06702898550724634
+      ]
+    },
+    "stage1_gru_contrast_search_counterfactual_match": {
+      "mean": 0.7939881301999541,
+      "sd": 0.018570606041031893,
+      "n": 5,
+      "values": [
+        0.7993197278911565,
+        0.8121645796064401,
+        0.7949579831932773,
+        0.7627737226277372,
+        0.8007246376811594
+      ]
+    },
+    "stage1_gru_contrast_exact_decision_change_fraction": 1.0,
+    "stage1_gru_contrast_exact_decision_change_source": "Saved n_contrast_0to1 and n_contrast_1to0 counts, divided by n_contrast_pairs; these encode donor search selection",
+    "stage1_gru_contrast_neural_exact_disagreement_fraction": 0.20584095707248418,
+    "stage1_gru_contrast_neural_exact_disagreement_counts": [
+      118,
+      105,
+      122,
+      130,
+      110
+    ],
+    "stage1_gru_contrast_neural_exact_disagreement_mean_of_seed_fractions": {
+      "mean": 0.20601186980004593,
+      "sd": 0.018570606041031893,
+      "n": 5,
+      "values": [
+        0.20068027210884354,
+        0.18783542039355994,
+        0.20504201680672274,
+        0.23722627737226276,
+        0.19927536231884058
+      ]
+    },
+    "stage1_gru_contrast_neural_exact_disagreement_saved_definition": "Pooled count is the sum of per-seed n_contrast_pairs times (1 - contrast_counterfactual_agreement), resolved to integer counts; its arithmetic mean is reported separately",
+    "stage1_gru_contrast_saved_metric_definition": "One minus contrast_counterfactual_agreement: the neural decision after a contrast donor swap differs from the counterfactual exact decision. This is not the directed logit-flip rate and is not the selection count.",
+    "stage1_saved_metric_definition": "One minus swap-output versus exact-counterfactual sign match, not a directed output-sign change",
+    "stage1_matching_definition": "64 future-continuation log-odds at infinity-norm tolerance 0.35, distinct prefixes, and caliper-matched hidden-state distance; full posterior equality was not tested",
+    "stage1_natural_trajectory_pair_fracs": null,
+    "stage1_trajectory_gap": "Saved Stage-1 JSON has no rollout or natural-trajectory pair fractions",
+    "willow_triads": [
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "n_datasets_sharing_location": 1,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.933188776175181,
+            "sd": 0.0802040113278879,
+            "n": 3,
+            "values": [
+              0.8457111716270447,
+              0.950594425201416,
+              1.0032607316970825
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.770670731862386,
+            "sd": 0.2081719285217392,
+            "n": 3,
+            "values": [
+              4.548542499542236,
+              4.961295127868652,
+              4.8021745681762695
+            ]
+          },
+          "neural_ratio": {
+            "mean": 5.128027026525603
+          },
+          "ratio_of_preserved_means": 5.112224722007181,
+          "mean_of_seed_ratios": {
+            "mean": 5.128027026525603,
+            "sd": 0.306240980342441,
+            "n": 3,
+            "values": [
+              5.37836397595576,
+              5.219150245718548,
+              4.7865668579025025
+            ]
+          },
+          "n_triads_per_seed": [
+            147,
+            154,
+            166
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 1.1562715768814087,
+            "sd": 0.07445060721180675,
+            "n": 3,
+            "values": [
+              1.2412093877792358,
+              1.125294804573059,
+              1.1023105382919312
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.811169783274333,
+            "sd": 0.18801785220011097,
+            "n": 3,
+            "values": [
+              4.602929592132568,
+              4.968466281890869,
+              4.8621134757995605
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.178172941196785
+          },
+          "ratio_of_preserved_means": 4.160934056902605,
+          "mean_of_seed_ratios": {
+            "mean": 4.178172941196785,
+            "sd": 0.40682127805676377,
+            "n": 3,
+            "values": [
+              3.7084231213946115,
+              4.415257461155633,
+              4.410838241040112
+            ]
+          },
+          "n_triads_per_seed": [
+            155,
+            158,
+            170
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      },
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "n_datasets_sharing_location": 1,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.9396956562995911,
+            "sd": 0.07742338181357768,
+            "n": 3,
+            "values": [
+              0.8863347172737122,
+              1.0284956693649292,
+              0.9042565822601318
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.821810245513916,
+            "sd": 0.12509029839585042,
+            "n": 3,
+            "values": [
+              4.729604721069336,
+              4.964200019836426,
+              4.771625995635986
+            ]
+          },
+          "neural_ratio": {
+            "mean": 5.146549698348893
+          },
+          "ratio_of_preserved_means": 5.131246710771897,
+          "mean_of_seed_ratios": {
+            "mean": 5.146549698348893,
+            "sd": 0.278613236400453,
+            "n": 3,
+            "values": [
+              5.33613840109658,
+              4.826661081520837,
+              5.276849612429262
+            ]
+          },
+          "n_triads_per_seed": [
+            143,
+            151,
+            169
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 1.1414369742075603,
+            "sd": 0.09154406991799312,
+            "n": 3,
+            "values": [
+              1.246886134147644,
+              1.0823348760604858,
+              1.0950899124145508
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.962694009145101,
+            "sd": 0.2500458055949643,
+            "n": 3,
+            "values": [
+              5.214600563049316,
+              4.958930015563965,
+              4.7145514488220215
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.35632265713399
+          },
+          "ratio_of_preserved_means": 4.3477599913831755,
+          "mean_of_seed_ratios": {
+            "mean": 4.35632265713399,
+            "sd": 0.20465065595363838,
+            "n": 3,
+            "values": [
+              4.18209844527139,
+              4.581696594323582,
+              4.305172931806999
+            ]
+          },
+          "n_triads_per_seed": [
+            149,
+            153,
+            183
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "n_datasets_sharing_location": 2,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.8698952198028564,
+            "sd": 0.006819420413491545,
+            "n": 3,
+            "values": [
+              0.8647005558013916,
+              0.877617597579956,
+              0.8673675060272217
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.105675458908081,
+            "sd": 0.2898362170727125,
+            "n": 3,
+            "values": [
+              4.37905216217041,
+              3.801792860031128,
+              4.136181354522705
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.721616276777113
+          },
+          "ratio_of_preserved_means": 4.719735624985439,
+          "mean_of_seed_ratios": {
+            "mean": 4.721616276777113,
+            "sd": 0.36840684081575625,
+            "n": 3,
+            "values": [
+              5.064241178973187,
+              4.331946932826586,
+              4.768660718531568
+            ]
+          },
+          "n_triads_per_seed": [
+            250,
+            250,
+            250
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 0.8969544370969137,
+            "sd": 0.08764614286938684,
+            "n": 3,
+            "values": [
+              0.7958924770355225,
+              0.9428263902664185,
+              0.9521444439888
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 3.552551031112671,
+            "sd": 0.29394346689916356,
+            "n": 3,
+            "values": [
+              3.8493573665618896,
+              3.261556625366211,
+              3.546739101409912
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.006956685971037
+          },
+          "ratio_of_preserved_means": 3.960681707100833,
+          "mean_of_seed_ratios": {
+            "mean": 4.006956685971037,
+            "sd": 0.7306074071552524,
+            "n": 3,
+            "values": [
+              4.836529402689761,
+              3.4593395550209185,
+              3.725001100202431
+            ]
+          },
+          "n_triads_per_seed": [
+            250,
+            250,
+            250
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "n_datasets_sharing_location": 2,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.8809253374735514,
+            "sd": 0.022698099419502613,
+            "n": 3,
+            "values": [
+              0.86045902967453,
+              0.8769792318344116,
+              0.9053377509117126
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.270100990931193,
+            "sd": 0.2767378508706938,
+            "n": 3,
+            "values": [
+              4.430856227874756,
+              3.9505536556243896,
+              4.428893089294434
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.848705848306527
+          },
+          "ratio_of_preserved_means": 4.847290467518648,
+          "mean_of_seed_ratios": {
+            "mean": 4.848705848306527,
+            "sd": 0.32451165703207474,
+            "n": 3,
+            "values": [
+              5.149409878993,
+              4.504728860409685,
+              4.891978805516897
+            ]
+          },
+          "n_triads_per_seed": [
+            250,
+            250,
+            250
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 0.9205550750096639,
+            "sd": 0.08644133719778144,
+            "n": 3,
+            "values": [
+              0.8322839140892029,
+              0.9243389964103699,
+              1.005042314529419
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 3.572827180226644,
+            "sd": 0.2906579289698428,
+            "n": 3,
+            "values": [
+              3.588954210281372,
+              3.2744414806365967,
+              3.855085849761963
+            ]
+          },
+          "neural_ratio": {
+            "mean": 3.8967961280862795
+          },
+          "ratio_of_preserved_means": 3.8811661324979787,
+          "mean_of_seed_ratios": {
+            "mean": 3.8967961280862795,
+            "sd": 0.38846845961946536,
+            "n": 3,
+            "values": [
+              4.312175388141304,
+              3.54246817818219,
+              3.835744817935344
+            ]
+          },
+          "n_triads_per_seed": [
+            250,
+            250,
+            250
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "n_datasets_sharing_location": 2,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.9252623716990153,
+            "sd": 0.049013352832946604,
+            "n": 3,
+            "values": [
+              0.9795897603034973,
+              0.8843615055084229,
+              0.9118358492851257
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.186262607574463,
+            "sd": 0.38559847640459466,
+            "n": 3,
+            "values": [
+              3.8411989212036133,
+              4.602483749389648,
+              4.115105152130127
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.546174174422725
+          },
+          "ratio_of_preserved_means": 4.524405979989685,
+          "mean_of_seed_ratios": {
+            "mean": 4.546174174422725,
+            "sd": 0.6421779553097021,
+            "n": 3,
+            "values": [
+              3.921232210526098,
+              5.2043013187730995,
+              4.5129889939689765
+            ]
+          },
+          "n_triads_per_seed": [
+            177,
+            206,
+            192
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 0.9898531436920166,
+            "sd": 0.08072745688922647,
+            "n": 3,
+            "values": [
+              0.9016844034194946,
+              1.0601410865783691,
+              1.007733941078186
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 3.859899361928304,
+            "sd": 0.25872632255472383,
+            "n": 3,
+            "values": [
+              3.574497938156128,
+              4.07907772064209,
+              3.9261224269866943
+            ]
+          },
+          "neural_ratio": {
+            "mean": 3.902636839609769
+          },
+          "ratio_of_preserved_means": 3.8994666901106245,
+          "mean_of_seed_ratios": {
+            "mean": 3.902636839609769,
+            "sd": 0.0585687983811424,
+            "n": 3,
+            "values": [
+              3.964245055809342,
+              3.8476744013454014,
+              3.8959910616745637
+            ]
+          },
+          "n_triads_per_seed": [
+            179,
+            196,
+            214
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "n_datasets_sharing_location": 2,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.9087255795796713,
+            "sd": 0.03564267542690381,
+            "n": 3,
+            "values": [
+              0.8772933483123779,
+              0.9474506378173828,
+              0.9014327526092529
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.137361208597819,
+            "sd": 0.07516528314406033,
+            "n": 3,
+            "values": [
+              4.146293640136719,
+              4.207661151885986,
+              4.058128833770752
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.556377995098003
+          },
+          "ratio_of_preserved_means": 4.552926979904698,
+          "mean_of_seed_ratios": {
+            "mean": 4.556377995098003,
+            "sd": 0.15021113331239958,
+            "n": 3,
+            "values": [
+              4.72623398788195,
+              4.44103469240262,
+              4.501865305009439
+            ]
+          },
+          "n_triads_per_seed": [
+            196,
+            208,
+            205
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 0.9156632423400879,
+            "sd": 0.03690916263396827,
+            "n": 3,
+            "values": [
+              0.9500423073768616,
+              0.8766598105430603,
+              0.9202876091003418
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 3.6457268397013345,
+            "sd": 0.1914463714153739,
+            "n": 3,
+            "values": [
+              3.8530430793762207,
+              3.4756104946136475,
+              3.6085269451141357
+            ]
+          },
+          "neural_ratio": {
+            "mean": 3.9804486708675193
+          },
+          "ratio_of_preserved_means": 3.9815148966603044,
+          "mean_of_seed_ratios": {
+            "mean": 3.9804486708675193,
+            "sd": 0.06866872442147216,
+            "n": 3,
+            "values": [
+              4.055654205563501,
+              3.964605714570886,
+              3.921086092468172
+            ]
+          },
+          "n_triads_per_seed": [
+            210,
+            193,
+            199
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      }
+    ],
+    "willow_aux_triads": [
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "n_datasets_sharing_location": 1,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.9396956562995911,
+            "sd": 0.07742338181357768,
+            "n": 3,
+            "values": [
+              0.8863347172737122,
+              1.0284956693649292,
+              0.9042565822601318
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.821810245513916,
+            "sd": 0.12509029839585042,
+            "n": 3,
+            "values": [
+              4.729604721069336,
+              4.964200019836426,
+              4.771625995635986
+            ]
+          },
+          "neural_ratio": {
+            "mean": 5.146549698348893
+          },
+          "ratio_of_preserved_means": 5.131246710771897,
+          "mean_of_seed_ratios": {
+            "mean": 5.146549698348893,
+            "sd": 0.278613236400453,
+            "n": 3,
+            "values": [
+              5.33613840109658,
+              4.826661081520837,
+              5.276849612429262
+            ]
+          },
+          "n_triads_per_seed": [
+            143,
+            151,
+            169
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 1.1414369742075603,
+            "sd": 0.09154406991799312,
+            "n": 3,
+            "values": [
+              1.246886134147644,
+              1.0823348760604858,
+              1.0950899124145508
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.962694009145101,
+            "sd": 0.2500458055949643,
+            "n": 3,
+            "values": [
+              5.214600563049316,
+              4.958930015563965,
+              4.7145514488220215
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.35632265713399
+          },
+          "ratio_of_preserved_means": 4.3477599913831755,
+          "mean_of_seed_ratios": {
+            "mean": 4.35632265713399,
+            "sd": 0.20465065595363838,
+            "n": 3,
+            "values": [
+              4.18209844527139,
+              4.581696594323582,
+              4.305172931806999
+            ]
+          },
+          "n_triads_per_seed": [
+            149,
+            153,
+            183
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "n_datasets_sharing_location": 2,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.8809253374735514,
+            "sd": 0.022698099419502613,
+            "n": 3,
+            "values": [
+              0.86045902967453,
+              0.8769792318344116,
+              0.9053377509117126
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.270100990931193,
+            "sd": 0.2767378508706938,
+            "n": 3,
+            "values": [
+              4.430856227874756,
+              3.9505536556243896,
+              4.428893089294434
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.848705848306527
+          },
+          "ratio_of_preserved_means": 4.847290467518648,
+          "mean_of_seed_ratios": {
+            "mean": 4.848705848306527,
+            "sd": 0.32451165703207474,
+            "n": 3,
+            "values": [
+              5.149409878993,
+              4.504728860409685,
+              4.891978805516897
+            ]
+          },
+          "n_triads_per_seed": [
+            250,
+            250,
+            250
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 0.9205550750096639,
+            "sd": 0.08644133719778144,
+            "n": 3,
+            "values": [
+              0.8322839140892029,
+              0.9243389964103699,
+              1.005042314529419
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 3.572827180226644,
+            "sd": 0.2906579289698428,
+            "n": 3,
+            "values": [
+              3.588954210281372,
+              3.2744414806365967,
+              3.855085849761963
+            ]
+          },
+          "neural_ratio": {
+            "mean": 3.8967961280862795
+          },
+          "ratio_of_preserved_means": 3.8811661324979787,
+          "mean_of_seed_ratios": {
+            "mean": 3.8967961280862795,
+            "sd": 0.38846845961946536,
+            "n": 3,
+            "values": [
+              4.312175388141304,
+              3.54246817818219,
+              3.835744817935344
+            ]
+          },
+          "n_triads_per_seed": [
+            250,
+            250,
+            250
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "n_datasets_sharing_location": 2,
+        "zero_shot": {
+          "neural_shift_eq": {
+            "mean": 0.9087255795796713,
+            "sd": 0.03564267542690381,
+            "n": 3,
+            "values": [
+              0.8772933483123779,
+              0.9474506378173828,
+              0.9014327526092529
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 4.137361208597819,
+            "sd": 0.07516528314406033,
+            "n": 3,
+            "values": [
+              4.146293640136719,
+              4.207661151885986,
+              4.058128833770752
+            ]
+          },
+          "neural_ratio": {
+            "mean": 4.556377995098003
+          },
+          "ratio_of_preserved_means": 4.552926979904698,
+          "mean_of_seed_ratios": {
+            "mean": 4.556377995098003,
+            "sd": 0.15021113331239958,
+            "n": 3,
+            "values": [
+              4.72623398788195,
+              4.44103469240262,
+              4.501865305009439
+            ]
+          },
+          "n_triads_per_seed": [
+            196,
+            208,
+            205
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        },
+        "fine_tuned": {
+          "neural_shift_eq": {
+            "mean": 0.9156632423400879,
+            "sd": 0.03690916263396827,
+            "n": 3,
+            "values": [
+              0.9500423073768616,
+              0.8766598105430603,
+              0.9202876091003418
+            ]
+          },
+          "neural_shift_cf": {
+            "mean": 3.6457268397013345,
+            "sd": 0.1914463714153739,
+            "n": 3,
+            "values": [
+              3.8530430793762207,
+              3.4756104946136475,
+              3.6085269451141357
+            ]
+          },
+          "neural_ratio": {
+            "mean": 3.9804486708675193
+          },
+          "ratio_of_preserved_means": 3.9815148966603044,
+          "mean_of_seed_ratios": {
+            "mean": 3.9804486708675193,
+            "sd": 0.06866872442147216,
+            "n": 3,
+            "values": [
+              4.055654205563501,
+              3.964605714570886,
+              3.921086092468172
+            ]
+          },
+          "n_triads_per_seed": [
+            210,
+            193,
+            199
+          ],
+          "seeds": [
+            51001,
+            51002,
+            51003
+          ],
+          "n_seeds": 3
+        }
+      }
+    ],
+    "willow_checkpoint_identities": [
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 4
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 4
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 6
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      }
+    ],
+    "reference_1bit_triad_exact": {
+      "exact_bayes_shift_eq_nats": {
+        "mean": 0.10839343825923392,
+        "sd": 0.0036393407485852216,
+        "n": 3,
+        "values": [
+          0.10448789001480026,
+          0.1116896485604759,
+          0.10900277620242559
+        ]
+      },
+      "exact_bayes_shift_cf_nats": {
+        "mean": 3.282016377147425,
+        "sd": 0.17043016504227437,
+        "n": 3,
+        "values": [
+          3.1514091299327096,
+          3.474806279967812,
+          3.2198337215417525
+        ]
+      },
+      "source": "Exact filter on the selected Stage-2 GRU 1-Bit triples, three saved seeds"
+    },
+    "willow_missing_controls": {
+      "n_records": 45,
+      "records": [
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51001;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51002;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51003;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51001;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51002;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51003;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_graphlike_ref;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_graphlike_ref;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_graphlike_ref;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51001;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51002;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51003;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51001;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51002;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51003;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_graphlike_ref;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_graphlike_ref;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_graphlike_ref;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51001;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51002;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51003;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51001;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51002;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51003;stage=fine_tuned",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_graphlike_ref;seed=51001;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_graphlike_ref;seed=51002;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        },
+        {
+          "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_graphlike_ref;seed=51003;stage=pretrained",
+          "source": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+          "trajectory_equivalence_fraction": null,
+          "equivalence_preserving_continuation_score": null,
+          "directed_sign_flip_fraction": null,
+          "local_rollout_recovery_fraction": null,
+          "checkpoint_gradient_or_native_sf": null,
+          "primary_triad_output_count": 5
+        }
+      ],
+      "scope": "All saved Stage-1 Willow neural conditions, both pretrained and fine-tuned summaries, carry only counts, mean absolute drifts, and ratios. None includes a trajectory equivalence rate or local rollout result."
+    },
+    "willow_checkpoint_steps": [
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51001",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51001",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51002",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51002",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51003",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_1bit;seed=51003",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51001",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51001",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51002",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51002",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51003",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_3_Z_r10.json",
+        "record_id": "w2_d3_at_q6_3_Z_r10;condition=gru_aux;seed=51003",
+        "dataset": "d3_at_q6_3/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51001",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51001",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51002",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51002",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51003",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 4
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_1bit;seed=51003",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 4
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51001",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51001",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51002",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51002",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2000,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51003",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 4
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_X_r10.json",
+        "record_id": "w2_d3_at_q6_7_X_r10;condition=gru_aux;seed=51003",
+        "dataset": "d3_at_q6_7/X/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 4
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51001",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51001",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51002",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 6
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51002",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 6
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51003",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_1bit;seed=51003",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_1bit",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51001",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51001",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51001,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51002",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51002",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51002,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 2
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51003",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      },
+      {
+        "source_record": "results/upgrades/v11_willow/w2_d3_at_q6_7_Z_r10.json",
+        "record_id": "w2_d3_at_q6_7_Z_r10;condition=gru_aux;seed=51003",
+        "dataset": "d3_at_q6_7/Z/r10",
+        "condition": "gru_aux",
+        "seed": 51003,
+        "dem_best_step": 2500,
+        "finetune_best_epoch": 3
+      }
+    ],
+    "n_stage1_seeds": 5,
+    "stage1_n_contrast_pairs": 2842,
+    "stage1_decision_disagreement_report": {
+      "n_seeds": 5,
+      "weak_mean_of_seed_fractions": 0.05917398233801598,
+      "weak_selector": "Arithmetic mean of one minus matched_bayes_agreement over saved seeds; no weak count identities survive",
+      "contrast_disagreement_counts": [
+        118,
+        105,
+        122,
+        130,
+        110
+      ],
+      "n_contrast_pairs": 2842,
+      "n_contrast_disagreements": 585,
+      "contrast_pooled_fraction": 0.20584095707248418,
+      "contrast_mean_of_seed_fractions": 0.20601186980004593,
+      "contrast_selector": "Recovered integer disagreements divided by pooled n_contrast_pairs, with the five-seed arithmetic mean given separately",
+      "exact_decision_change_from_selection": 1.0,
+      "interpretation": "Model-output disagreement with an exact counterfactual decision, never a directed model sign-flip rate"
+    },
+    "stage1_pair_counts": [
+      {
+        "seed": 21001,
+        "n_matched_pairs": 588,
+        "n_contrast_pairs": 588
+      },
+      {
+        "seed": 21002,
+        "n_matched_pairs": 559,
+        "n_contrast_pairs": 559
+      },
+      {
+        "seed": 21003,
+        "n_matched_pairs": 595,
+        "n_contrast_pairs": 595
+      },
+      {
+        "seed": 21004,
+        "n_matched_pairs": 548,
+        "n_contrast_pairs": 548
+      },
+      {
+        "seed": 21005,
+        "n_matched_pairs": 552,
+        "n_contrast_pairs": 552
+      }
+    ],
+    "trellis_state_count_m8": 512,
+    "joint_slice_tensor_count_m8_m9": 262144,
+    "triad_over_scope_note": "Both stages use approximate continuation matching rather than complete posterior equality. Stage 2 does not enforce a separate exact final-logit-magnitude tolerance and does not discard opposite-sign neural responses. Its contrast search requires an exact counterfactual decision change with posterior confidence >0.08. Saved aggregates contain no directed per-pair outputs or rollout coverage"
+  },
+  "stage1_equivariance_semantics": {
+    "complete_posterior_equivalence_enforced": false,
+    "matching": "64-target approximate continuation matching. Donor response tests use constructed pairs, not natural-rollout controls; complete posterior commensurability is not established",
+    "counterfactual_mismatch_is_not_sign_inversion": true,
+    "selection_limit": "Constructed active donor pairs have no measured natural-trajectory coverage; no directed logits survive",
+    "counts": [
+      {
+        "seed": 21001,
+        "n_matched_pairs": 588,
+        "n_contrast_pairs": 588
+      },
+      {
+        "seed": 21002,
+        "n_matched_pairs": 559,
+        "n_contrast_pairs": 559
+      },
+      {
+        "seed": 21003,
+        "n_matched_pairs": 595,
+        "n_contrast_pairs": 595
+      },
+      {
+        "seed": 21004,
+        "n_matched_pairs": 548,
+        "n_contrast_pairs": 548
+      },
+      {
+        "seed": 21005,
+        "n_matched_pairs": 552,
+        "n_contrast_pairs": 552
+      }
+    ],
+    "natural_trajectory_pair_fracs": null
+  },
+  "triad_over_scope_note": "Both stages use approximate continuation matching rather than complete posterior equality. Stage 2 does not enforce a separate exact final-logit-magnitude tolerance and does not discard opposite-sign neural responses. Its contrast search requires an exact counterfactual decision change with posterior confidence >0.08. Saved aggregates contain no directed per-pair outputs or rollout coverage",
+  "native_rollout_controls": {
+    "available": false,
+    "required": [
+      "posterior-coordinate sensitivity with off-manifold controls",
+      "gradient or suffix sensitivity",
+      "natural-state footprint and direction alignment",
+      "local rollout recovery after an intervention"
+    ],
+    "natural_trajectory_pair_coverage": null,
+    "posterior_coordinate_derivative": null,
+    "checkpoint_gradients": null,
+    "local_rollout_recovery": null,
+    "directed_sign_flip_fraction": null,
+    "reason": "Only aggregate triad moments survive; no tensors, gradients, checkpoints, or rollout records",
+    "status": "Retained limitation, not an invented experiment"
+  },
+  "artifact_audit": {
+    "git_commit": "0fed23c2eb1cdf858ec0e701f9c40667dd9db590",
+    "dependency_lock": "62342e39ec77da096f02059d74b90958033a84c520876583e0654a06dde538e8",
+    "retained_checkpoint_archives": [],
+    "checkpoint_identity_policy": "Per-condition seed and best_step survive; checkpoint SHA256 is unavailable",
+    "willow_archive_downloaded_or_inspected": false,
+    "local_runtime": {
+      "python": "3.14.10",
+      "numpy": "2.6.0",
+      "scipy": "1.18.1",
+      "stim": "1.16.0",
+      "pymatching": "2.4.0"
+    },
+    "artifact_hashes": {
+      "pyproject.toml": "304441bba08fe0a8f92f21b1f62510af33d122685d5a557f9d1fdf0cfe1d93fc",
+      "uv.lock": "62342e39ec77da096f02059d74b90958033a84c520876583e0654a06dde538e8",
+      "src/belief_decoders/exact_bayes.py": "91fdbe994a3fe5bb430c47db9c5d5d89c534af1425eee786e497f3a2cfe8c987",
+      "src/belief_decoders/train.py": "c339c5ebbfdcb72d80ec539f5bea9758fcb4686a330d84be2866160f717dac52",
+      "src/belief_decoders/circuits.py": "b7f8be92a3a98406a1ba9fcdd2993613563f4bc62a1d9be6dba55e64f44e452a",
+      "src/belief_decoders/models.py": "9c93a2971ebac0c2e5ba66b20030aa05641bbc16db5118b3457411b864694959",
+      "src/belief_decoders/spatial_models.py": "956fac040bb96a32dafc074ed55fef16e37905959f2e9af6a442c70972b9f582",
+      "src/belief_decoders/interventions.py": "b4e69de913977fe16aacbc592c5a02372df14b7387474c93887f2a4a7aeff173",
+      "src/belief_decoders/record_analysis.py": "4435c4093e7510b8e3529301abc3e7d5d0000589c57f956c42a9f2d4fadb0c43",
+      "scripts/04_make_figures.py": "d0235d97cdc227e4b231cf7196fa650870cda684dff2b10d57d53be377c26062",
+      "scripts/06_main_track_upgrades.py": "27765b273c48b509302a5bac30ad793ef2618b7aaf241f70348fc946673e1412",
+      "scripts/08_willow_hardware_v11.py": "8a8637bfe9d3d186953c664d64b2e47fa2c24e687fcee060a62386771a158752",
+      "scripts/09_d5_spatial_v11.py": "1ac188d0e11c6ea9170f06dcd5bde41f9b40837a78b991f13fea8b46b9854fdc",
+      "scripts/10_audit_addendum.py": "6fc67ad20f55f8d3f5d9d6c81ab97feb521aa815e8fa852bac0f8d9b582458b4",
+      "scripts/revision_table_render.py": "b698ac88d83c2e009e695b8410bbd1ba0ed2f3c0254dae03fdee2c54e2b78236",
+      "scripts/11_analyze_saved_records.py": "1de6e0e87715522cb3c4c01b580d33c50d088c425dd912ab7cc177b6b453ec24"
+    },
+    "source_claim": "This checkout, not proof of the original Colab commit or every saved result source"
+  },
+  "limitations": [
+    "Six pdf figures and SVG assets are generated by script 04; the archived showcase JSON is optional",
+    "Nine physical clusters describe this Willow archive and its shipped RL-DEM only",
+    "Cluster t interval is not prediction on new chips or other fitted priors",
+    "Three neural datasets are two locations and two preparation words at q6_7",
+    "Approximate continuation matching does not establish commensurability or native Bayesian routing"
+  ],
+  "manuscript_table_sources": [
+    "paper/generated_triad_drift_table.tex",
+    "paper/generated_willow_pair_table.tex",
+    "paper/generated_willow_drift_table.tex"
+  ],
+  "generated_table_manifest": {
+    "scope": "Saved aggregate records, not independently reproduced checkpoints or raw shots",
+    "files": [
+      "paper/generated_triad_drift_table.tex",
+      "paper/generated_willow_pair_table.tex",
+      "paper/generated_willow_drift_table.tex"
+    ],
+    "artifact_sha256": {
+      "paper/generated_triad_drift_table.tex": "86e3deb6e3c249a499472910442468efa955dcc60880e91a53a8354456a86e7c",
+      "paper/generated_willow_pair_table.tex": "ea23b2876516b775317e72897b6a8b19509f2b63fa0652565c636b37f7ae621f",
+      "paper/generated_willow_drift_table.tex": "7981aae8d4cecf3026add60daafacf169511993b6ee9cfebd5216e02f5cb32b2"
+    },
+    "ratio_definitions": {
+      "RoM": "ratio of unrounded seed-mean absolute shifts",
+      "MoR": "mean of per-seed absolute-shift ratios"
+    }
+  }
+}
